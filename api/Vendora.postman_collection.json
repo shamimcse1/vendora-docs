@@ -105,7 +105,7 @@
                                         }
                                     ],
                                     "_postman_previewlanguage": "json",
-                                    "body": "{\n    \"data\": {\n        \"platform_name\": \"Vendora\",\n        \"api_version\": \"v1\",\n        \"default_locale\": \"en\",\n        \"locales\": [\n            \"en\",\n            \"ar\",\n            \"es\",\n            \"fr\",\n            \"bn\"\n        ],\n        \"rtl_locales\": [\n            \"ar\"\n        ],\n        \"currency\": {\n            \"code\": \"USD\",\n            \"minor_units\": 2\n        },\n        \"apps\": {\n            \"customer\": {\n                \"min_version\": \"1.0.0\",\n                \"latest_version\": \"1.0.0\"\n            },\n            \"vendor\": {\n                \"min_version\": \"1.0.0\",\n                \"latest_version\": \"1.0.0\"\n            },\n            \"delivery\": {\n                \"min_version\": \"1.0.0\",\n                \"latest_version\": \"1.0.0\"\n            }\n        },\n        \"features\": {\n            \"quick_commerce\": true,\n            \"vendor_subscriptions\": true,\n            \"sponsored_placements\": false,\n            \"ai_assist\": false,\n            \"b2b_wholesale\": true,\n            \"loyalty\": true,\n            \"referrals\": true,\n            \"wallet\": false,\n            \"multi_warehouse\": false,\n            \"pos_offline\": false,\n            \"multi_currency\": false,\n            \"purchasing\": true\n        },\n        \"auth\": {\n            \"phone_verification\": \"backend\",\n            \"code_length\": 6,\n            \"resend_seconds\": 30,\n            \"code_ttl_seconds\": 300,\n            \"social\": {\n                \"google\": {\n                    \"enabled\": false,\n                    \"ios_client_id\": \"\",\n                    \"server_client_id\": \"\"\n                },\n                \"apple\": {\n                    \"enabled\": false\n                }\n            }\n        },\n        \"vendor\": {\n            \"business_categories\": [\n                \"grocery\",\n                \"restaurant\",\n                \"pharmacy\",\n                \"fashion\",\n                \"electronics\",\n                \"home\",\n                \"beauty\",\n                \"other\"\n            ]\n        },\n        \"catalog\": {\n            \"require_review\": true,\n            \"max_images\": 8\n        },\n        \"payments\": {\n            \"methods\": [\n                \"cash\"\n            ]\n        }\n    }\n}"
+                                    "body": "{\n    \"data\": {\n        \"platform_name\": \"Vendora\",\n        \"logo_url\": null,\n        \"support\": {\n            \"email\": null,\n            \"phone\": null\n        },\n        \"api_version\": \"v1\",\n        \"demo_mode\": false,\n        \"default_locale\": \"en\",\n        \"locales\": [\n            \"en\",\n            \"ar\",\n            \"es\",\n            \"fr\",\n            \"bn\"\n        ],\n        \"rtl_locales\": [\n            \"ar\"\n        ],\n        \"currency\": {\n            \"code\": \"USD\",\n            \"minor_units\": 2\n        },\n        \"apps\": {\n            \"customer\": {\n                \"min_version\": \"1.0.0\",\n                \"latest_version\": \"1.0.0\"\n            },\n            \"vendor\": {\n                \"min_version\": \"1.0.0\",\n                \"latest_version\": \"1.0.0\"\n            },\n            \"delivery\": {\n                \"min_version\": \"1.0.0\",\n                \"latest_version\": \"1.0.0\"\n            }\n        },\n        \"features\": {\n            \"quick_commerce\": true,\n            \"vendor_subscriptions\": true,\n            \"sponsored_placements\": false,\n            \"ai_assist\": false,\n            \"b2b_wholesale\": true,\n            \"loyalty\": true,\n            \"referrals\": true,\n            \"wallet\": false,\n            \"multi_warehouse\": false,\n            \"pos_offline\": false,\n            \"multi_currency\": false,\n            \"purchasing\": true\n        },\n        \"auth\": {\n            \"phone_verification\": \"backend\",\n            \"code_length\": 6,\n            \"resend_seconds\": 30,\n            \"code_ttl_seconds\": 300,\n            \"social\": {\n                \"google\": {\n                    \"enabled\": false,\n                    \"ios_client_id\": \"\",\n                    \"server_client_id\": \"\"\n                },\n                \"apple\": {\n                    \"enabled\": false\n                }\n            }\n        },\n        \"vendor\": {\n            \"business_categories\": [\n                \"grocery\",\n                \"restaurant\",\n                \"pharmacy\",\n                \"fashion\",\n                \"electronics\",\n                \"home\",\n                \"beauty\",\n                \"other\"\n            ]\n        },\n        \"catalog\": {\n            \"require_review\": true,\n            \"max_images\": 8\n        },\n        \"payments\": {\n            \"methods\": [\n                \"cash\"\n            ]\n        }\n    }\n}"
                                 }
                             ]
                         }
@@ -1696,7 +1696,7 @@
                                         }
                                     ],
                                     "_postman_previewlanguage": "json",
-                                    "body": "{\n    \"data\": {\n        \"token\": \"1|your-token\",\n        \"user\": {\n            \"id\": 30,\n            \"name\": \"Emma Clark\",\n            \"email\": \"emma@example.com\",\n            \"phone\": null,\n            \"status\": \"pending\",\n            \"locale\": \"en\",\n            \"email_verified\": false,\n            \"phone_verified\": false,\n            \"roles\": [\n                \"customer\"\n            ],\n            \"permissions\": [],\n            \"last_login_at\": null\n        }\n    }\n}"
+                                    "body": "{\n    \"data\": {\n        \"token\": \"1|your-token\",\n        \"user\": {\n            \"id\": 30,\n            \"name\": \"Emma Clark\",\n            \"email\": \"emma@example.com\",\n            \"phone\": null,\n            \"status\": \"pending\",\n            \"has_password\": true,\n            \"locale\": \"en\",\n            \"email_verified\": false,\n            \"phone_verified\": false,\n            \"roles\": [\n                \"customer\"\n            ],\n            \"permissions\": [],\n            \"last_login_at\": null\n        }\n    }\n}"
                                 }
                             ]
                         },
@@ -1786,7 +1786,7 @@
                                         }
                                     ],
                                     "_postman_previewlanguage": "json",
-                                    "body": "{\n    \"data\": {\n        \"token\": \"1|your-token\",\n        \"user\": {\n            \"id\": 30,\n            \"name\": \"Emma Clark\",\n            \"email\": \"emma@example.com\",\n            \"phone\": null,\n            \"status\": \"active\",\n            \"locale\": \"en\",\n            \"email_verified\": true,\n            \"phone_verified\": false,\n            \"roles\": [\n                \"customer\"\n            ],\n            \"permissions\": [],\n            \"last_login_at\": \"2026-01-15T19:00:00+00:00\"\n        }\n    }\n}"
+                                    "body": "{\n    \"data\": {\n        \"token\": \"1|your-token\",\n        \"user\": {\n            \"id\": 30,\n            \"name\": \"Emma Clark\",\n            \"email\": \"emma@example.com\",\n            \"phone\": null,\n            \"status\": \"active\",\n            \"has_password\": true,\n            \"locale\": \"en\",\n            \"email_verified\": true,\n            \"phone_verified\": false,\n            \"roles\": [\n                \"customer\"\n            ],\n            \"permissions\": [],\n            \"last_login_at\": \"2026-01-15T19:00:00+00:00\"\n        }\n    }\n}"
                                 }
                             ]
                         },
@@ -2090,7 +2090,7 @@
                                         }
                                     ],
                                     "_postman_previewlanguage": "json",
-                                    "body": "{\n    \"data\": {\n        \"id\": 30,\n        \"name\": \"Emma Clark\",\n        \"email\": \"emma@example.com\",\n        \"phone\": null,\n        \"status\": \"active\",\n        \"locale\": \"en\",\n        \"email_verified\": true,\n        \"phone_verified\": false,\n        \"roles\": [\n            \"customer\"\n        ],\n        \"permissions\": [],\n        \"last_login_at\": \"2026-01-15T19:00:00+00:00\"\n    }\n}"
+                                    "body": "{\n    \"data\": {\n        \"id\": 30,\n        \"name\": \"Emma Clark\",\n        \"email\": \"emma@example.com\",\n        \"phone\": null,\n        \"status\": \"active\",\n        \"has_password\": true,\n        \"locale\": \"en\",\n        \"email_verified\": true,\n        \"phone_verified\": false,\n        \"roles\": [\n            \"customer\"\n        ],\n        \"permissions\": [],\n        \"last_login_at\": \"2026-01-15T19:00:00+00:00\"\n    }\n}"
                                 }
                             ]
                         },
@@ -2159,6 +2159,44 @@
                                     "body": "{\n    \"message\": \"You have signed out.\"\n}"
                                 }
                             ]
+                        },
+                        {
+                            "name": "Delete account",
+                            "request": {
+                                "method": "POST",
+                                "header": [
+                                    {
+                                        "key": "Accept",
+                                        "value": "application/json"
+                                    },
+                                    {
+                                        "key": "X-Locale",
+                                        "value": "{{locale}}"
+                                    }
+                                ],
+                                "url": {
+                                    "raw": "{{baseUrl}}/auth/account/delete",
+                                    "host": [
+                                        "{{baseUrl}}"
+                                    ],
+                                    "path": [
+                                        "auth",
+                                        "account",
+                                        "delete"
+                                    ]
+                                },
+                                "description": "Delete account.",
+                                "body": {
+                                    "mode": "raw",
+                                    "raw": "{\n    \"password\": \"your-password\",\n    \"confirm\": true\n}",
+                                    "options": {
+                                        "raw": {
+                                            "language": "json"
+                                        }
+                                    }
+                                }
+                            },
+                            "response": []
                         },
                         {
                             "name": "Send a verification code",
@@ -4073,7 +4111,7 @@
                                         }
                                     ],
                                     "_postman_previewlanguage": "json",
-                                    "body": "{\n    \"data\": [\n        {\n            \"vendor_order_id\": 87,\n            \"number\": \"VD00000081-1\",\n            \"store_name\": \"Fresh Corner\",\n            \"status\": \"on_the_way\",\n            \"rider\": {\n                \"name\": \"Maya Patel\",\n                \"vehicle_type\": \"motorbike\",\n                \"latitude\": 37.7605,\n                \"longitude\": -122.4155,\n                \"located_at\": \"2026-01-15T19:00:00+00:00\"\n            },\n            \"delivery_code\": \"133158\",\n            \"promised_from\": \"2026-01-15T19:40:00+00:00\",\n            \"promised_to\": \"2026-01-15T20:00:00+00:00\"\n        }\n    ]\n}"
+                                    "body": "{\n    \"data\": [\n        {\n            \"vendor_order_id\": 87,\n            \"number\": \"VD00000081-1\",\n            \"store_name\": \"Fresh Corner\",\n            \"status\": \"on_the_way\",\n            \"rider\": {\n                \"name\": \"Maya Patel\",\n                \"vehicle_type\": \"motorbike\",\n                \"latitude\": 37.7605,\n                \"longitude\": -122.4155,\n                \"located_at\": \"2026-01-15T19:00:00+00:00\"\n            },\n            \"delivery_code\": \"478144\",\n            \"promised_from\": \"2026-01-15T19:40:00+00:00\",\n            \"promised_to\": \"2026-01-15T20:00:00+00:00\"\n        }\n    ]\n}"
                                 }
                             ]
                         }
@@ -5920,7 +5958,7 @@
                                         }
                                     ],
                                     "_postman_previewlanguage": "json",
-                                    "body": "{\n    \"data\": {\n        \"vendor\": {\n            \"id\": 1,\n            \"name\": \"Brooks Fresh Market\",\n            \"slug\": \"brooks-fresh-market\",\n            \"business_category\": \"grocery\",\n            \"status\": \"active\",\n            \"store_limit\": 10,\n            \"staff_limit\": 25,\n            \"custom_limits\": {\n                \"store_limit\": null,\n                \"staff_limit\": null\n            },\n            \"suspension_reason\": null,\n            \"approved_at\": \"2025-10-19T19:00:00+00:00\",\n            \"created_at\": \"2025-10-16T19:00:00+00:00\",\n            \"application\": {\n                \"id\": 1,\n                \"vendor_id\": 1,\n                \"status\": \"active\",\n                \"legal_name\": \"Brooks Fresh Market LLC\",\n                \"registration_number\": \"SF-2018-04471\",\n                \"tax_id\": \"00-1004471\",\n                \"contact_name\": \"Daniel Brooks\",\n                \"contact_email\": \"vendor@example.com\",\n                \"contact_phone\": \"+14155550102\",\n                \"address_line1\": \"418 Alderwood Street\",\n                \"address_line2\": null,\n                \"city\": \"San Francisco\",\n                \"state\": \"CA\",\n                \"postal_code\": \"94110\",\n                \"country\": \"US\",\n                \"review_note\": null,\n                \"submitted_at\": \"2025-10-16T19:00:00+00:00\",\n                \"reviewed_at\": \"2025-10-19T19:00:00+00:00\"\n            }\n        },\n        \"user\": {\n            \"id\": 3,\n            \"name\": \"Daniel Brooks\",\n            \"email\": \"vendor@example.com\",\n            \"phone\": \"+14155550102\",\n            \"status\": \"active\",\n            \"locale\": null,\n            \"email_verified\": true,\n            \"phone_verified\": true,\n            \"roles\": [\n                \"vendor_owner\"\n            ],\n            \"permissions\": [\n                \"vendor.store.manage\",\n                \"vendor.staff.manage\",\n                \"vendor.settings.manage\",\n                \"vendor.catalog.manage\",\n                \"vendor.inventory.manage\",\n                \"vendor.orders.manage\",\n                \"vendor.returns.manage\",\n                \"vendor.pos.use\",\n                \"vendor.pos.refund\",\n                \"vendor.pos.discount\",\n                \"vendor.finance.view\",\n                \"vendor.payouts.request\",\n                \"vendor.promotions.manage\",\n                \"vendor.support.manage\",\n                \"vendor.reports.view\"\n            ],\n            \"last_login_at\": null\n        },\n        \"is_owner\": true,\n        \"stores\": [\n            {\n                \"id\": 1,\n                \"vendor_id\": 1,\n                \"name\": \"Fresh Corner\",\n                \"slug\": \"fresh-corner\",\n                \"description\": \"Your neighborhood grocer: ripe produce, dairy, pantry staples and good coffee, around the clock.\",\n                \"phone\": \"+14155550151\",\n                \"email\": \"fresh-corner@example.com\",\n                \"address_line1\": \"418 Alderwood Street\",\n                \"address_line2\": null,\n                \"city\": \"San Francisco\",\n                \"state\": \"CA\",\n                \"postal_code\": \"94110\",\n                \"country\": \"US\",\n                \"latitude\": 37.7599,\n                \"longitude\": -122.4148,\n                \"timezone\": \"America/Los_Angeles\",\n                \"accepting_orders\": true,\n                \"delivery_enabled\": true,\n                \"pickup_enabled\": true,\n                \"prep_time_minutes\": 15,\n                \"pickup_instructions\": \"Ask at the front counter. Bring your order number.\",\n                \"suspension_reason\": null,\n                \"delivery_radius_km\": 10,\n                \"delivery_fee\": 399,\n                \"free_delivery_min\": 6000,\n                \"express_capacity\": null,\n                \"slot_capacity\": null,\n                \"status\": \"active\",\n                \"delivery_mode\": \"platform\",\n                \"closed_until\": null,\n                \"logo_url\": \"https://your-domain.com/storage/stores/1/demo-store-fresh-corner.webp\",\n                \"cover_url\": null,\n                \"zones\": [\n                    {\n                        \"id\": 1,\n                        \"name\": \"San Francisco\",\n                        \"is_open\": true\n                    }\n                ]\n            }\n        ]\n    }\n}"
+                                    "body": "{\n    \"data\": {\n        \"vendor\": {\n            \"id\": 1,\n            \"name\": \"Brooks Fresh Market\",\n            \"slug\": \"brooks-fresh-market\",\n            \"business_category\": \"grocery\",\n            \"status\": \"active\",\n            \"store_limit\": 10,\n            \"staff_limit\": 25,\n            \"custom_limits\": {\n                \"store_limit\": null,\n                \"staff_limit\": null\n            },\n            \"suspension_reason\": null,\n            \"approved_at\": \"2025-10-19T19:00:00+00:00\",\n            \"created_at\": \"2025-10-16T19:00:00+00:00\",\n            \"application\": {\n                \"id\": 1,\n                \"vendor_id\": 1,\n                \"status\": \"active\",\n                \"legal_name\": \"Brooks Fresh Market LLC\",\n                \"registration_number\": \"SF-2018-04471\",\n                \"tax_id\": \"00-1004471\",\n                \"contact_name\": \"Daniel Brooks\",\n                \"contact_email\": \"vendor@example.com\",\n                \"contact_phone\": \"+14155550102\",\n                \"address_line1\": \"418 Alderwood Street\",\n                \"address_line2\": null,\n                \"city\": \"San Francisco\",\n                \"state\": \"CA\",\n                \"postal_code\": \"94110\",\n                \"country\": \"US\",\n                \"review_note\": null,\n                \"submitted_at\": \"2025-10-16T19:00:00+00:00\",\n                \"reviewed_at\": \"2025-10-19T19:00:00+00:00\"\n            }\n        },\n        \"user\": {\n            \"id\": 3,\n            \"name\": \"Daniel Brooks\",\n            \"email\": \"vendor@example.com\",\n            \"phone\": \"+14155550102\",\n            \"status\": \"active\",\n            \"has_password\": true,\n            \"locale\": null,\n            \"email_verified\": true,\n            \"phone_verified\": true,\n            \"roles\": [\n                \"vendor_owner\"\n            ],\n            \"permissions\": [\n                \"vendor.store.manage\",\n                \"vendor.staff.manage\",\n                \"vendor.settings.manage\",\n                \"vendor.catalog.manage\",\n                \"vendor.inventory.manage\",\n                \"vendor.orders.manage\",\n                \"vendor.returns.manage\",\n                \"vendor.pos.use\",\n                \"vendor.pos.refund\",\n                \"vendor.pos.discount\",\n                \"vendor.finance.view\",\n                \"vendor.payouts.request\",\n                \"vendor.promotions.manage\",\n                \"vendor.support.manage\",\n                \"vendor.reports.view\"\n            ],\n            \"last_login_at\": null\n        },\n        \"is_owner\": true,\n        \"stores\": [\n            {\n                \"id\": 1,\n                \"vendor_id\": 1,\n                \"name\": \"Fresh Corner\",\n                \"slug\": \"fresh-corner\",\n                \"description\": \"Your neighborhood grocer: ripe produce, dairy, pantry staples and good coffee, around the clock.\",\n                \"phone\": \"+14155550151\",\n                \"email\": \"fresh-corner@example.com\",\n                \"address_line1\": \"418 Alderwood Street\",\n                \"address_line2\": null,\n                \"city\": \"San Francisco\",\n                \"state\": \"CA\",\n                \"postal_code\": \"94110\",\n                \"country\": \"US\",\n                \"latitude\": 37.7599,\n                \"longitude\": -122.4148,\n                \"timezone\": \"America/Los_Angeles\",\n                \"accepting_orders\": true,\n                \"delivery_enabled\": true,\n                \"pickup_enabled\": true,\n                \"prep_time_minutes\": 15,\n                \"pickup_instructions\": \"Ask at the front counter. Bring your order number.\",\n                \"suspension_reason\": null,\n                \"delivery_radius_km\": 10,\n                \"delivery_fee\": 399,\n                \"free_delivery_min\": 6000,\n                \"express_capacity\": null,\n                \"slot_capacity\": null,\n                \"status\": \"active\",\n                \"delivery_mode\": \"platform\",\n                \"closed_until\": null,\n                \"logo_url\": \"https://your-domain.com/storage/stores/1/demo-store-fresh-corner.webp\",\n                \"cover_url\": null,\n                \"zones\": [\n                    {\n                        \"id\": 1,\n                        \"name\": \"San Francisco\",\n                        \"is_open\": true\n                    }\n                ]\n            }\n        ]\n    }\n}"
                                 }
                             ]
                         }
@@ -8538,7 +8576,7 @@
                                         }
                                     ],
                                     "_postman_previewlanguage": "json",
-                                    "body": "{\n    \"data\": {\n        \"id\": 87,\n        \"number\": \"VD00000081-1\",\n        \"store\": {\n            \"id\": 1,\n            \"name\": \"Fresh Corner\"\n        },\n        \"status\": \"ready\",\n        \"next_status\": null,\n        \"fulfillment\": \"delivery\",\n        \"delivery_by\": \"platform\",\n        \"delivery\": {\n            \"speed\": \"express\",\n            \"slot_starts_at\": null,\n            \"slot_ends_at\": null,\n            \"promised_from\": \"2026-01-15T19:40:00+00:00\",\n            \"promised_to\": \"2026-01-15T20:00:00+00:00\",\n            \"zone\": {\n                \"id\": 1,\n                \"name\": \"San Francisco\"\n            }\n        },\n        \"business\": null,\n        \"subtotal\": 1794,\n        \"discount\": 179,\n        \"points_used\": 0,\n        \"points_discount\": 0,\n        \"delivery_fee\": 599,\n        \"tax\": 0,\n        \"total\": 2214,\n        \"can_cancel\": false,\n        \"accept_by\": \"2026-01-15T19:10:00+00:00\",\n        \"accepted_at\": \"2026-01-15T19:00:00+00:00\",\n        \"completed_at\": null,\n        \"closed_at\": null,\n        \"closed_by\": null,\n        \"close_reason\": null,\n        \"created_at\": \"2026-01-15T19:00:00+00:00\",\n        \"items\": [\n            {\n                \"id\": 174,\n                \"product_id\": 5,\n                \"variant_id\": 5,\n                \"name\": \"Fresh whole milk (1 L)\",\n                \"option\": null,\n                \"sku\": \"DEMO-MILK-1L\",\n                \"cover_url\": \"https://your-domain.com/storage/products/5/demo-milk.webp\",\n                \"unit_price\": 299,\n                \"price_source\": \"regular\",\n                \"retail_price\": 299,\n                \"quantity\": 6,\n                \"line_total\": 1794\n            }\n        ],\n        \"rider_task\": {\n            \"status\": \"at_pickup\",\n            \"rider_name\": \"Maya Patel\",\n            \"rider_phone\": \"+14155550103\",\n            \"pickup_code\": \"691298\"\n        },\n        \"events\": [\n            {\n                \"status\": \"pending\",\n                \"actor\": \"customer\",\n                \"note\": null,\n                \"created_at\": \"2026-01-15T19:00:00+00:00\"\n            }\n        ],\n        \"order\": {\n            \"id\": 81,\n            \"number\": \"VD00000081\",\n            \"payment_method\": \"cash\",\n            \"payment_status\": \"pending\",\n            \"customer\": {\n                \"name\": \"Emma Clark\",\n                \"phone\": null\n            },\n            \"address\": {\n                \"recipient_name\": \"Emma Clark\",\n                \"phone\": \"+14155550123\",\n                \"address_line1\": \"27 Alderwood Street\",\n                \"address_line2\": null,\n                \"city\": \"San Francisco\",\n                \"state\": \"CA\",\n                \"postal_code\": \"94110\",\n                \"country\": \"US\",\n                \"latitude\": 37.761,\n                \"longitude\": -122.416,\n                \"instructions\": null\n            }\n        }\n    }\n}"
+                                    "body": "{\n    \"data\": {\n        \"id\": 87,\n        \"number\": \"VD00000081-1\",\n        \"store\": {\n            \"id\": 1,\n            \"name\": \"Fresh Corner\"\n        },\n        \"status\": \"ready\",\n        \"next_status\": null,\n        \"fulfillment\": \"delivery\",\n        \"delivery_by\": \"platform\",\n        \"delivery\": {\n            \"speed\": \"express\",\n            \"slot_starts_at\": null,\n            \"slot_ends_at\": null,\n            \"promised_from\": \"2026-01-15T19:40:00+00:00\",\n            \"promised_to\": \"2026-01-15T20:00:00+00:00\",\n            \"zone\": {\n                \"id\": 1,\n                \"name\": \"San Francisco\"\n            }\n        },\n        \"business\": null,\n        \"subtotal\": 1794,\n        \"discount\": 179,\n        \"points_used\": 0,\n        \"points_discount\": 0,\n        \"delivery_fee\": 599,\n        \"tax\": 0,\n        \"total\": 2214,\n        \"can_cancel\": false,\n        \"accept_by\": \"2026-01-15T19:10:00+00:00\",\n        \"accepted_at\": \"2026-01-15T19:00:00+00:00\",\n        \"completed_at\": null,\n        \"closed_at\": null,\n        \"closed_by\": null,\n        \"close_reason\": null,\n        \"created_at\": \"2026-01-15T19:00:00+00:00\",\n        \"items\": [\n            {\n                \"id\": 174,\n                \"product_id\": 5,\n                \"variant_id\": 5,\n                \"name\": \"Fresh whole milk (1 L)\",\n                \"option\": null,\n                \"sku\": \"DEMO-MILK-1L\",\n                \"cover_url\": \"https://your-domain.com/storage/products/5/demo-milk.webp\",\n                \"unit_price\": 299,\n                \"price_source\": \"regular\",\n                \"retail_price\": 299,\n                \"quantity\": 6,\n                \"line_total\": 1794\n            }\n        ],\n        \"rider_task\": {\n            \"status\": \"at_pickup\",\n            \"rider_name\": \"Maya Patel\",\n            \"rider_phone\": \"+14155550103\",\n            \"pickup_code\": \"380110\"\n        },\n        \"events\": [\n            {\n                \"status\": \"pending\",\n                \"actor\": \"customer\",\n                \"note\": null,\n                \"created_at\": \"2026-01-15T19:00:00+00:00\"\n            }\n        ],\n        \"order\": {\n            \"id\": 81,\n            \"number\": \"VD00000081\",\n            \"payment_method\": \"cash\",\n            \"payment_status\": \"pending\",\n            \"customer\": {\n                \"name\": \"Emma Clark\",\n                \"phone\": null\n            },\n            \"address\": {\n                \"recipient_name\": \"Emma Clark\",\n                \"phone\": \"+14155550123\",\n                \"address_line1\": \"27 Alderwood Street\",\n                \"address_line2\": null,\n                \"city\": \"San Francisco\",\n                \"state\": \"CA\",\n                \"postal_code\": \"94110\",\n                \"country\": \"US\",\n                \"latitude\": 37.761,\n                \"longitude\": -122.416,\n                \"instructions\": null\n            }\n        }\n    }\n}"
                                 }
                             ]
                         },
@@ -8620,7 +8658,7 @@
                                         }
                                     ],
                                     "_postman_previewlanguage": "json",
-                                    "body": "{\n    \"data\": {\n        \"id\": 87,\n        \"number\": \"VD00000081-1\",\n        \"store\": {\n            \"id\": 1,\n            \"name\": \"Fresh Corner\"\n        },\n        \"status\": \"accepted\",\n        \"next_status\": \"preparing\",\n        \"fulfillment\": \"delivery\",\n        \"delivery_by\": \"platform\",\n        \"delivery\": {\n            \"speed\": \"express\",\n            \"slot_starts_at\": null,\n            \"slot_ends_at\": null,\n            \"promised_from\": \"2026-01-15T19:40:00+00:00\",\n            \"promised_to\": \"2026-01-15T20:00:00+00:00\",\n            \"zone\": {\n                \"id\": 1,\n                \"name\": \"San Francisco\"\n            }\n        },\n        \"business\": null,\n        \"subtotal\": 1794,\n        \"discount\": 179,\n        \"points_used\": 0,\n        \"points_discount\": 0,\n        \"delivery_fee\": 599,\n        \"tax\": 0,\n        \"total\": 2214,\n        \"can_cancel\": false,\n        \"accept_by\": \"2026-01-15T19:10:00+00:00\",\n        \"accepted_at\": \"2026-01-15T19:00:00+00:00\",\n        \"completed_at\": null,\n        \"closed_at\": null,\n        \"closed_by\": null,\n        \"close_reason\": null,\n        \"created_at\": \"2026-01-15T19:00:00+00:00\",\n        \"items\": [\n            {\n                \"id\": 174,\n                \"product_id\": 5,\n                \"variant_id\": 5,\n                \"name\": \"Fresh whole milk (1 L)\",\n                \"option\": null,\n                \"sku\": \"DEMO-MILK-1L\",\n                \"cover_url\": \"https://your-domain.com/storage/products/5/demo-milk.webp\",\n                \"unit_price\": 299,\n                \"price_source\": \"regular\",\n                \"retail_price\": 299,\n                \"quantity\": 6,\n                \"line_total\": 1794\n            }\n        ],\n        \"rider_task\": {\n            \"status\": \"unassigned\",\n            \"rider_name\": null,\n            \"rider_phone\": null,\n            \"pickup_code\": \"691298\"\n        },\n        \"events\": [\n            {\n                \"status\": \"pending\",\n                \"actor\": \"customer\",\n                \"note\": null,\n                \"created_at\": \"2026-01-15T19:00:00+00:00\"\n            }\n        ],\n        \"order\": {\n            \"id\": 81,\n            \"number\": \"VD00000081\",\n            \"payment_method\": \"cash\",\n            \"payment_status\": \"pending\",\n            \"customer\": {\n                \"name\": \"Emma Clark\",\n                \"phone\": null\n            },\n            \"address\": {\n                \"recipient_name\": \"Emma Clark\",\n                \"phone\": \"+14155550123\",\n                \"address_line1\": \"27 Alderwood Street\",\n                \"address_line2\": null,\n                \"city\": \"San Francisco\",\n                \"state\": \"CA\",\n                \"postal_code\": \"94110\",\n                \"country\": \"US\",\n                \"latitude\": 37.761,\n                \"longitude\": -122.416,\n                \"instructions\": null\n            }\n        }\n    },\n    \"message\": \"Order accepted.\"\n}"
+                                    "body": "{\n    \"data\": {\n        \"id\": 87,\n        \"number\": \"VD00000081-1\",\n        \"store\": {\n            \"id\": 1,\n            \"name\": \"Fresh Corner\"\n        },\n        \"status\": \"accepted\",\n        \"next_status\": \"preparing\",\n        \"fulfillment\": \"delivery\",\n        \"delivery_by\": \"platform\",\n        \"delivery\": {\n            \"speed\": \"express\",\n            \"slot_starts_at\": null,\n            \"slot_ends_at\": null,\n            \"promised_from\": \"2026-01-15T19:40:00+00:00\",\n            \"promised_to\": \"2026-01-15T20:00:00+00:00\",\n            \"zone\": {\n                \"id\": 1,\n                \"name\": \"San Francisco\"\n            }\n        },\n        \"business\": null,\n        \"subtotal\": 1794,\n        \"discount\": 179,\n        \"points_used\": 0,\n        \"points_discount\": 0,\n        \"delivery_fee\": 599,\n        \"tax\": 0,\n        \"total\": 2214,\n        \"can_cancel\": false,\n        \"accept_by\": \"2026-01-15T19:10:00+00:00\",\n        \"accepted_at\": \"2026-01-15T19:00:00+00:00\",\n        \"completed_at\": null,\n        \"closed_at\": null,\n        \"closed_by\": null,\n        \"close_reason\": null,\n        \"created_at\": \"2026-01-15T19:00:00+00:00\",\n        \"items\": [\n            {\n                \"id\": 174,\n                \"product_id\": 5,\n                \"variant_id\": 5,\n                \"name\": \"Fresh whole milk (1 L)\",\n                \"option\": null,\n                \"sku\": \"DEMO-MILK-1L\",\n                \"cover_url\": \"https://your-domain.com/storage/products/5/demo-milk.webp\",\n                \"unit_price\": 299,\n                \"price_source\": \"regular\",\n                \"retail_price\": 299,\n                \"quantity\": 6,\n                \"line_total\": 1794\n            }\n        ],\n        \"rider_task\": {\n            \"status\": \"unassigned\",\n            \"rider_name\": null,\n            \"rider_phone\": null,\n            \"pickup_code\": \"380110\"\n        },\n        \"events\": [\n            {\n                \"status\": \"pending\",\n                \"actor\": \"customer\",\n                \"note\": null,\n                \"created_at\": \"2026-01-15T19:00:00+00:00\"\n            }\n        ],\n        \"order\": {\n            \"id\": 81,\n            \"number\": \"VD00000081\",\n            \"payment_method\": \"cash\",\n            \"payment_status\": \"pending\",\n            \"customer\": {\n                \"name\": \"Emma Clark\",\n                \"phone\": null\n            },\n            \"address\": {\n                \"recipient_name\": \"Emma Clark\",\n                \"phone\": \"+14155550123\",\n                \"address_line1\": \"27 Alderwood Street\",\n                \"address_line2\": null,\n                \"city\": \"San Francisco\",\n                \"state\": \"CA\",\n                \"postal_code\": \"94110\",\n                \"country\": \"US\",\n                \"latitude\": 37.761,\n                \"longitude\": -122.416,\n                \"instructions\": null\n            }\n        }\n    },\n    \"message\": \"Order accepted.\"\n}"
                                 }
                             ]
                         },
@@ -8765,7 +8803,7 @@
                                         }
                                     ],
                                     "_postman_previewlanguage": "json",
-                                    "body": "{\n    \"data\": {\n        \"id\": 87,\n        \"number\": \"VD00000081-1\",\n        \"store\": {\n            \"id\": 1,\n            \"name\": \"Fresh Corner\"\n        },\n        \"status\": \"preparing\",\n        \"next_status\": \"ready\",\n        \"fulfillment\": \"delivery\",\n        \"delivery_by\": \"platform\",\n        \"delivery\": {\n            \"speed\": \"express\",\n            \"slot_starts_at\": null,\n            \"slot_ends_at\": null,\n            \"promised_from\": \"2026-01-15T19:40:00+00:00\",\n            \"promised_to\": \"2026-01-15T20:00:00+00:00\",\n            \"zone\": {\n                \"id\": 1,\n                \"name\": \"San Francisco\"\n            }\n        },\n        \"business\": null,\n        \"subtotal\": 1794,\n        \"discount\": 179,\n        \"points_used\": 0,\n        \"points_discount\": 0,\n        \"delivery_fee\": 599,\n        \"tax\": 0,\n        \"total\": 2214,\n        \"can_cancel\": false,\n        \"accept_by\": \"2026-01-15T19:10:00+00:00\",\n        \"accepted_at\": \"2026-01-15T19:00:00+00:00\",\n        \"completed_at\": null,\n        \"closed_at\": null,\n        \"closed_by\": null,\n        \"close_reason\": null,\n        \"created_at\": \"2026-01-15T19:00:00+00:00\",\n        \"items\": [\n            {\n                \"id\": 174,\n                \"product_id\": 5,\n                \"variant_id\": 5,\n                \"name\": \"Fresh whole milk (1 L)\",\n                \"option\": null,\n                \"sku\": \"DEMO-MILK-1L\",\n                \"cover_url\": \"https://your-domain.com/storage/products/5/demo-milk.webp\",\n                \"unit_price\": 299,\n                \"price_source\": \"regular\",\n                \"retail_price\": 299,\n                \"quantity\": 6,\n                \"line_total\": 1794\n            }\n        ],\n        \"rider_task\": {\n            \"status\": \"unassigned\",\n            \"rider_name\": null,\n            \"rider_phone\": null,\n            \"pickup_code\": \"691298\"\n        },\n        \"events\": [\n            {\n                \"status\": \"pending\",\n                \"actor\": \"customer\",\n                \"note\": null,\n                \"created_at\": \"2026-01-15T19:00:00+00:00\"\n            }\n        ],\n        \"order\": {\n            \"id\": 81,\n            \"number\": \"VD00000081\",\n            \"payment_method\": \"cash\",\n            \"payment_status\": \"pending\",\n            \"customer\": {\n                \"name\": \"Emma Clark\",\n                \"phone\": null\n            },\n            \"address\": {\n                \"recipient_name\": \"Emma Clark\",\n                \"phone\": \"+14155550123\",\n                \"address_line1\": \"27 Alderwood Street\",\n                \"address_line2\": null,\n                \"city\": \"San Francisco\",\n                \"state\": \"CA\",\n                \"postal_code\": \"94110\",\n                \"country\": \"US\",\n                \"latitude\": 37.761,\n                \"longitude\": -122.416,\n                \"instructions\": null\n            }\n        }\n    },\n    \"message\": \"Order updated.\"\n}"
+                                    "body": "{\n    \"data\": {\n        \"id\": 87,\n        \"number\": \"VD00000081-1\",\n        \"store\": {\n            \"id\": 1,\n            \"name\": \"Fresh Corner\"\n        },\n        \"status\": \"preparing\",\n        \"next_status\": \"ready\",\n        \"fulfillment\": \"delivery\",\n        \"delivery_by\": \"platform\",\n        \"delivery\": {\n            \"speed\": \"express\",\n            \"slot_starts_at\": null,\n            \"slot_ends_at\": null,\n            \"promised_from\": \"2026-01-15T19:40:00+00:00\",\n            \"promised_to\": \"2026-01-15T20:00:00+00:00\",\n            \"zone\": {\n                \"id\": 1,\n                \"name\": \"San Francisco\"\n            }\n        },\n        \"business\": null,\n        \"subtotal\": 1794,\n        \"discount\": 179,\n        \"points_used\": 0,\n        \"points_discount\": 0,\n        \"delivery_fee\": 599,\n        \"tax\": 0,\n        \"total\": 2214,\n        \"can_cancel\": false,\n        \"accept_by\": \"2026-01-15T19:10:00+00:00\",\n        \"accepted_at\": \"2026-01-15T19:00:00+00:00\",\n        \"completed_at\": null,\n        \"closed_at\": null,\n        \"closed_by\": null,\n        \"close_reason\": null,\n        \"created_at\": \"2026-01-15T19:00:00+00:00\",\n        \"items\": [\n            {\n                \"id\": 174,\n                \"product_id\": 5,\n                \"variant_id\": 5,\n                \"name\": \"Fresh whole milk (1 L)\",\n                \"option\": null,\n                \"sku\": \"DEMO-MILK-1L\",\n                \"cover_url\": \"https://your-domain.com/storage/products/5/demo-milk.webp\",\n                \"unit_price\": 299,\n                \"price_source\": \"regular\",\n                \"retail_price\": 299,\n                \"quantity\": 6,\n                \"line_total\": 1794\n            }\n        ],\n        \"rider_task\": {\n            \"status\": \"unassigned\",\n            \"rider_name\": null,\n            \"rider_phone\": null,\n            \"pickup_code\": \"380110\"\n        },\n        \"events\": [\n            {\n                \"status\": \"pending\",\n                \"actor\": \"customer\",\n                \"note\": null,\n                \"created_at\": \"2026-01-15T19:00:00+00:00\"\n            }\n        ],\n        \"order\": {\n            \"id\": 81,\n            \"number\": \"VD00000081\",\n            \"payment_method\": \"cash\",\n            \"payment_status\": \"pending\",\n            \"customer\": {\n                \"name\": \"Emma Clark\",\n                \"phone\": null\n            },\n            \"address\": {\n                \"recipient_name\": \"Emma Clark\",\n                \"phone\": \"+14155550123\",\n                \"address_line1\": \"27 Alderwood Street\",\n                \"address_line2\": null,\n                \"city\": \"San Francisco\",\n                \"state\": \"CA\",\n                \"postal_code\": \"94110\",\n                \"country\": \"US\",\n                \"latitude\": 37.761,\n                \"longitude\": -122.416,\n                \"instructions\": null\n            }\n        }\n    },\n    \"message\": \"Order updated.\"\n}"
                                 }
                             ]
                         },
@@ -14809,6 +14847,39 @@
             "description": "For the Admin panel. Each endpoint needs the permission shown.",
             "item": [
                 {
+                    "name": "Dashboard",
+                    "item": [
+                        {
+                            "name": "Get dashboard",
+                            "request": {
+                                "method": "GET",
+                                "header": [
+                                    {
+                                        "key": "Accept",
+                                        "value": "application/json"
+                                    },
+                                    {
+                                        "key": "X-Locale",
+                                        "value": "{{locale}}"
+                                    }
+                                ],
+                                "url": {
+                                    "raw": "{{baseUrl}}/admin/dashboard",
+                                    "host": [
+                                        "{{baseUrl}}"
+                                    ],
+                                    "path": [
+                                        "admin",
+                                        "dashboard"
+                                    ]
+                                },
+                                "description": "Get dashboard."
+                            },
+                            "response": []
+                        }
+                    ]
+                },
+                {
                     "name": "Staff",
                     "item": [
                         {
@@ -18136,6 +18207,142 @@
                     "name": "Settings",
                     "item": [
                         {
+                            "name": "Get marketplace settings",
+                            "request": {
+                                "method": "GET",
+                                "header": [
+                                    {
+                                        "key": "Accept",
+                                        "value": "application/json"
+                                    },
+                                    {
+                                        "key": "X-Locale",
+                                        "value": "{{locale}}"
+                                    }
+                                ],
+                                "url": {
+                                    "raw": "{{baseUrl}}/admin/settings/marketplace",
+                                    "host": [
+                                        "{{baseUrl}}"
+                                    ],
+                                    "path": [
+                                        "admin",
+                                        "settings",
+                                        "marketplace"
+                                    ]
+                                },
+                                "description": "Get marketplace settings.\n\nNeeds: permission `settings.manage`."
+                            },
+                            "response": []
+                        },
+                        {
+                            "name": "Update marketplace settings",
+                            "request": {
+                                "method": "PUT",
+                                "header": [
+                                    {
+                                        "key": "Accept",
+                                        "value": "application/json"
+                                    },
+                                    {
+                                        "key": "X-Locale",
+                                        "value": "{{locale}}"
+                                    }
+                                ],
+                                "url": {
+                                    "raw": "{{baseUrl}}/admin/settings/marketplace",
+                                    "host": [
+                                        "{{baseUrl}}"
+                                    ],
+                                    "path": [
+                                        "admin",
+                                        "settings",
+                                        "marketplace"
+                                    ]
+                                },
+                                "description": "Update marketplace settings.\n\nNeeds: permission `settings.manage`.",
+                                "body": {
+                                    "mode": "raw",
+                                    "raw": "{\n    \"name\": \"Example name\",\n    \"support_email\": \"user@example.com\",\n    \"support_phone\": \"text\"\n}",
+                                    "options": {
+                                        "raw": {
+                                            "language": "json"
+                                        }
+                                    }
+                                }
+                            },
+                            "response": []
+                        },
+                        {
+                            "name": "Update logo settings",
+                            "request": {
+                                "method": "POST",
+                                "header": [
+                                    {
+                                        "key": "Accept",
+                                        "value": "application/json"
+                                    },
+                                    {
+                                        "key": "X-Locale",
+                                        "value": "{{locale}}"
+                                    }
+                                ],
+                                "url": {
+                                    "raw": "{{baseUrl}}/admin/settings/marketplace/logo",
+                                    "host": [
+                                        "{{baseUrl}}"
+                                    ],
+                                    "path": [
+                                        "admin",
+                                        "settings",
+                                        "marketplace",
+                                        "logo"
+                                    ]
+                                },
+                                "description": "Update logo settings.\n\nNeeds: permission `settings.manage`.",
+                                "body": {
+                                    "mode": "formdata",
+                                    "formdata": [
+                                        {
+                                            "key": "file",
+                                            "type": "file"
+                                        }
+                                    ]
+                                }
+                            },
+                            "response": []
+                        },
+                        {
+                            "name": "Update logo settings",
+                            "request": {
+                                "method": "DELETE",
+                                "header": [
+                                    {
+                                        "key": "Accept",
+                                        "value": "application/json"
+                                    },
+                                    {
+                                        "key": "X-Locale",
+                                        "value": "{{locale}}"
+                                    }
+                                ],
+                                "url": {
+                                    "raw": "{{baseUrl}}/admin/settings/marketplace/logo",
+                                    "host": [
+                                        "{{baseUrl}}"
+                                    ],
+                                    "path": [
+                                        "admin",
+                                        "settings",
+                                        "marketplace",
+                                        "logo"
+                                    ]
+                                },
+                                "description": "Update logo settings.\n\nNeeds: permission `settings.manage`."
+                            },
+                            "response": []
+                        },
+                        {
                             "name": "Get tax settings",
                             "request": {
                                 "method": "GET",
@@ -18850,6 +19057,132 @@
                                         }
                                     }
                                 }
+                            },
+                            "response": []
+                        },
+                        {
+                            "name": "Get firebase settings",
+                            "request": {
+                                "method": "GET",
+                                "header": [
+                                    {
+                                        "key": "Accept",
+                                        "value": "application/json"
+                                    },
+                                    {
+                                        "key": "X-Locale",
+                                        "value": "{{locale}}"
+                                    }
+                                ],
+                                "url": {
+                                    "raw": "{{baseUrl}}/admin/settings/firebase",
+                                    "host": [
+                                        "{{baseUrl}}"
+                                    ],
+                                    "path": [
+                                        "admin",
+                                        "settings",
+                                        "firebase"
+                                    ]
+                                },
+                                "description": "Get firebase settings.\n\nNeeds: permission `settings.manage`."
+                            },
+                            "response": []
+                        },
+                        {
+                            "name": "Update firebase settings",
+                            "request": {
+                                "method": "POST",
+                                "header": [
+                                    {
+                                        "key": "Accept",
+                                        "value": "application/json"
+                                    },
+                                    {
+                                        "key": "X-Locale",
+                                        "value": "{{locale}}"
+                                    }
+                                ],
+                                "url": {
+                                    "raw": "{{baseUrl}}/admin/settings/firebase",
+                                    "host": [
+                                        "{{baseUrl}}"
+                                    ],
+                                    "path": [
+                                        "admin",
+                                        "settings",
+                                        "firebase"
+                                    ]
+                                },
+                                "description": "Update firebase settings.\n\nNeeds: permission `settings.manage`.",
+                                "body": {
+                                    "mode": "formdata",
+                                    "formdata": [
+                                        {
+                                            "key": "file",
+                                            "type": "file"
+                                        }
+                                    ]
+                                }
+                            },
+                            "response": []
+                        },
+                        {
+                            "name": "Update firebase settings",
+                            "request": {
+                                "method": "DELETE",
+                                "header": [
+                                    {
+                                        "key": "Accept",
+                                        "value": "application/json"
+                                    },
+                                    {
+                                        "key": "X-Locale",
+                                        "value": "{{locale}}"
+                                    }
+                                ],
+                                "url": {
+                                    "raw": "{{baseUrl}}/admin/settings/firebase",
+                                    "host": [
+                                        "{{baseUrl}}"
+                                    ],
+                                    "path": [
+                                        "admin",
+                                        "settings",
+                                        "firebase"
+                                    ]
+                                },
+                                "description": "Update firebase settings.\n\nNeeds: permission `settings.manage`."
+                            },
+                            "response": []
+                        },
+                        {
+                            "name": "Update check settings",
+                            "request": {
+                                "method": "POST",
+                                "header": [
+                                    {
+                                        "key": "Accept",
+                                        "value": "application/json"
+                                    },
+                                    {
+                                        "key": "X-Locale",
+                                        "value": "{{locale}}"
+                                    }
+                                ],
+                                "url": {
+                                    "raw": "{{baseUrl}}/admin/settings/firebase/check",
+                                    "host": [
+                                        "{{baseUrl}}"
+                                    ],
+                                    "path": [
+                                        "admin",
+                                        "settings",
+                                        "firebase",
+                                        "check"
+                                    ]
+                                },
+                                "description": "Update check settings.\n\nChecks the key with Google; no phone receives a message.\n\nNeeds: permission `settings.manage`."
                             },
                             "response": []
                         },
@@ -19915,6 +20248,43 @@
                                     ]
                                 },
                                 "description": "Download a rider document.\n\nNeeds: permission `delivery.view`."
+                            },
+                            "response": []
+                        },
+                        {
+                            "name": "Create rider",
+                            "request": {
+                                "method": "POST",
+                                "header": [
+                                    {
+                                        "key": "Accept",
+                                        "value": "application/json"
+                                    },
+                                    {
+                                        "key": "X-Locale",
+                                        "value": "{{locale}}"
+                                    }
+                                ],
+                                "url": {
+                                    "raw": "{{baseUrl}}/admin/riders",
+                                    "host": [
+                                        "{{baseUrl}}"
+                                    ],
+                                    "path": [
+                                        "admin",
+                                        "riders"
+                                    ]
+                                },
+                                "description": "Create rider.\n\nNeeds: permission `delivery.manage`.",
+                                "body": {
+                                    "mode": "raw",
+                                    "raw": "{\n    \"name\": \"Example name\",\n    \"email\": \"user@example.com\",\n    \"phone\": \"+14155550123\",\n    \"vehicle_type\": \"bicycle\",\n    \"vehicle_plate\": \"text\",\n    \"zone_ids\": [\n        1\n    ]\n}",
+                                    "options": {
+                                        "raw": {
+                                            "language": "json"
+                                        }
+                                    }
+                                }
                             },
                             "response": []
                         },
