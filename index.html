@@ -1109,7 +1109,7 @@ npm start
 </tr>
 </tbody>
 </table>
-<p>Redis is not needed.</p>
+<p>Redis is not needed. On a busy site, use Redis for the cache (<code>CACHE_STORE=redis</code>): it handles many requests at once better than the database.</p>
 <h3 id="deployment-nginx-for-the-backend">nginx for the backend</h3>
 <p>Save as <code>/etc/nginx/sites-available/vendora-api</code>:</p>
 <pre><code class="language-nginx">server {
@@ -1624,7 +1624,7 @@ php artisan queue:restart
 <tr>
 <td><code>CACHE_STORE</code></td>
 <td><code>database</code></td>
-<td>Keep it, or use <code>redis</code> if your server has Redis</td>
+<td>Keep it, or use <code>redis</code> if your server has Redis (better for busy sites)</td>
 </tr>
 <tr>
 <td><code>REDIS_*</code>, <code>MEMCACHED_HOST</code></td>
