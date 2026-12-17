@@ -1196,7 +1196,7 @@ sudo certbot --nginx -d api.example.com -d www.example.com
 <h3 id="deployment-backend-behind-a-proxy">Backend behind a proxy</h3>
 <p>Skip this part when visitors reach the backend's nginx or Apache directly.</p>
 <p>Behind Cloudflare, a load balancer or another proxy, the backend sees the proxy's address instead of the visitor's. All visitors then share one request limit, and links may start with <code>http://</code>. Tell the backend which proxy to believe in its <code>.env</code>:</p>
-<pre><code class="language-dotenv">TRUSTED_PROXIES=10.0.0.5
+<pre><code class="language-dotenv">TRUSTED_PROXIES=192.0.2.10
 </code></pre>
 <table>
 <thead>
@@ -1208,7 +1208,7 @@ sudo certbot --nginx -d api.example.com -d www.example.com
 <tbody>
 <tr>
 <td>Your own proxy or load balancer</td>
-<td>Its address or range, such as <code>10.0.0.5</code> or <code>10.0.0.0/8</code>. Separate several with commas</td>
+<td>Its address or range, such as <code>192.0.2.10</code> or <code>192.0.2.0/24</code>. Separate several with commas</td>
 </tr>
 <tr>
 <td>Cloudflare</td>
@@ -1383,12 +1383,12 @@ sudo chmod 640 .env
 </li>
 <li>
 <p>Add the cron job. Use the full path to PHP that your hosting gives you:</p>
-<pre><code class="language-cron">* * * * * /usr/local/bin/php &quot;/home/USER/vendora_backend/artisan&quot; schedule:run &gt;&gt; /dev/null 2&gt;&amp;1
+<pre><code class="language-cron">* * * * * /usr/local/bin/php &quot;/home/username/vendora_backend/artisan&quot; schedule:run &gt;&gt; /dev/null 2&gt;&amp;1
 </code></pre>
 </li>
 <li>
 <p>Shared hosting rarely allows a worker that runs all the time. Use a second cron job that empties the queue every minute:</p>
-<pre><code class="language-cron">* * * * * /usr/local/bin/php &quot;/home/USER/vendora_backend/artisan&quot; queue:work --stop-when-empty --max-time=50 --tries=3 &gt;&gt; /dev/null 2&gt;&amp;1
+<pre><code class="language-cron">* * * * * /usr/local/bin/php &quot;/home/username/vendora_backend/artisan&quot; queue:work --stop-when-empty --max-time=50 --tries=3 &gt;&gt; /dev/null 2&gt;&amp;1
 </code></pre>
 </li>
 </ol>
@@ -3354,7 +3354,7 @@ storePassword=your-keystore-password
 keyAlias=upload
 keyPassword=your-keystore-password
 </code></pre>
-<p>On Windows, write the path with forward slashes: <code>C:/Users/you/upload-keystore.jks</code>.</p>
+<p>On Windows, write the path with forward slashes: <code>C:/path/to/upload-keystore.jks</code>.</p>
 </li>
 </ol>
 <p>Keep the keystore and its password in a safe place, and make a backup. Never send them to anyone. Without <code>key.properties</code>, a release build is signed with a test key and Google Play refuses it.</p>
@@ -3910,6 +3910,7 @@ Authorization: Bearer 1|your-token</code></pre>
         },
         &quot;api_version&quot;: &quot;v1&quot;,
         &quot;demo_mode&quot;: false,
+        &quot;demo&quot;: null,
         &quot;default_locale&quot;: &quot;en&quot;,
         &quot;locales&quot;: [
             &quot;en&quot;,
@@ -6226,7 +6227,7 @@ Authorization: Bearer 1|your-token</code></pre>
                 &quot;longitude&quot;: -122.4155,
                 &quot;located_at&quot;: &quot;2026-01-15T19:00:00+00:00&quot;
             },
-            &quot;delivery_code&quot;: &quot;652214&quot;,
+            &quot;delivery_code&quot;: &quot;123456&quot;,
             &quot;promised_from&quot;: &quot;2026-01-15T19:40:00+00:00&quot;,
             &quot;promised_to&quot;: &quot;2026-01-15T20:00:00+00:00&quot;
         }
@@ -8563,7 +8564,7 @@ Authorization: Bearer 1|your-token</code></pre>
             &quot;status&quot;: &quot;at_pickup&quot;,
             &quot;rider_name&quot;: &quot;Maya Patel&quot;,
             &quot;rider_phone&quot;: &quot;+14155550103&quot;,
-            &quot;pickup_code&quot;: &quot;790847&quot;
+            &quot;pickup_code&quot;: &quot;123456&quot;
         },
         &quot;events&quot;: [
             {
@@ -8666,7 +8667,7 @@ Authorization: Bearer 1|your-token</code></pre>
             &quot;status&quot;: &quot;unassigned&quot;,
             &quot;rider_name&quot;: null,
             &quot;rider_phone&quot;: null,
-            &quot;pickup_code&quot;: &quot;790847&quot;
+            &quot;pickup_code&quot;: &quot;123456&quot;
         },
         &quot;events&quot;: [
             {
@@ -8798,7 +8799,7 @@ Authorization: Bearer 1|your-token</code></pre>
             &quot;status&quot;: &quot;unassigned&quot;,
             &quot;rider_name&quot;: null,
             &quot;rider_phone&quot;: null,
-            &quot;pickup_code&quot;: &quot;790847&quot;
+            &quot;pickup_code&quot;: &quot;123456&quot;
         },
         &quot;events&quot;: [
             {
@@ -11434,7 +11435,7 @@ Authorization: Bearer 1|your-token</code></pre>
 </tbody></table></div>
 <p class="label">Example request</p>
 <pre><code>{
-    &quot;code&quot;: &quot;790847&quot;
+    &quot;code&quot;: &quot;123456&quot;
 }</code></pre>
 <p class="label">Example response (200)</p>
 <pre><code>{
@@ -11514,7 +11515,7 @@ Authorization: Bearer 1|your-token</code></pre>
 </tbody></table></div>
 <p class="label">Example request</p>
 <pre><code>{
-    &quot;code&quot;: &quot;652214&quot;,
+    &quot;code&quot;: &quot;123456&quot;,
     &quot;notes&quot;: &quot;Left with the customer.&quot;
 }</code></pre>
 <p class="label">Example response (200)</p>
