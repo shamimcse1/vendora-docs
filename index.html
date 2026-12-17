@@ -3836,7 +3836,7 @@ VENDORA_CURRENCY_MINOR_UNITS=2
 </section>
 <section id="api">
 <h2>API Reference</h2>
-<p>The apps, the website and the panels all use this REST API. It has 513 endpoints. Import <a href="api/Vendora.postman_collection.json">the Postman collection</a> to try them.</p>
+<p>The apps, the website and the panels all use this REST API. It has 515 endpoints. Import <a href="api/Vendora.postman_collection.json">the Postman collection</a> to try them.</p>
 <h3 id="api-basics">Basics</h3>
 <h4 id="api-address">Address</h4>
 <p>Every endpoint starts with your backend's address and <code>/api/v1</code>:</p>
@@ -4828,6 +4828,36 @@ Authorization: Bearer 1|your-token</code></pre>
 <summary><span class="method method-get">GET</span> <code>auth/panel/{panel}/me</code> <span class="endpoint-title">Get the account signed in to the panel</span></summary>
 <div class="endpoint-body">
 <p><strong>Access:</strong> token</p>
+</div>
+</details>
+<details class="endpoint" id="api-auth-panel-profile">
+<summary><span class="method method-put">PUT</span> <code>auth/panel/{panel}/profile</code> <span class="endpoint-title">Update profile of panel</span></summary>
+<div class="endpoint-body">
+<p><strong>Access:</strong> token</p>
+<div class="table"><table>
+<thead><tr><th>Field</th><th>Type</th><th>Required</th><th>Rules</th></tr></thead>
+<tbody>
+<tr><td><code>name</code></td><td>string</td><td>yes
+</td><td>at most 120 characters
+</td></tr>
+</tbody></table></div>
+</div>
+</details>
+<details class="endpoint" id="api-auth-panel-password">
+<summary><span class="method method-put">PUT</span> <code>auth/panel/{panel}/password</code> <span class="endpoint-title">Update password of panel</span></summary>
+<div class="endpoint-body">
+<p>Keeps this session and signs the account out of its apps.
+</p>
+<p><strong>Access:</strong> token</p>
+<div class="table"><table>
+<thead><tr><th>Field</th><th>Type</th><th>Required</th><th>Rules</th></tr></thead>
+<tbody>
+<tr><td><code>current_password</code></td><td>string</td><td>yes
+</td><td></td></tr>
+<tr><td><code>password</code></td><td>string</td><td>yes
+</td><td>at least 8 characters with a letter, a number and a symbol
+</td></tr>
+</tbody></table></div>
 </div>
 </details>
 <details class="endpoint" id="api-auth-me">
@@ -6195,7 +6225,7 @@ Authorization: Bearer 1|your-token</code></pre>
                 &quot;longitude&quot;: -122.4155,
                 &quot;located_at&quot;: &quot;2026-01-15T19:00:00+00:00&quot;
             },
-            &quot;delivery_code&quot;: &quot;304775&quot;,
+            &quot;delivery_code&quot;: &quot;226988&quot;,
             &quot;promised_from&quot;: &quot;2026-01-15T19:40:00+00:00&quot;,
             &quot;promised_to&quot;: &quot;2026-01-15T20:00:00+00:00&quot;
         }
@@ -7216,8 +7246,10 @@ Authorization: Bearer 1|your-token</code></pre>
 <details class="endpoint" id="api-vendor-payout-account-update">
 <summary><span class="method method-put">PUT</span> <code>vendor/payout-account</code> <span class="endpoint-title">Update payout account</span></summary>
 <div class="endpoint-body">
+<p>Owner only; every change is audited and emailed to the owner.
+</p>
 <p><strong>Access:</strong> token, approved Vendor
-, permission <code>vendor.payouts.request</code>
+, permission <code>vendor.settings.manage</code>
 </p>
 <div class="table"><table>
 <thead><tr><th>Field</th><th>Type</th><th>Required</th><th>Rules</th></tr></thead>
@@ -8530,7 +8562,7 @@ Authorization: Bearer 1|your-token</code></pre>
             &quot;status&quot;: &quot;at_pickup&quot;,
             &quot;rider_name&quot;: &quot;Maya Patel&quot;,
             &quot;rider_phone&quot;: &quot;+14155550103&quot;,
-            &quot;pickup_code&quot;: &quot;015728&quot;
+            &quot;pickup_code&quot;: &quot;017362&quot;
         },
         &quot;events&quot;: [
             {
@@ -8633,7 +8665,7 @@ Authorization: Bearer 1|your-token</code></pre>
             &quot;status&quot;: &quot;unassigned&quot;,
             &quot;rider_name&quot;: null,
             &quot;rider_phone&quot;: null,
-            &quot;pickup_code&quot;: &quot;015728&quot;
+            &quot;pickup_code&quot;: &quot;017362&quot;
         },
         &quot;events&quot;: [
             {
@@ -8765,7 +8797,7 @@ Authorization: Bearer 1|your-token</code></pre>
             &quot;status&quot;: &quot;unassigned&quot;,
             &quot;rider_name&quot;: null,
             &quot;rider_phone&quot;: null,
-            &quot;pickup_code&quot;: &quot;015728&quot;
+            &quot;pickup_code&quot;: &quot;017362&quot;
         },
         &quot;events&quot;: [
             {
@@ -11401,7 +11433,7 @@ Authorization: Bearer 1|your-token</code></pre>
 </tbody></table></div>
 <p class="label">Example request</p>
 <pre><code>{
-    &quot;code&quot;: &quot;015728&quot;
+    &quot;code&quot;: &quot;017362&quot;
 }</code></pre>
 <p class="label">Example response (200)</p>
 <pre><code>{
@@ -11481,7 +11513,7 @@ Authorization: Bearer 1|your-token</code></pre>
 </tbody></table></div>
 <p class="label">Example request</p>
 <pre><code>{
-    &quot;code&quot;: &quot;304775&quot;,
+    &quot;code&quot;: &quot;226988&quot;,
     &quot;notes&quot;: &quot;Left with the customer.&quot;
 }</code></pre>
 <p class="label">Example response (200)</p>
@@ -13014,7 +13046,7 @@ Authorization: Bearer 1|your-token</code></pre>
 <thead><tr><th>Query parameter</th><th>Type</th><th>Required</th><th>Rules</th></tr></thead>
 <tbody>
 <tr><td><code>status</code></td><td>string</td><td>no
-</td><td>one of <code>pending</code>, <code>succeeded</code>, <code>failed</code>
+</td><td>one of <code>pending</code>, <code>processing</code>, <code>succeeded</code>, <code>failed</code>
 </td></tr>
 <tr><td><code>page</code></td><td>integer</td><td>no
 </td><td>at least 1
@@ -15220,7 +15252,7 @@ Authorization: Bearer 1|your-token</code></pre>
             &quot;discounts&quot;: 2174,
             &quot;taxes&quot;: 0,
             &quot;delivery_fees&quot;: 17967,
-            &quot;net_sales&quot;: 124740,
+            &quot;net_sales&quot;: 121741,
             &quot;commission&quot;: 10608,
             &quot;refunds&quot;: 2999,
             &quot;vendor_payable&quot;: 104810,
@@ -16708,7 +16740,7 @@ flutter pub get
 </tr>
 <tr>
 <td>guzzlehttp/guzzle</td>
-<td>8.6.2</td>
+<td>8.8.1</td>
 <td>MIT</td>
 </tr>
 <tr>
@@ -16718,7 +16750,7 @@ flutter pub get
 </tr>
 <tr>
 <td>guzzlehttp/psr7</td>
-<td>3.6.1</td>
+<td>3.7.0</td>
 <td>MIT</td>
 </tr>
 <tr>
@@ -16728,12 +16760,12 @@ flutter pub get
 </tr>
 <tr>
 <td>laravel/framework</td>
-<td>13.45.0</td>
+<td>13.48.0</td>
 <td>MIT</td>
 </tr>
 <tr>
 <td>laravel/prompts</td>
-<td>0.3.28</td>
+<td>0.3.29</td>
 <td>MIT</td>
 </tr>
 <tr>
@@ -16753,7 +16785,7 @@ flutter pub get
 </tr>
 <tr>
 <td>league/commonmark</td>
-<td>2.10.11</td>
+<td>2.10.13</td>
 <td>BSD-3-Clause</td>
 </tr>
 <tr>
@@ -16788,7 +16820,7 @@ flutter pub get
 </tr>
 <tr>
 <td>monolog/monolog</td>
-<td>3.13.0</td>
+<td>3.14.0</td>
 <td>MIT</td>
 </tr>
 <tr>
@@ -16893,12 +16925,12 @@ flutter pub get
 </tr>
 <tr>
 <td>symfony/console</td>
-<td>8.2.0</td>
+<td>8.2.2</td>
 <td>MIT</td>
 </tr>
 <tr>
 <td>symfony/css-selector</td>
-<td>8.2.0</td>
+<td>8.2.1</td>
 <td>MIT</td>
 </tr>
 <tr>
@@ -16908,12 +16940,12 @@ flutter pub get
 </tr>
 <tr>
 <td>symfony/error-handler</td>
-<td>8.2.0</td>
+<td>8.2.2</td>
 <td>MIT</td>
 </tr>
 <tr>
 <td>symfony/event-dispatcher</td>
-<td>8.2.0</td>
+<td>8.2.1</td>
 <td>MIT</td>
 </tr>
 <tr>
@@ -16923,27 +16955,27 @@ flutter pub get
 </tr>
 <tr>
 <td>symfony/finder</td>
-<td>8.2.0</td>
+<td>8.2.2</td>
 <td>MIT</td>
 </tr>
 <tr>
 <td>symfony/http-foundation</td>
-<td>8.2.0</td>
+<td>8.2.2</td>
 <td>MIT</td>
 </tr>
 <tr>
 <td>symfony/http-kernel</td>
-<td>8.2.0</td>
+<td>8.2.2</td>
 <td>MIT</td>
 </tr>
 <tr>
 <td>symfony/mailer</td>
-<td>8.2.0</td>
+<td>8.2.2</td>
 <td>MIT</td>
 </tr>
 <tr>
 <td>symfony/mime</td>
-<td>8.2.0</td>
+<td>8.2.2</td>
 <td>MIT</td>
 </tr>
 <tr>
@@ -17008,12 +17040,12 @@ flutter pub get
 </tr>
 <tr>
 <td>symfony/process</td>
-<td>8.2.0</td>
+<td>8.2.2</td>
 <td>MIT</td>
 </tr>
 <tr>
 <td>symfony/routing</td>
-<td>8.2.0</td>
+<td>8.2.2</td>
 <td>MIT</td>
 </tr>
 <tr>
@@ -17023,12 +17055,12 @@ flutter pub get
 </tr>
 <tr>
 <td>symfony/string</td>
-<td>8.2.0</td>
+<td>8.2.2</td>
 <td>MIT</td>
 </tr>
 <tr>
 <td>symfony/translation</td>
-<td>8.2.0</td>
+<td>8.2.2</td>
 <td>MIT</td>
 </tr>
 <tr>
@@ -17038,12 +17070,12 @@ flutter pub get
 </tr>
 <tr>
 <td>symfony/uid</td>
-<td>8.2.0</td>
+<td>8.2.1</td>
 <td>MIT</td>
 </tr>
 <tr>
 <td>symfony/var-dumper</td>
-<td>8.2.0</td>
+<td>8.2.1</td>
 <td>MIT</td>
 </tr>
 <tr>
@@ -18328,6 +18360,11 @@ flutter pub get
 <tr>
 <td>objective_c</td>
 <td>9.5.0</td>
+<td>BSD-3-Clause</td>
+</tr>
+<tr>
+<td>open_filex</td>
+<td>5.0.0</td>
 <td>BSD-3-Clause</td>
 </tr>
 <tr>
