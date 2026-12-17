@@ -2873,6 +2873,7 @@ MAIL_FROM_NAME=&quot;${APP_NAME}&quot;
 <p>Run <code>npm ci</code>, then <code>npm run dev</code>, and open <code>http://localhost:3000</code>.</p>
 </li>
 </ol>
+<p>To try <code>npm run build</code> against this backend, start it with <code>PHP_CLI_SERVER_WORKERS=8 php artisan serve --port=8010</code>: the build asks for many pages at once, and a single PHP process refuses some of them.</p>
 <h3 id="website-why-changes-take-time">Why changes take time</h3>
 <p>The website keeps copies of pages so that they open fast. A change in the Admin panel shows up after a short wait:</p>
 <table>
@@ -6225,7 +6226,7 @@ Authorization: Bearer 1|your-token</code></pre>
                 &quot;longitude&quot;: -122.4155,
                 &quot;located_at&quot;: &quot;2026-01-15T19:00:00+00:00&quot;
             },
-            &quot;delivery_code&quot;: &quot;226988&quot;,
+            &quot;delivery_code&quot;: &quot;652214&quot;,
             &quot;promised_from&quot;: &quot;2026-01-15T19:40:00+00:00&quot;,
             &quot;promised_to&quot;: &quot;2026-01-15T20:00:00+00:00&quot;
         }
@@ -8562,7 +8563,7 @@ Authorization: Bearer 1|your-token</code></pre>
             &quot;status&quot;: &quot;at_pickup&quot;,
             &quot;rider_name&quot;: &quot;Maya Patel&quot;,
             &quot;rider_phone&quot;: &quot;+14155550103&quot;,
-            &quot;pickup_code&quot;: &quot;017362&quot;
+            &quot;pickup_code&quot;: &quot;790847&quot;
         },
         &quot;events&quot;: [
             {
@@ -8665,7 +8666,7 @@ Authorization: Bearer 1|your-token</code></pre>
             &quot;status&quot;: &quot;unassigned&quot;,
             &quot;rider_name&quot;: null,
             &quot;rider_phone&quot;: null,
-            &quot;pickup_code&quot;: &quot;017362&quot;
+            &quot;pickup_code&quot;: &quot;790847&quot;
         },
         &quot;events&quot;: [
             {
@@ -8797,7 +8798,7 @@ Authorization: Bearer 1|your-token</code></pre>
             &quot;status&quot;: &quot;unassigned&quot;,
             &quot;rider_name&quot;: null,
             &quot;rider_phone&quot;: null,
-            &quot;pickup_code&quot;: &quot;017362&quot;
+            &quot;pickup_code&quot;: &quot;790847&quot;
         },
         &quot;events&quot;: [
             {
@@ -11433,7 +11434,7 @@ Authorization: Bearer 1|your-token</code></pre>
 </tbody></table></div>
 <p class="label">Example request</p>
 <pre><code>{
-    &quot;code&quot;: &quot;017362&quot;
+    &quot;code&quot;: &quot;790847&quot;
 }</code></pre>
 <p class="label">Example response (200)</p>
 <pre><code>{
@@ -11513,7 +11514,7 @@ Authorization: Bearer 1|your-token</code></pre>
 </tbody></table></div>
 <p class="label">Example request</p>
 <pre><code>{
-    &quot;code&quot;: &quot;226988&quot;,
+    &quot;code&quot;: &quot;652214&quot;,
     &quot;notes&quot;: &quot;Left with the customer.&quot;
 }</code></pre>
 <p class="label">Example response (200)</p>
