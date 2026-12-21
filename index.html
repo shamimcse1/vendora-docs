@@ -163,6 +163,7 @@ footer { max-width: 1040px; padding: 24px 56px; border-top: 1px solid var(--bord
 <li><a href="#introduction-what-is-in-the-package">What is in the package</a></li>
 <li><a href="#introduction-who-uses-what">Who uses what</a></li>
 <li><a href="#introduction-main-features">Main features</a></li>
+<li><a href="#introduction-payments-commission-and-dues">Payments, commission and dues</a></li>
 <li><a href="#introduction-requirements">Requirements</a></li>
 <li><a href="#introduction-services-and-costs">Services and costs</a></li>
 <li><a href="#introduction-setup-order">Setup order</a></li>
@@ -505,14 +506,24 @@ footer { max-width: 1040px; padding: 24px 56px; border-top: 1px solid var(--bord
 <h3 id="introduction-main-features">Main features</h3>
 <ul>
 <li><strong>Shopping:</strong> search, categories, brands, stores, one cart for several stores, coupons, wishlist, reviews, returns and refunds.</li>
-<li><strong>Selling:</strong> products with options, stock per store and warehouse, transfers, CSV import, staff accounts, payouts and reports.</li>
+<li><strong>Selling:</strong> products with options, stock per store and warehouse, transfers, CSV import, staff accounts, a dues statement and reports.</li>
 <li><strong>Delivery:</strong> delivery zones, express delivery, time slots, riders with live location, proof of delivery and pickup.</li>
-<li><strong>Payments:</strong> cash, Stripe, PayPal, Razorpay, Flutterwave, SSLCommerz and bKash.</li>
+<li><strong>Payments:</strong> customers pay each store online, into the Vendor's own Stripe, PayPal, Razorpay, Flutterwave, SSLCommerz or bKash account, or in cash on delivery or at pickup. The platform's commission goes on each Vendor's and rider's dues, paid online. Vendora never holds or transfers customer, Vendor or rider money. See <a href="#introduction-payments-commission-and-dues">Payments, commission and dues</a>.</li>
 <li><strong>Point of sale:</strong> a register in the Vendor panel for sales in the shop.</li>
 <li><strong>Wholesale:</strong> business accounts, wholesale prices, quotations, suppliers and purchase orders.</li>
 <li><strong>Marketing:</strong> coupons, campaigns, sponsored products, loyalty points, invitations and paid Vendor plans.</li>
 <li><strong>Content:</strong> a home page you arrange yourself, text pages, FAQs and search engine texts.</li>
 <li><strong>Languages:</strong> English, Arabic (right to left), Spanish, French and Bangla.</li>
+</ul>
+<h3 id="introduction-payments-commission-and-dues">Payments, commission and dues</h3>
+<ul>
+<li>Customers pay each store separately: online, straight into that Vendor's own gateway account, or in cash to the rider on delivery or at the store on pickup.</li>
+<li>Vendors connect their own gateway keys, only for the gateways the Admin allows. Each Vendor pays the fees of its own account.</li>
+<li>When a store's part of an order is completed, cash or online, the platform's commission goes on the Vendor's dues statement. Discounts the platform pays for, such as platform coupons and loyalty points, are credited, up to that commission.</li>
+<li>Vendors and riders pay their dues online. The platform's own gateway keys take only platform fees: dues and plan invoices.</li>
+<li>A Vendor who owes more than the dues limit is paused: its stores take no new orders until it pays.</li>
+<li>For a cash order, a platform rider pays the store for the goods at pickup, collects the full amount from the customer, keeps the delivery fee and owes the platform a delivery commission. For an order paid online, the store pays the rider the delivery fee at pickup and nothing else changes hands.</li>
+<li>Refunds of online payments go back through the same Vendor's gateway; cash orders are refunded by the store in cash. The commission on the refunded part is credited back.</li>
 </ul>
 <h3 id="introduction-requirements">Requirements</h3>
 <h4 id="introduction-server">Server</h4>
@@ -565,7 +576,7 @@ footer { max-width: 1040px; padding: 24px 56px; border-top: 1px solid var(--bord
 <tbody>
 <tr>
 <td>Flutter</td>
-<td>3.44 or newer, with Dart 3.12</td>
+<td>3.44.4 or newer (Dart 3.12.2)</td>
 </tr>
 <tr>
 <td>Android apps</td>
@@ -606,7 +617,7 @@ footer { max-width: 1040px; padding: 24px 56px; border-top: 1px solid var(--bord
 </tr>
 <tr>
 <td>Payment gateway</td>
-<td>Only for online payments</td>
+<td>Only for online payments: each Vendor's own account for orders, yours for dues and plans</td>
 <td>Usually a fee for each payment</td>
 </tr>
 <tr>
@@ -801,7 +812,7 @@ memory_limit = 256M
 <h4 id="installation-website-server">Website server</h4>
 <p>The website is a Node.js application. It needs Node.js 20.19+ or 22.12+ and a way to keep it running. It can share the backend's server or run on its own. Plain PHP hosting without Node.js can't run it.</p>
 <h4 id="installation-apps">Apps</h4>
-<p>Flutter 3.44 or newer, Android Studio, and a Mac with Xcode for iPhone builds. See <a href="#mobile-setup-what-you-need">Mobile App Setup</a>.</p>
+<p>Flutter 3.44.4 or newer (Dart 3.12.2), Android Studio, and a Mac with Xcode for iPhone builds. See <a href="#mobile-setup-what-you-need">Mobile App Setup</a>.</p>
 <h3 id="installation-before-you-start">Before you start</h3>
 <ol>
 <li>
@@ -1067,7 +1078,7 @@ npm start
 <li><input disabled="" type="checkbox"> HTTPS works on both domains</li>
 <li><input disabled="" type="checkbox"> The cron job and the queue worker run</li>
 <li><input disabled="" type="checkbox"> A new customer account receives its email code</li>
-<li><input disabled="" type="checkbox"> A test payment works with every payment method you switched on</li>
+<li><input disabled="" type="checkbox"> A test dues payment works with every payment gateway you switched on, and a test order paid online into a Vendor's sandbox gateway</li>
 <li><input disabled="" type="checkbox"> The Terms, Privacy and Refund pages hold your own text</li>
 <li><input disabled="" type="checkbox"> Commission, tax and delivery zones are set</li>
 <li><input disabled="" type="checkbox"> Backups run every day: <a href="#deployment-backups">Backups</a></li>
@@ -1279,11 +1290,11 @@ pm2 startup
 <tbody>
 <tr>
 <td>Every minute</td>
-<td>Frees stock held by unfinished checkouts, rejects orders a Vendor didn't accept in time, cancels unpaid orders, offers deliveries to riders</td>
+<td>Frees stock held by unfinished checkouts, rejects orders a Vendor didn't accept in time, cancels orders not paid online in time, offers deliveries to riders</td>
 </tr>
 <tr>
 <td>Every 5 minutes</td>
-<td>Closes unpaid subscription payments, tries failed refunds again</td>
+<td>Closes unfinished payments, tries failed refunds again</td>
 </tr>
 <tr>
 <td>Every hour</td>
@@ -1383,12 +1394,12 @@ sudo chmod 640 .env
 </li>
 <li>
 <p>Add the cron job. Use the full path to PHP that your hosting gives you:</p>
-<pre><code class="language-cron">* * * * * /usr/local/bin/php &quot;/home/username/vendora_backend/artisan&quot; schedule:run &gt;&gt; /dev/null 2&gt;&amp;1
+<pre><code class="language-cron">* * * * * /usr/local/bin/php &quot;/path/to/vendora_backend/artisan&quot; schedule:run &gt;&gt; /dev/null 2&gt;&amp;1
 </code></pre>
 </li>
 <li>
 <p>Shared hosting rarely allows a worker that runs all the time. Use a second cron job that empties the queue every minute:</p>
-<pre><code class="language-cron">* * * * * /usr/local/bin/php &quot;/home/username/vendora_backend/artisan&quot; queue:work --stop-when-empty --max-time=50 --tries=3 &gt;&gt; /dev/null 2&gt;&amp;1
+<pre><code class="language-cron">* * * * * /usr/local/bin/php &quot;/path/to/vendora_backend/artisan&quot; queue:work --stop-when-empty --max-time=50 --tries=3 &gt;&gt; /dev/null 2&gt;&amp;1
 </code></pre>
 </li>
 </ol>
@@ -1415,7 +1426,7 @@ sudo chmod 640 .env
 </tr>
 <tr>
 <td>Fill the cart, use a coupon, save favorites</td>
-<td>Upload files, delete anything, request or approve payouts</td>
+<td>Upload files, delete anything, pay dues</td>
 </tr>
 <tr>
 <td>Place an order and open the payment page</td>
@@ -1436,7 +1447,7 @@ sudo chmod 640 .env
 <tbody>
 <tr>
 <td>The database</td>
-<td>Orders, accounts, balances and settings</td>
+<td>Orders, accounts, dues and settings</td>
 </tr>
 <tr>
 <td><code>vendora_backend/storage/app</code></td>
@@ -1537,7 +1548,7 @@ php artisan queue:restart
 <tr>
 <td><code>STOREFRONT_URL</code></td>
 <td><code>http://localhost:3000</code></td>
-<td>The website's address. Customers return here after paying, and links to the website use it</td>
+<td>The website's address. Customers return here after paying a store online, and links to the website use it</td>
 </tr>
 <tr>
 <td><code>APP_LOCALE</code>, <code>APP_FALLBACK_LOCALE</code></td>
@@ -1619,7 +1630,7 @@ php artisan queue:restart
 <tr>
 <td><code>QUEUE_CONNECTION</code></td>
 <td><code>database</code></td>
-<td>Keep it. Emails and refunds need the <a href="#deployment-queue-worker">queue worker</a></td>
+<td>Keep it. Emails, push messages and refunds need the <a href="#deployment-queue-worker">queue worker</a></td>
 </tr>
 <tr>
 <td><code>CACHE_STORE</code></td>
@@ -1835,8 +1846,8 @@ php artisan queue:restart
 </tr>
 <tr>
 <td>Payment gateway</td>
-<td>No, cash works without one</td>
-<td>Fee per payment, fee per refund, payout time</td>
+<td>No, cash works without one. Your own account takes dues and plan invoices; each Vendor pays the fees of its own account</td>
+<td>Fee per payment, fee per refund</td>
 </tr>
 <tr>
 <td>Firebase Cloud Messaging</td>
@@ -1906,22 +1917,50 @@ MAIL_FROM_NAME=&quot;${APP_NAME}&quot;
 </ul>
 <p><code>VENDORA_PHONE_VERIFICATION=firebase</code> with <code>FIREBASE_PROJECT_ID</code> lets the API accept phone numbers that were verified by Firebase. The three apps and the website don't include that screen, so keep the default <code>backend</code> unless your developer adds it.</p>
 <h3 id="configuration-payment-gateways">Payment gateways</h3>
-<p>Customers pay on the gateway's own page. Card numbers never reach your server. Gateways are used to charge and refund customers. Payouts to Vendors and riders are made by you, outside Vendora.</p>
-<p>Set up each gateway in <strong>Admin panel → Settings → Payments</strong>:</p>
+<p>Customers pay each store separately: online, straight into that Vendor's own gateway account, or in cash on delivery or at pickup. Your own gateway keys take only your own fees: Vendor dues, rider dues and plan invoices. Vendora never holds or transfers customer, Vendor or rider money. Payers pay on the gateway's own page, so card numbers never reach your server.</p>
+<p><strong>Admin panel → Settings → Payments</strong> has these parts:</p>
+<table>
+<thead>
+<tr>
+<th>Setting</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Minutes to pay</strong></td>
+<td>An order not paid online in this time is canceled and its stock put back on sale. 30 at the start</td>
+</tr>
+<tr>
+<td><strong>Cash</strong></td>
+<td>Cash on delivery and at pickup, on from the start</td>
+</tr>
+<tr>
+<td><strong>Gateways Vendors may connect</strong></td>
+<td>The gateways Vendors can add their own keys for, in the Vendor panel under <strong>Finance →</strong> <a href="#vendor-guide-online-payments">Online payments</a>. Untick one to stop offering it at checkout</td>
+</tr>
+<tr>
+<td><strong>Platform’s own gateway keys</strong></td>
+<td>One card per gateway with your own keys, used only for dues and plan invoices</td>
+</tr>
+</tbody>
+</table>
+<p>Set up your own keys for each gateway:</p>
 <ol>
 <li>Create an account at the gateway and copy the <strong>test</strong> (sandbox) keys.</li>
 <li>Open the gateway's card, choose <strong>Sandbox (test)</strong> and paste the keys.</li>
 <li>Add the webhook address at the gateway, if the table below lists one.</li>
 <li>Switch the gateway on and save.</li>
-<li>Place a test order on the website and pay. The order must show as paid.</li>
-<li>Refund it once, to test refunds too.</li>
+<li>Sign in to the Vendor panel as a Vendor that owes dues, open <strong>Dues</strong> and choose <strong>Pay dues</strong>. The payment must show as paid and the dues must go down.</li>
 <li>Replace the keys with the live ones, choose <strong>Live</strong>, and repeat with one small real payment.</li>
 </ol>
 <figure><a href="assets/screenshots/admin/07-payment-settings.png"><img src="assets/screenshots/admin/07-payment-settings.png" alt="The payment settings in the Admin panel" width="1600" height="1000" loading="lazy"></a><figcaption>Figure 6: The payment settings in the Admin panel</figcaption></figure>
 <p>Saved keys are encrypted. The panel only shows their last four characters. Leave a key empty to keep the saved one.</p>
-<p>A gateway is offered at checkout only when it is on, all its keys are filled in and it accepts your currency. <strong>Cash</strong> is on from the start.</p>
+<p>A gateway is offered for dues and plan payments only when it is on, all its keys are filled in and it accepts your currency. A Vendor's gateway is offered at checkout for that Vendor's store under the same rules, and only while you allow it.</p>
+<h4 id="configuration-dues-limits">Dues limits</h4>
+<p>In <strong>Admin panel → Finance → Commission</strong>, <strong>Vendor dues limit</strong> pauses a Vendor's stores when it owes more, and <strong>Rider dues limit</strong> stops new offers to a rider who owes more. 0 means no limit. See <a href="#admin-guide-dues">Dues</a>.</p>
 <h4 id="configuration-webhooks-and-return-addresses">Webhooks and return addresses</h4>
-<p>A webhook tells Vendora about a payment even when the customer closes the page too early.</p>
+<p>A webhook tells Vendora about a payment even when the payer closes the page too early.</p>
 <table>
 <thead>
 <tr>
@@ -1956,6 +1995,7 @@ MAIL_FROM_NAME=&quot;${APP_NAME}&quot;
 </tr>
 </tbody>
 </table>
+<p>A Vendor registers its own address at its own gateway: the same address followed by <code>/vendors/</code> and its Vendor number, for example <code>https://api.example.com/api/v1/payments/webhooks/stripe/vendors/12</code>. The Vendor panel shows it next to the keys.</p>
 <p>You don't need to enter a return address anywhere. Vendora sends it with every payment. It uses <code>APP_URL</code> and <code>STOREFRONT_URL</code>, so both must be correct.</p>
 <h4 id="configuration-stripe">Stripe</h4>
 <p>Account: <code>https://dashboard.stripe.com</code></p>
@@ -2040,7 +2080,7 @@ MAIL_FROM_NAME=&quot;${APP_NAME}&quot;
 </tr>
 </tbody>
 </table>
-<p>Test or live depends on the key you enter. The customer's account needs an email address.</p>
+<p>Test or live depends on the key you enter. The paying account needs an email address.</p>
 <h4 id="configuration-sslcommerz">SSLCommerz</h4>
 <p>For Bangladesh. Works only with <code>VENDORA_CURRENCY=BDT</code>.</p>
 <table>
@@ -2057,7 +2097,7 @@ MAIL_FROM_NAME=&quot;${APP_NAME}&quot;
 </tr>
 </tbody>
 </table>
-<p>Enter the webhook address as the <strong>IPN</strong> address in the SSLCommerz merchant panel. For live refunds, ask SSLCommerz to register your server's public IP address. The customer's account needs an email address.</p>
+<p>Enter the webhook address as the <strong>IPN</strong> address in the SSLCommerz merchant panel. For live refunds, the account owner asks SSLCommerz to register your server's public IP address. The paying account needs an email address.</p>
 <h4 id="configuration-bkash">bKash</h4>
 <p>For Bangladesh. Works only with <code>VENDORA_CURRENCY=BDT</code>.</p>
 <table>
@@ -2074,7 +2114,7 @@ MAIL_FROM_NAME=&quot;${APP_NAME}&quot;
 </tr>
 </tbody>
 </table>
-<p>bKash has no webhook in Vendora. The payment is confirmed when the customer returns from bKash, or at the end of the time allowed for paying. Ask bKash which live address your account uses. If it isn't <code>https://tokenized.pay.bka.sh</code>, add the right one to the backend's <code>.env</code> as <code>VENDORA_BKASH_LIVE_URL</code>.</p>
+<p>bKash has no webhook in Vendora. The payment is confirmed when the payer returns from bKash, or at the end of the time allowed for paying. Ask bKash which live address your account uses. If it isn't <code>https://tokenized.pay.bka.sh</code>, add the right one to the backend's <code>.env</code> as <code>VENDORA_BKASH_LIVE_URL</code>.</p>
 <blockquote>
 <p>Test Flutterwave, SSLCommerz and bKash with your own sandbox account before you go live. Their rules differ from one merchant account to another.</p>
 </blockquote>
@@ -2208,7 +2248,7 @@ MAIL_FROM_NAME=&quot;${APP_NAME}&quot;
 <h3 id="admin-guide-first-steps">First steps</h3>
 <p>Do these before you invite Vendors:</p>
 <ol>
-<li><strong>Settings → Payments</strong>: choose how customers pay.</li>
+<li><strong>Settings → Payments</strong>: allow cash, choose the gateways Vendors may connect, and add your own keys for dues and plan invoices.</li>
 <li><strong>Settings → Tax</strong>: switch tax on if you need it.</li>
 <li><strong>Finance → Commission</strong>: set your share of each sale.</li>
 <li><strong>Catalog → Categories</strong>: create your categories.</li>
@@ -2279,7 +2319,7 @@ MAIL_FROM_NAME=&quot;${APP_NAME}&quot;
 <ol>
 <li><strong>Approve</strong> or <strong>Reject</strong> the request.</li>
 <li><strong>Mark received</strong> when the goods are back. Choose <strong>Back in stock</strong> or <strong>Write off</strong>.</li>
-<li><strong>Refund</strong> the customer. An online payment goes back through the gateway. For a cash refund, pay it yourself and enter the payment reference.</li>
+<li><strong>Refund</strong> the customer. An online payment goes back through the same Vendor's gateway account; for a cash order the store pays the refund in cash. Either way, Vendora credits the commission on the refunded part to the Vendor's dues.</li>
 </ol>
 <h3 id="admin-guide-delivery">Delivery</h3>
 <h4 id="admin-guide-dispatch">Dispatch</h4>
@@ -2292,10 +2332,10 @@ MAIL_FROM_NAME=&quot;${APP_NAME}&quot;
 <li>look at the documents and approve or reject each one;</li>
 <li><strong>Approve</strong> the rider and choose the delivery zones;</li>
 <li><strong>Suspend</strong> or <strong>Reinstate</strong> the rider;</li>
-<li>use <strong>Record cash hand-in</strong> when the rider gives you cash from customers;</li>
-<li>use <strong>Record payout</strong> when you have paid the rider;</li>
-<li>use <strong>Add adjustment</strong> to correct the balance.</li>
+<li>see the rider's dues: the delivery commission owed for each delivery, and the payments made;</li>
+<li>correct the dues with an adjustment in <a href="#admin-guide-dues">Finance → Dues</a>.</li>
 </ul>
+<p>For a cash order, a platform rider pays the store for the goods at pickup, collects the full amount from the customer and keeps the delivery fee. The part of the fee that isn't the rider's pay is your delivery commission. It goes on the rider's dues, which the rider pays online in the Delivery app. For an order paid online, no cash changes hands except the store paying the rider the delivery fee at pickup. A rider over the <a href="#admin-guide-commission">rider dues limit</a> gets no new offers until they pay.</p>
 <p>To create a rider account, see <a href="#admin-guide-add-a-rider">Add a rider</a>.</p>
 <h4 id="admin-guide-delivery-zones">Delivery zones</h4>
 <p>The areas you deliver to, with their prices.</p>
@@ -2311,23 +2351,24 @@ MAIL_FROM_NAME=&quot;${APP_NAME}&quot;
 <p><strong>Close</strong> stops deliveries in a zone for now. <strong>Reopen</strong> starts them again. The <strong>Delivery slots</strong> card at the bottom sets the length of time slots and how many days ahead customers can order.</p>
 <p>Zones work only while <code>VENDORA_QUICK_COMMERCE</code> is <code>true</code>. See <a href="#configuration-marketplace">Marketplace</a>.</p>
 <h3 id="admin-guide-finance">Finance</h3>
-<p>How money moves: a customer pays, your commission is taken, and the rest becomes the Vendor's balance. After the hold period the Vendor can ask for a payout.</p>
-<h4 id="admin-guide-balances">Balances</h4>
-<p>What each Vendor has: <strong>Pending</strong>, <strong>Available</strong>, <strong>From cash orders</strong> and <strong>Held for disputes</strong>. Open the <strong>Ledger</strong> to see every entry. <strong>Add adjustment</strong> corrects a balance. Use a minus sign to take money away.</p>
-<h4 id="admin-guide-payouts">Payouts</h4>
-<p>Requests of Vendors for their money.</p>
-<ol>
-<li>Choose <strong>Approve</strong> or <strong>Reject</strong>.</li>
-<li>Pay the Vendor from your own bank or wallet. Vendora doesn't send the money.</li>
-<li>Choose <strong>Mark as paid</strong> and enter the <strong>Payment reference</strong>.</li>
-</ol>
+<p>How money moves: customers pay each store separately, online straight into that Vendor's own gateway account, or in cash on delivery or at pickup. Vendora never holds or transfers customer, Vendor or rider money. When a store's part of an order is completed, your commission goes on the Vendor's dues. Discounts you pay for, such as platform coupons and loyalty points, are credited to the dues, up to the commission of that order. Vendors and riders pay their dues online with your own <a href="#configuration-payment-gateways">payment gateway</a> keys.</p>
+<h4 id="admin-guide-dues">Dues</h4>
+<p>What each Vendor and rider owes you. Filter by <strong>Vendors</strong> or <strong>Riders</strong>, or show only paused ones. Open one to see the statement: every commission, credit, payment and adjustment, with the amount owed after it.</p>
+<ul>
+<li><strong>Add adjustment</strong> adds a correction with a note. A minus sign adds to what they owe; a plus sign is a credit.</li>
+<li>A Vendor who owes more than the <a href="#admin-guide-commission">Vendor dues limit</a> is <strong>paused</strong>: its stores are hidden from customers and checkout refuses them. Paying the dues lifts the pause at once.</li>
+<li>Sponsored listing fees are added to the Vendor's dues; canceling a booking credits the unused days back.</li>
+<li>A credit on the statement only offsets future commission and fees. It is never paid out or withdrawn.</li>
+</ul>
+<h4 id="admin-guide-dues-payments">Dues payments</h4>
+<p>Every online dues payment, with its reference, gateway and state. A payment counts only after the gateway confirms it.</p>
 <h4 id="admin-guide-refunds">Refunds</h4>
-<p>Online refunds and their state. Failed refunds are tried again by themselves. When one shows <strong>Needs an admin</strong>, read the gateway's message, solve the problem there and retry.</p>
+<p>Refunds of online payments, made through each Vendor's own gateway account. Failed refunds are tried again by themselves. When one shows <strong>Needs an admin</strong>, read the gateway's message, ask the Vendor to solve the problem in its gateway account, then choose <strong>Retry</strong>. Cash refunds are paid by the store and are not listed here.</p>
 <h4 id="admin-guide-commission">Commission</h4>
 <ul>
 <li><strong>Platform rate</strong>: your normal share, 10% at the start.</li>
-<li><strong>Hold period</strong>: days before the money becomes available, 7 at the start.</li>
-<li><strong>Minimum payout</strong>: the smallest amount a Vendor can ask for.</li>
+<li><strong>Vendor dues limit</strong>: how much a Vendor may owe before its stores are paused. 0 means no limit.</li>
+<li><strong>Rider dues limit</strong>: how much a rider may owe before getting no new offers. 0 means no limit.</li>
 <li><strong>Vendor rates</strong> and <strong>Category rates</strong>: exceptions.</li>
 </ul>
 <p>A Vendor rate comes first, then a category rate, then the platform rate. A new rate counts only for new orders.</p>
@@ -2335,7 +2376,7 @@ MAIL_FROM_NAME=&quot;${APP_NAME}&quot;
 <h4 id="admin-guide-tickets">Tickets</h4>
 <p>Questions of customers, Vendors and riders. Filter by status, priority, category or person. Reply, attach files, or write an <strong>Internal note</strong> that only your team sees.</p>
 <h4 id="admin-guide-disputes">Disputes</h4>
-<p>A customer and a Vendor disagree about an order. Read both sides, ask questions, then use <strong>Decide</strong>: <strong>Refund the customer</strong> or <strong>No action</strong>. The Vendor's earnings from that order can be held until then.</p>
+<p>A customer and a Vendor disagree about an order. Read both sides, ask questions, then use <strong>Decide</strong>: <strong>Refund the customer</strong> with an amount, or <strong>No action</strong>. An online payment is refunded through the Vendor's gateway account, a cash payment by the Vendor in cash; Vendora credits the commission on that amount to the Vendor's dues and can add a penalty to them.</p>
 <h3 id="admin-guide-reports">Reports</h3>
 <p>Choose <strong>From</strong> and <strong>To</strong>, and a Vendor or store if you like. One report covers up to 366 days. <strong>Export CSV</strong> saves the table for Excel.</p>
 <figure><a href="assets/screenshots/admin/08-reports-overview.png"><img src="assets/screenshots/admin/08-reports-overview.png" alt="The reports overview" width="1600" height="1000" loading="lazy"></a><figcaption>Figure 15: The reports overview</figcaption></figure>
@@ -2357,7 +2398,7 @@ MAIL_FROM_NAME=&quot;${APP_NAME}&quot;
 </tr>
 <tr>
 <td><strong>Finance</strong></td>
-<td>Commission, refunds and what Vendors are owed</td>
+<td>Commission, returns and Vendor dues</td>
 </tr>
 <tr>
 <td><strong>Products</strong></td>
@@ -2424,7 +2465,7 @@ MAIL_FROM_NAME=&quot;${APP_NAME}&quot;
 </tr>
 <tr>
 <td><strong>Payments</strong></td>
-<td>Cash and the payment gateways, minutes to pay (30). See <a href="#configuration-payment-gateways">Payment gateways</a></td>
+<td>Cash, the gateways Vendors may connect, your own keys for dues and plan invoices, <strong>Minutes to pay</strong> online (30). See <a href="#configuration-payment-gateways">Payment gateways</a></td>
 </tr>
 <tr>
 <td><strong>POS</strong></td>
@@ -2468,7 +2509,7 @@ MAIL_FROM_NAME=&quot;${APP_NAME}&quot;
 </tr>
 <tr>
 <td><strong>Disputes</strong></td>
-<td>Days to open a dispute, holding the Vendor's earnings</td>
+<td>Days to open a dispute</td>
 </tr>
 <tr>
 <td><strong>Firebase</strong></td>
@@ -2483,7 +2524,7 @@ MAIL_FROM_NAME=&quot;${APP_NAME}&quot;
 <p>Subscriptions, Loyalty, Wholesale and Purchasing are off at the start. Their menu items for Vendors and customers appear when you switch them on.</p>
 <p>Currency, languages and time zone are not in the panel. They are in the <code>.env</code> file: <a href="#configuration-marketplace">Configuration</a>.</p>
 <h3 id="admin-guide-deleted-accounts">Deleted accounts</h3>
-<p>Customers, Vendors and riders can delete their own account. Vendora refuses, and says why, while something is open: an order, return, dispute, delivery, unpaid balance, cash in hand, a payout or a running business. Close it first. To close a business, pay out its balance and suspend the Vendor; then the owner can delete the account.</p>
+<p>Customers, Vendors and riders can delete their own account. Vendora refuses, and says why, while something is open: an order, return, dispute, delivery, unpaid dues or a running business. Close it first. To close a business, have the Vendor pay its dues and suspend the Vendor; then the owner can delete the account.</p>
 <p>After that the person shows as <strong>Deleted user</strong>. Name, contact details, addresses, documents and support messages are gone for good. Orders, payments, returns, disputes, reviews and the audit log stay, without the person's name or contact details. The same email address or phone number can register again. Staff accounts can't delete themselves.</p>
 <h3 id="admin-guide-add-an-administrator">Add an administrator</h3>
 <p>Open <strong>Settings → Staff</strong> and choose <strong>Add staff member</strong>. Enter a name, an email address and a first password, then choose one or more roles, such as finance manager, support agent or catalog manager. The roles decide which pages the person sees. Give them the password in person. They can change it with <strong>Forgot password?</strong>.</p>
@@ -2518,12 +2559,13 @@ MAIL_FROM_NAME=&quot;${APP_NAME}&quot;
 <li><strong>Stores</strong>: add a logo, opening hours and the location on the map. Choose how orders are delivered.</li>
 <li><strong>Products</strong>: add your first products and submit them for review.</li>
 <li><strong>Stock</strong>: enter how many pieces you have.</li>
-<li><strong>Payouts</strong>: add your payout account.</li>
+<li><strong>Online payments</strong>: connect your own payment gateway, if you want customers to pay you online. See <a href="#vendor-guide-online-payments">Online payments</a>.</li>
+<li><strong>Dues</strong>: see what you owe the marketplace and how to pay it. See <a href="#vendor-guide-dues">Dues</a>.</li>
 </ol>
 <p>The pages below follow the order of the side menu. Staff members only see what their role allows.</p>
 <h3 id="vendor-guide-home">Home</h3>
 <figure><a href="assets/screenshots/vendor-panel/01-dashboard.png"><img src="assets/screenshots/vendor-panel/01-dashboard.png" alt="The Vendor dashboard" width="1600" height="1000" loading="lazy"></a><figcaption>Figure 16: The Vendor dashboard</figcaption></figure>
-<p>Open orders by status, your earnings, products that run low, and quick links. <strong>Log out</strong> is here too.</p>
+<p>Open orders by status, your sales, products that run low, and quick links. <strong>Log out</strong> is here too.</p>
 <h3 id="vendor-guide-orders">Orders</h3>
 <h4 id="vendor-guide-orders-1">Orders</h4>
 <figure><a href="assets/screenshots/vendor-panel/02-orders.png"><img src="assets/screenshots/vendor-panel/02-orders.png" alt="Orders" width="1600" height="1000" loading="lazy"></a><figcaption>Figure 17: Orders</figcaption></figure>
@@ -2546,7 +2588,7 @@ MAIL_FROM_NAME=&quot;${APP_NAME}&quot;
 <tbody>
 <tr>
 <td>Delivered by a marketplace rider</td>
-<td>Give the parcel to the rider and compare the <strong>Pickup code</strong></td>
+<td>Give the parcel to the rider and compare the <strong>Pickup code</strong>. For a cash order the rider pays you the goods amount; for an order paid online you pay the rider the delivery fee</td>
 </tr>
 <tr>
 <td>Delivered by your own staff</td>
@@ -2561,7 +2603,7 @@ MAIL_FROM_NAME=&quot;${APP_NAME}&quot;
 </li>
 </ol>
 <h4 id="vendor-guide-returns">Returns</h4>
-<p>Choose <strong>Approve return</strong> or <strong>Reject return</strong>. When the goods are back, use <strong>Mark as received</strong> and say if they can be sold again. Then choose <strong>Issue refund</strong>.</p>
+<p>Choose <strong>Approve return</strong> or <strong>Reject return</strong>. When the goods are back, use <strong>Mark as received</strong> and say if they can be sold again. Then choose <strong>Issue refund</strong>. An order paid online is refunded through your own gateway account; for a cash order you pay the customer back in cash. Either way, the commission on the refunded part is credited to your dues.</p>
 <h3 id="vendor-guide-point-of-sale">Point of sale</h3>
 <h4 id="vendor-guide-register">Register</h4>
 <p>Sell in your shop, from the same stock as online.</p>
@@ -2700,7 +2742,7 @@ MAIL_FROM_NAME=&quot;${APP_NAME}&quot;
 </tr>
 <tr>
 <td>Finance staff</td>
-<td>Earnings and payouts</td>
+<td>Dues and their payment</td>
 </tr>
 <tr>
 <td>Support staff</td>
@@ -2709,7 +2751,8 @@ MAIL_FROM_NAME=&quot;${APP_NAME}&quot;
 </tbody>
 </table>
 <h3 id="vendor-guide-finance">Finance</h3>
-<h4 id="vendor-guide-overview">Overview</h4>
+<h4 id="vendor-guide-dues">Dues</h4>
+<p>Customers pay you directly: online into your own gateway account, or in cash on delivery or in the store. The marketplace never holds or transfers your money. Instead, when an order is completed, cash or online, its commission goes on your dues: what you owe the marketplace.</p>
 <figure><a href="assets/screenshots/vendor-panel/06-finance.png"><img src="assets/screenshots/vendor-panel/06-finance.png" alt="Finance" width="1600" height="1000" loading="lazy"></a><figcaption>Figure 21: Finance</figcaption></figure>
 <table>
 <thead>
@@ -2720,26 +2763,37 @@ MAIL_FROM_NAME=&quot;${APP_NAME}&quot;
 </thead>
 <tbody>
 <tr>
-<td><strong>Available</strong></td>
-<td>You can ask for this money now</td>
+<td><strong>Owed</strong></td>
+<td>What you owe the marketplace now</td>
 </tr>
 <tr>
-<td><strong>Pending</strong></td>
-<td>Waits until the hold period is over</td>
+<td><strong>Credit</strong></td>
+<td>What the marketplace owes you, from platform coupons, loyalty points, refunded returns or a canceled sponsored listing. It only offsets future commission and fees; it is never paid out or withdrawn</td>
 </tr>
 <tr>
-<td><strong>Cash balance</strong></td>
-<td>From cash orders. A negative number is money you owe the marketplace</td>
+<td><strong>Commission this month</strong></td>
+<td>The commission on this month's sales, with the sales amount under it</td>
 </tr>
 <tr>
-<td><strong>Held for disputes</strong></td>
-<td>Waits for a decision</td>
+<td><strong>Dues limit</strong></td>
+<td>How much you may owe before your stores are paused</td>
 </tr>
 </tbody>
 </table>
-<p>The <strong>Ledger</strong> lists every entry.</p>
-<h4 id="vendor-guide-payouts">Payouts</h4>
-<p>Add a <strong>Payout account</strong> (<strong>Bank transfer</strong> or <strong>Mobile wallet</strong>), then choose <strong>Request payout</strong>. The marketplace checks it, pays you and enters the payment reference. Until it is approved you can use <strong>Cancel payout</strong>.</p>
+<p>The statement lists every entry: commission, credits, payments, sponsored listing fees and adjustments by the marketplace, each with the amount owed after it. Filter it by kind.</p>
+<h4 id="vendor-guide-pay-dues">Pay dues</h4>
+<p>Choose <strong>Pay dues</strong>. The amount starts at everything you owe; lower it to pay part. Pick a payment method, choose <strong>Pay</strong> and pay on the gateway's page. The dues go down as soon as the gateway confirms the payment.</p>
+<h4 id="vendor-guide-paused-stores">Paused stores</h4>
+<p>When you owe more than the limit, your stores are paused: customers can't find them or order from them. Orders you already have keep going. Pay your dues and your stores are back at once.</p>
+<h4 id="vendor-guide-online-payments">Online payments</h4>
+<p>In <strong>Finance → Online payments</strong> you connect your own payment gateway accounts, so customers pay you online, straight into your account. The list shows only the gateways the marketplace allows.</p>
+<ol>
+<li>Open a gateway, choose <strong>Sandbox (test)</strong> and paste the test keys from your gateway account.</li>
+<li>Copy the <strong>Webhook URL</strong> shown there into your gateway account.</li>
+<li>Switch the gateway on, choose <strong>Save changes</strong>, then <strong>Test connection</strong> to check the saved keys.</li>
+<li>Place a small test order on the website and pay your store online. When it works, enter the live keys and choose <strong>Live</strong>.</li>
+</ol>
+<p>Saved keys are encrypted and shown only as their last four characters. Leave a key empty to keep the saved one. The gateway's fees are yours. Where to find each key is in <a href="#configuration-payment-gateways">Payment gateways</a>.</p>
 <h3 id="vendor-guide-customers">Customers</h3>
 <h4 id="vendor-guide-reviews">Reviews</h4>
 <p>What customers say about your products and stores. Use <strong>Reply</strong> to answer. Everyone can read your answer.</p>
@@ -2747,7 +2801,7 @@ MAIL_FROM_NAME=&quot;${APP_NAME}&quot;
 <ul>
 <li><strong>Coupons</strong>: <strong>Your coupons</strong> are paid by you. <strong>Co-funded by the platform</strong> lists coupons of the marketplace where you pay a part.</li>
 <li><strong>Campaigns</strong>: under <strong>Open to join</strong>, choose a campaign, use <strong>Add products</strong> with your campaign prices, then <strong>Send for approval</strong>. Use <strong>Withdraw</strong> to leave.</li>
-<li><strong>Sponsored listings</strong>: use <strong>Book</strong> to show a product or store in a better place for some days. The price per day is shown before you book.</li>
+<li><strong>Sponsored listings</strong>: use <strong>Book</strong> to show a product or store in a better place for some days. The price per day is shown before you book and is added to your dues.</li>
 </ul>
 <h3 id="vendor-guide-wholesale">Wholesale</h3>
 <p>Only when the marketplace has switched it on.</p>
@@ -2761,13 +2815,13 @@ MAIL_FROM_NAME=&quot;${APP_NAME}&quot;
 <h3 id="vendor-guide-help">Help</h3>
 <ul>
 <li><strong>Support tickets</strong>: use <strong>New ticket</strong> to ask the marketplace for help.</li>
-<li><strong>Disputes</strong>: complaints of customers about an order. Answer with your view and add photos. The marketplace decides.</li>
+<li><strong>Disputes</strong>: complaints of customers about an order. Answer with your view and add photos. The marketplace decides. If it decides on a refund, an online payment is refunded through your gateway account and a cash payment by you in cash. The commission on it is credited to your dues.</li>
 </ul>
 <h3 id="vendor-guide-account">Account</h3>
 <h4 id="vendor-guide-subscription">Subscription</h4>
-<p>Only when the marketplace uses plans. See your plan and what you have used of it. Use <strong>Upgrade</strong> to change, <strong>Pay invoice</strong> to pay from your earnings or online, and <strong>Cancel plan</strong> to stop at the end of the period.</p>
+<p>Only when the marketplace uses plans. See your plan and what you have used of it. Use <strong>Upgrade</strong> to change, <strong>Pay invoice</strong> to pay online, and <strong>Cancel plan</strong> to stop at the end of the period.</p>
 <h3 id="vendor-guide-the-vendor-app">The Vendor app</h3>
-<p>The app has most of what the panel has: orders, returns, products, stock, stores, staff, earnings, marketing and reports. Use the Vendor panel for the register, new purchase orders, suppliers, price lists and customer groups.</p>
+<p>The app has most of what the panel has: orders, returns, products, stock, stores, staff, dues, marketing and reports. Use the Vendor panel for the register, new purchase orders, suppliers, price lists and customer groups.</p>
 <figure><a href="assets/screenshots/apps/04-vendor-workspace.png"><img src="assets/screenshots/apps/04-vendor-workspace.png" alt="The Vendor app's workspace" width="601" height="1240" loading="lazy"></a><figcaption>Figure 22: The Vendor app's workspace</figcaption></figure>
 <figure><a href="assets/screenshots/apps/05-vendor-orders.png"><img src="assets/screenshots/apps/05-vendor-orders.png" alt="Orders in the Vendor app" width="601" height="1240" loading="lazy"></a><figcaption>Figure 23: Orders in the Vendor app</figcaption></figure>
 <figure><a href="assets/screenshots/apps/06-vendor-products.png"><img src="assets/screenshots/apps/06-vendor-products.png" alt="Products in the Vendor app" width="601" height="1240" loading="lazy"></a><figcaption>Figure 24: Products in the Vendor app</figcaption></figure>
@@ -2797,7 +2851,7 @@ MAIL_FROM_NAME=&quot;${APP_NAME}&quot;
 </tr>
 <tr>
 <td>Cart and checkout</td>
-<td>Products from several stores in one cart, coupons, delivery or pickup, cash or online payment</td>
+<td>Products from several stores in one cart, coupons, delivery or pickup. The customer picks a payment method for each store: cash, or online into that Vendor's own gateway account. Each store paid online is paid separately, one after the other. A paused store can't be ordered from</td>
 </tr>
 <tr>
 <td>Orders</td>
@@ -3005,6 +3059,12 @@ pm2 restart vendora-website
 <figure><a href="assets/screenshots/apps/07-delivery-home.png"><img src="assets/screenshots/apps/07-delivery-home.png" alt="Delivery app, home" width="601" height="1240" loading="lazy"></a><figcaption>Figure 32: Delivery app, home</figcaption></figure>
 <figure><a href="assets/screenshots/apps/08-delivery-task.png"><img src="assets/screenshots/apps/08-delivery-task.png" alt="Delivery app, a task" width="601" height="1240" loading="lazy"></a><figcaption>Figure 33: Delivery app, a task</figcaption></figure>
 <figure><a href="assets/screenshots/apps/09-delivery-earnings.png"><img src="assets/screenshots/apps/09-delivery-earnings.png" alt="Delivery app, earnings" width="601" height="1240" loading="lazy"></a><figcaption>Figure 34: Delivery app, earnings</figcaption></figure>
+<p>Money in the apps:</p>
+<ul>
+<li><strong>Customer app:</strong> at checkout the customer picks cash or online for each store. Each store paid online opens its own payment page, straight into that Vendor's gateway account.</li>
+<li><strong>Vendor app:</strong> the dues statement, and <strong>Pay dues</strong> to pay the marketplace online.</li>
+<li><strong>Delivery app:</strong> for a cash order, the task shows the cash to pay the store at pickup and the cash to collect from the customer; the rider keeps the delivery fee and owes the marketplace a delivery commission, shown as dues and paid online in the app. An order paid online shows <strong>Already paid online</strong>: the rider collects nothing, and the store pays the rider the delivery fee at pickup. A rider over the dues limit gets no new offers.</li>
+</ul>
 <p>Install the backend first. The apps show nothing useful without it.</p>
 <h3 id="mobile-setup-what-you-need">What you need</h3>
 <table>
@@ -3018,7 +3078,7 @@ pm2 restart vendora-website
 <tbody>
 <tr>
 <td>Flutter</td>
-<td>3.44 or newer (with Dart 3.12)</td>
+<td>3.44.4 or newer (Dart 3.12.2)</td>
 <td>All apps</td>
 </tr>
 <tr>
@@ -3116,6 +3176,10 @@ flutter pub get
 </tbody>
 </table>
 <p>Start that backend with <code>php artisan serve --port=8010</code>.</p>
+<p>On a real phone on the same Wi-Fi, start the backend with <code>php artisan serve --host=0.0.0.0 --port=8010</code> and build with <code>--dart-define=API_BASE_URL=http://YOUR-COMPUTER-IP:8010</code>. Test builds accept plain <code>http://</code> on your network. Release builds don't, so use an <code>https://</code> address or tunnel for those.</p>
+<blockquote>
+<p><strong>Try it with the demo server.</strong> Build with <code>--dart-define=API_BASE_URL=https://vendora.dev-shamim.com</code> to try the apps against the live demo. The demo logins are shown on the sign-in screens. The demo resets every 60 minutes and refuses most changes.</p>
+</blockquote>
 <p><strong>Android Studio:</strong> open <strong>Run → Edit Configurations</strong> and enter <code>--dart-define=API_BASE_URL=https://api.example.com</code> under <strong>Additional run args</strong>.</p>
 <h3 id="mobile-setup-map-settings">Map settings</h3>
 <p>The Customer and Delivery apps show maps. The Vendor app has none. Three optional values set the map when you run or build:</p>
@@ -3692,7 +3756,7 @@ VENDORA_CURRENCY_MINOR_UNITS=2
 <blockquote>
 <p>Set the currency <strong>before the first product and order</strong>. Changing it later changes only the sign: a product of 10 dollars becomes 10 euros. Nothing is converted.</p>
 </blockquote>
-<p>After changing it, look at all amounts in the Admin panel: <strong>Settings → Dispatch</strong>, <strong>Sponsored listings</strong> and <strong>Loyalty</strong>, <strong>Finance → Commission</strong> (minimum payout) and the delivery zones. The start values are meant for US dollars.</p>
+<p>After changing it, look at all amounts in the Admin panel: <strong>Settings → Dispatch</strong>, <strong>Sponsored listings</strong> and <strong>Loyalty</strong>, <strong>Finance → Commission</strong> (Vendor and rider dues limits) and the delivery zones. The start values are meant for US dollars.</p>
 <p>The website shows the new currency after up to a few hours, or at once after a new build.</p>
 <h3 id="customization-languages">Languages</h3>
 <p>Vendora ships with English, Arabic, Spanish, French and Bangla.</p>
@@ -3837,7 +3901,7 @@ VENDORA_CURRENCY_MINOR_UNITS=2
 </section>
 <section id="api">
 <h2>API Reference</h2>
-<p>The apps, the website and the panels all use this REST API. It has 515 endpoints. Import <a href="api/Vendora.postman_collection.json">the Postman collection</a> to try them.</p>
+<p>The apps, the website and the panels all use this REST API. It has 514 endpoints. Import <a href="api/Vendora.postman_collection.json">the Postman collection</a> to try them.</p>
 <h3 id="api-basics">Basics</h3>
 <h4 id="api-address">Address</h4>
 <p>Every endpoint starts with your backend's address and <code>/api/v1</code>:</p>
@@ -3869,21 +3933,21 @@ Authorization: Bearer 1|your-token</code></pre>
             &quot;The device name field is required.&quot;
         ]
     },
-    &quot;request_id&quot;: &quot;0000036f-0000-4000-8000-000000000000&quot;
+    &quot;request_id&quot;: &quot;00000377-0000-4000-8000-000000000000&quot;
 }</code></pre>
 <p><strong>No token, or an expired one</strong> (status 401)</p>
 <pre><code>{
     &quot;code&quot;: &quot;UNAUTHENTICATED&quot;,
     &quot;message&quot;: &quot;Please sign in to continue.&quot;,
     &quot;details&quot;: {},
-    &quot;request_id&quot;: &quot;00000370-0000-4000-8000-000000000000&quot;
+    &quot;request_id&quot;: &quot;00000378-0000-4000-8000-000000000000&quot;
 }</code></pre>
 <p><strong>Not allowed</strong> (status 403)</p>
 <pre><code>{
     &quot;code&quot;: &quot;FORBIDDEN&quot;,
     &quot;message&quot;: &quot;You do not have permission to do this.&quot;,
     &quot;details&quot;: {},
-    &quot;request_id&quot;: &quot;00000371-0000-4000-8000-000000000000&quot;
+    &quot;request_id&quot;: &quot;00000379-0000-4000-8000-000000000000&quot;
 }</code></pre>
 <h4 id="api-limits">Limits</h4>
 <p>By default, one user or address can send 120 requests a minute, and 10 a minute to sign-in and code endpoints. Above that the answer is 429. Change both with <code>VENDORA_API_RATE_PER_MINUTE</code> and <code>VENDORA_AUTH_RATE_PER_MINUTE</code> in the backend's <code>.env</code>.</p>
@@ -3988,8 +4052,13 @@ Authorization: Bearer 1|your-token</code></pre>
         },
         &quot;payments&quot;: {
             &quot;methods&quot;: [
-                &quot;cash&quot;
-            ]
+                &quot;cash&quot;,
+                &quot;stripe&quot;,
+                &quot;paypal&quot;,
+                &quot;razorpay&quot;,
+                &quot;flutterwave&quot;
+            ],
+            &quot;dues_gateways&quot;: []
         }
     }
 }</code></pre>
@@ -3998,6 +4067,12 @@ Authorization: Bearer 1|your-token</code></pre>
 <h4 id="api-payments">Payments</h4>
 <details class="endpoint" id="api-payments-webhook">
 <summary><span class="method method-post">POST</span> <code>payments/webhooks/{gateway}</code> <span class="badge">public</span> <span class="endpoint-title">Receive a payment gateway webhook</span></summary>
+<div class="endpoint-body">
+<p><strong>Access:</strong> no token needed</p>
+</div>
+</details>
+<details class="endpoint" id="api-payments-webhook-vendor">
+<summary><span class="method method-post">POST</span> <code>payments/webhooks/{gateway}/vendors/{vendor}</code> <span class="badge">public</span> <span class="endpoint-title">Vendors webhook</span></summary>
 <div class="endpoint-body">
 <p><strong>Access:</strong> no token needed</p>
 </div>
@@ -5278,6 +5353,14 @@ Authorization: Bearer 1|your-token</code></pre>
             {
                 &quot;fulfillment&quot;: &quot;delivery&quot;,
                 &quot;subtotal&quot;: 1794,
+                &quot;accepting_orders&quot;: true,
+                &quot;payment_methods&quot;: [
+                    {
+                        &quot;method&quot;: &quot;cash&quot;,
+                        &quot;name&quot;: &quot;Cash&quot;,
+                        &quot;available&quot;: true
+                    }
+                ],
                 &quot;delivery_fee&quot;: 399,
                 &quot;delivery&quot;: {
                     &quot;speed&quot;: null,
@@ -5418,6 +5501,14 @@ Authorization: Bearer 1|your-token</code></pre>
             {
                 &quot;fulfillment&quot;: &quot;delivery&quot;,
                 &quot;subtotal&quot;: 1794,
+                &quot;accepting_orders&quot;: true,
+                &quot;payment_methods&quot;: [
+                    {
+                        &quot;method&quot;: &quot;cash&quot;,
+                        &quot;name&quot;: &quot;Cash&quot;,
+                        &quot;available&quot;: true
+                    }
+                ],
                 &quot;delivery_fee&quot;: 399,
                 &quot;delivery&quot;: {
                     &quot;speed&quot;: null,
@@ -5687,6 +5778,14 @@ Authorization: Bearer 1|your-token</code></pre>
             {
                 &quot;fulfillment&quot;: &quot;delivery&quot;,
                 &quot;subtotal&quot;: 1794,
+                &quot;accepting_orders&quot;: true,
+                &quot;payment_methods&quot;: [
+                    {
+                        &quot;method&quot;: &quot;cash&quot;,
+                        &quot;name&quot;: &quot;Cash&quot;,
+                        &quot;available&quot;: true
+                    }
+                ],
                 &quot;delivery_fee&quot;: 599,
                 &quot;delivery&quot;: {
                     &quot;speed&quot;: &quot;express&quot;,
@@ -5834,8 +5933,6 @@ Authorization: Bearer 1|your-token</code></pre>
             &quot;tax_inclusive&quot;: false,
             &quot;total&quot;: 2214,
             &quot;can_cancel&quot;: true,
-            &quot;pay_by&quot;: null,
-            &quot;payment&quot;: null,
             &quot;created_at&quot;: &quot;2026-01-15T19:00:00+00:00&quot;,
             &quot;vendor_orders&quot;: [
                 {
@@ -5876,7 +5973,16 @@ Authorization: Bearer 1|your-token</code></pre>
                     &quot;closed_by&quot;: null,
                     &quot;close_reason&quot;: null,
                     &quot;created_at&quot;: &quot;2026-01-15T19:00:00+00:00&quot;,
-                    &quot;items_count&quot;: 1
+                    &quot;items_count&quot;: 1,
+                    &quot;payment&quot;: {
+                        &quot;method&quot;: &quot;cash&quot;,
+                        &quot;name&quot;: &quot;Cash&quot;,
+                        &quot;online&quot;: false,
+                        &quot;status&quot;: &quot;pending&quot;,
+                        &quot;pay_by&quot;: null,
+                        &quot;payable&quot;: false,
+                        &quot;refunded_amount&quot;: 0
+                    }
                 }
             ]
         }
@@ -5906,14 +6012,16 @@ Authorization: Bearer 1|your-token</code></pre>
 <tr><td><code>fulfillment.*</code></td><td>string</td><td>no
 </td><td>one of <code>delivery</code>, <code>pickup</code>
 </td></tr>
-<tr><td><code>payment_method</code></td><td>string</td><td>yes
-</td><td>one of <code>cash</code>, or a gateway that is switched on: <code>stripe</code>, <code>paypal</code>, <code>razorpay</code>, <code>flutterwave</code>, <code>sslcommerz</code>, <code>bkash</code>
+<tr><td><code>payment_method</code></td><td>string</td><td>without <code>payment_methods</code>
+</td><td>at most 20 characters
+</td></tr>
+<tr><td><code>payment_methods</code></td><td>array</td><td>without <code>payment_method</code>
+</td><td></td></tr>
+<tr><td><code>payment_methods.*</code></td><td>string</td><td>no
+</td><td>at most 20 characters
 </td></tr>
 <tr><td><code>expected_total</code></td><td>integer</td><td>yes
 </td><td>at least 0
-</td></tr>
-<tr><td><code>client</code></td><td>string</td><td>no
-</td><td>one of <code>app</code>, <code>web</code>
 </td></tr>
 <tr><td><code>quote_id</code></td><td>integer</td><td>no
 </td><td></td></tr>
@@ -5961,8 +6069,6 @@ Authorization: Bearer 1|your-token</code></pre>
         &quot;tax_inclusive&quot;: false,
         &quot;total&quot;: 2214,
         &quot;can_cancel&quot;: true,
-        &quot;pay_by&quot;: null,
-        &quot;payment&quot;: null,
         &quot;created_at&quot;: &quot;2026-01-15T19:00:00+00:00&quot;,
         &quot;address&quot;: {
             &quot;recipient_name&quot;: &quot;Emma Clark&quot;,
@@ -6039,6 +6145,15 @@ Authorization: Bearer 1|your-token</code></pre>
                 &quot;can_review_store&quot;: false,
                 &quot;dispute&quot;: null,
                 &quot;can_dispute&quot;: false,
+                &quot;payment&quot;: {
+                    &quot;method&quot;: &quot;cash&quot;,
+                    &quot;name&quot;: &quot;Cash&quot;,
+                    &quot;online&quot;: false,
+                    &quot;status&quot;: &quot;pending&quot;,
+                    &quot;pay_by&quot;: null,
+                    &quot;payable&quot;: false,
+                    &quot;refunded_amount&quot;: 0
+                },
                 &quot;events&quot;: [
                     {
                         &quot;status&quot;: &quot;pending&quot;,
@@ -6078,8 +6193,6 @@ Authorization: Bearer 1|your-token</code></pre>
         &quot;tax_inclusive&quot;: false,
         &quot;total&quot;: 2214,
         &quot;can_cancel&quot;: true,
-        &quot;pay_by&quot;: null,
-        &quot;payment&quot;: null,
         &quot;created_at&quot;: &quot;2026-01-15T19:00:00+00:00&quot;,
         &quot;address&quot;: {
             &quot;recipient_name&quot;: &quot;Emma Clark&quot;,
@@ -6156,6 +6269,15 @@ Authorization: Bearer 1|your-token</code></pre>
                 &quot;can_review_store&quot;: false,
                 &quot;dispute&quot;: null,
                 &quot;can_dispute&quot;: false,
+                &quot;payment&quot;: {
+                    &quot;method&quot;: &quot;cash&quot;,
+                    &quot;name&quot;: &quot;Cash&quot;,
+                    &quot;online&quot;: false,
+                    &quot;status&quot;: &quot;pending&quot;,
+                    &quot;pay_by&quot;: null,
+                    &quot;payable&quot;: false,
+                    &quot;refunded_amount&quot;: 0
+                },
                 &quot;events&quot;: [
                     {
                         &quot;status&quot;: &quot;pending&quot;,
@@ -6186,9 +6308,9 @@ Authorization: Bearer 1|your-token</code></pre>
 </div>
 </details>
 <details class="endpoint" id="api-customer-orders-pay">
-<summary><span class="method method-post">POST</span> <code>customer/orders/{order}/pay</code> <span class="endpoint-title">Open the payment page again</span></summary>
+<summary><span class="method method-post">POST</span> <code>customer/orders/{order}/vendor-orders/{vendorOrder}/pay</code> <span class="endpoint-title">Open the payment page again</span></summary>
 <div class="endpoint-body">
-<p>Opens the gateway's checkout again, e.g. after the customer closed the payment page or the gateway was unreachable.
+<p>Opens (or reopens) the checkout for one online sub-order, paid into its Vendor's own gateway account.
 </p>
 <p><strong>Access:</strong> token</p>
 <div class="table"><table>
@@ -6233,6 +6355,15 @@ Authorization: Bearer 1|your-token</code></pre>
         }
     ]
 }</code></pre>
+</div>
+</details>
+<h4 id="api-payments-1">Payments</h4>
+<details class="endpoint" id="api-customer-payments-show">
+<summary><span class="method method-get">GET</span> <code>customer/payments/{reference}</code> <span class="endpoint-title">Get payment</span></summary>
+<div class="endpoint-body">
+<p>An order payment as the gateway reports it now.
+</p>
+<p><strong>Access:</strong> token</p>
 </div>
 </details>
 <h4 id="api-returns">Returns</h4>
@@ -6305,6 +6436,7 @@ Authorization: Bearer 1|your-token</code></pre>
         &quot;refund_amount&quot;: null,
         &quot;currency&quot;: &quot;USD&quot;,
         &quot;refund_method&quot;: &quot;cash&quot;,
+        &quot;refund_status&quot;: null,
         &quot;refund_reference&quot;: null,
         &quot;points_returned&quot;: 0,
         &quot;points_reversed&quot;: 0,
@@ -6512,7 +6644,7 @@ Authorization: Bearer 1|your-token</code></pre>
 <thead><tr><th>Field</th><th>Type</th><th>Required</th><th>Rules</th></tr></thead>
 <tbody>
 <tr><td><code>category</code></td><td>string</td><td>yes
-</td><td>one of <code>order</code>, <code>payment</code>, <code>delivery</code>, <code>returns</code>, <code>account</code>, <code>product</code>, <code>payout</code>, <code>technical</code>, <code>other</code>
+</td><td>one of <code>order</code>, <code>payment</code>, <code>delivery</code>, <code>returns</code>, <code>account</code>, <code>product</code>, <code>dues</code>, <code>technical</code>, <code>other</code>
 </td></tr>
 <tr><td><code>subject</code></td><td>string</td><td>yes
 </td><td>at most 191 characters
@@ -7007,7 +7139,7 @@ Authorization: Bearer 1|your-token</code></pre>
                 &quot;vendor.pos.refund&quot;,
                 &quot;vendor.pos.discount&quot;,
                 &quot;vendor.finance.view&quot;,
-                &quot;vendor.payouts.request&quot;,
+                &quot;vendor.dues.pay&quot;,
                 &quot;vendor.promotions.manage&quot;,
                 &quot;vendor.support.manage&quot;,
                 &quot;vendor.reports.view&quot;
@@ -7158,44 +7290,38 @@ Authorization: Bearer 1|your-token</code></pre>
 </p>
 </div>
 </details>
-<h4 id="api-finance">Finance</h4>
-<details class="endpoint" id="api-vendor-finance-summary">
-<summary><span class="method method-get">GET</span> <code>vendor/finance/summary</code> <span class="endpoint-title">Get the balance summary</span></summary>
+<h4 id="api-dues">Dues</h4>
+<details class="endpoint" id="api-vendor-dues-show">
+<summary><span class="method method-get">GET</span> <code>vendor/dues</code> <span class="endpoint-title">Get the dues balance and limit</span></summary>
 <div class="endpoint-body">
+<p>Negative <code>balance</code> is what the Vendor owes the platform; past <code>limit</code> the Vendor is paused.
+</p>
 <p><strong>Access:</strong> token, approved Vendor
 , permission <code>vendor.finance.view</code>
 </p>
 <p class="label">Example response (200)</p>
 <pre><code>{
     &quot;data&quot;: {
-        &quot;balance&quot;: {
-            &quot;pending&quot;: 22324,
-            &quot;available&quot;: 7451,
-            &quot;cash&quot;: 27218,
-            &quot;held&quot;: 2972
-        },
-        &quot;min_payout&quot;: 1000,
+        &quot;balance&quot;: -7556,
+        &quot;owed&quot;: 7556,
+        &quot;credit&quot;: 0,
         &quot;currency&quot;: &quot;USD&quot;,
-        &quot;open_payout&quot;: {
-            &quot;id&quot;: 5,
-            &quot;number&quot;: &quot;PO-000005&quot;,
-            &quot;amount&quot;: 11300,
-            &quot;currency&quot;: &quot;USD&quot;,
-            &quot;status&quot;: &quot;requested&quot;,
-            &quot;method&quot;: &quot;bank&quot;,
-            &quot;requested_at&quot;: &quot;2026-01-14T19:15:00+00:00&quot;,
-            &quot;decided_at&quot;: null,
-            &quot;paid_at&quot;: null,
-            &quot;paid_reference&quot;: null,
-            &quot;reject_reason&quot;: null
+        &quot;limit&quot;: 50000,
+        &quot;paused&quot;: false,
+        &quot;month&quot;: {
+            &quot;sales&quot;: 59343,
+            &quot;commission&quot;: 3374
         },
-        &quot;has_account&quot;: true
+        &quot;total&quot;: {
+            &quot;sales&quot;: 101049,
+            &quot;commission&quot;: 5785
+        }
     }
 }</code></pre>
 </div>
 </details>
-<details class="endpoint" id="api-vendor-finance-ledger">
-<summary><span class="method method-get">GET</span> <code>vendor/finance/ledger</code> <span class="endpoint-title">Get ledger</span></summary>
+<details class="endpoint" id="api-vendor-dues-entries">
+<summary><span class="method method-get">GET</span> <code>vendor/dues/entries</code> <span class="endpoint-title">List entries</span></summary>
 <div class="endpoint-body">
 <p><strong>Access:</strong> token, approved Vendor
 , permission <code>vendor.finance.view</code>
@@ -7203,122 +7329,115 @@ Authorization: Bearer 1|your-token</code></pre>
 <div class="table"><table>
 <thead><tr><th>Query parameter</th><th>Type</th><th>Required</th><th>Rules</th></tr></thead>
 <tbody>
+<tr><td><code>filter</code></td><td>string</td><td>no
+</td><td>one of <code>all</code>, <code>commission</code>, <code>credits</code>, <code>payments</code>, <code>adjustments</code>
+</td></tr>
 <tr><td><code>page</code></td><td>integer</td><td>no
 </td><td>at least 1
 </td></tr>
 </tbody></table></div>
+<p class="label">Example request</p>
+<pre><code>GET /api/v1/vendor/dues/entries?filter=all</code></pre>
 <p class="label">Example response (200)</p>
 <pre><code>{
     &quot;data&quot;: [
         {
-            &quot;id&quot;: 161,
+            &quot;id&quot;: 141,
             &quot;type&quot;: &quot;commission&quot;,
-            &quot;channel&quot;: &quot;cash&quot;,
+            &quot;label&quot;: &quot;Commission&quot;,
+            &quot;description&quot;: &quot;Commission on order VD00000081-1&quot;,
             &quot;amount&quot;: -126,
-            &quot;currency&quot;: &quot;USD&quot;,
-            &quot;order&quot;: {
+            &quot;balance_after&quot;: -7556,
+            &quot;vendor_order&quot;: {
                 &quot;id&quot;: 87,
                 &quot;number&quot;: &quot;VD00000081-1&quot;
             },
-            &quot;payout&quot;: null,
-            &quot;return&quot;: null,
-            &quot;note&quot;: null,
-            &quot;available_at&quot;: &quot;2026-01-22T19:00:00+00:00&quot;,
-            &quot;created_at&quot;: &quot;2026-01-15T19:00:00+00:00&quot;
+            &quot;at&quot;: &quot;2026-01-15T19:00:00+00:00&quot;
         }
     ],
     &quot;meta&quot;: {
         &quot;current_page&quot;: 1,
-        &quot;last_page&quot;: 5,
+        &quot;last_page&quot;: 3,
         &quot;per_page&quot;: 20,
-        &quot;total&quot;: 89
+        &quot;total&quot;: 49
     }
 }</code></pre>
 </div>
 </details>
-<h4 id="api-payout-account">Payout account</h4>
-<details class="endpoint" id="api-vendor-payout-account-show">
-<summary><span class="method method-get">GET</span> <code>vendor/payout-account</code> <span class="endpoint-title">Get payout account</span></summary>
+<details class="endpoint" id="api-vendor-dues-payment-methods">
+<summary><span class="method method-get">GET</span> <code>vendor/dues/payment-methods</code> <span class="endpoint-title">List payment methods</span></summary>
 <div class="endpoint-body">
 <p><strong>Access:</strong> token, approved Vendor
 , permission <code>vendor.finance.view</code>
 </p>
 </div>
 </details>
-<details class="endpoint" id="api-vendor-payout-account-update">
-<summary><span class="method method-put">PUT</span> <code>vendor/payout-account</code> <span class="endpoint-title">Update payout account</span></summary>
+<details class="endpoint" id="api-vendor-dues-payments-show">
+<summary><span class="method method-get">GET</span> <code>vendor/dues/payments/{reference}</code> <span class="endpoint-title">Get payment</span></summary>
 <div class="endpoint-body">
-<p>Owner only; every change is audited and emailed to the owner.
+<p>Asks the gateway once more while the payment is pending, so the client learns the result even if the return page was missed.
 </p>
+<p><strong>Access:</strong> token, approved Vendor
+, permission <code>vendor.finance.view</code>
+</p>
+</div>
+</details>
+<details class="endpoint" id="api-vendor-dues-pay">
+<summary><span class="method method-post">POST</span> <code>vendor/dues/pay</code> <span class="endpoint-title">Pay dues through a gateway</span></summary>
+<div class="endpoint-body">
+<p><strong>Access:</strong> token, approved Vendor
+, permission <code>vendor.dues.pay</code>
+</p>
+<div class="table"><table>
+<thead><tr><th>Field</th><th>Type</th><th>Required</th><th>Rules</th></tr></thead>
+<tbody>
+<tr><td><code>amount</code></td><td>integer</td><td>no
+</td><td>at least 1
+</td></tr>
+<tr><td><code>gateway</code></td><td>string</td><td>yes
+</td><td>a gateway that is switched on: <code>stripe</code>, <code>paypal</code>, <code>razorpay</code>, <code>flutterwave</code>, <code>sslcommerz</code>, <code>bkash</code>
+</td></tr>
+<tr><td><code>client</code></td><td>string</td><td>no
+</td><td>one of <code>web</code>, <code>app</code>
+</td></tr>
+</tbody></table></div>
+</div>
+</details>
+<h4 id="api-payment-gateways">Payment gateways</h4>
+<details class="endpoint" id="api-vendor-payment-gateways-index">
+<summary><span class="method method-get">GET</span> <code>vendor/payment-gateways</code> <span class="endpoint-title">List payment gateways</span></summary>
+<div class="endpoint-body">
+<p><strong>Access:</strong> token, approved Vendor
+, permission <code>vendor.finance.view|vendor.settings.manage</code>
+</p>
+</div>
+</details>
+<details class="endpoint" id="api-vendor-payment-gateways-update">
+<summary><span class="method method-put">PUT</span> <code>vendor/payment-gateways/{gateway}</code> <span class="endpoint-title">Connect a payment gateway account</span></summary>
+<div class="endpoint-body">
 <p><strong>Access:</strong> token, approved Vendor
 , permission <code>vendor.settings.manage</code>
 </p>
 <div class="table"><table>
 <thead><tr><th>Field</th><th>Type</th><th>Required</th><th>Rules</th></tr></thead>
 <tbody>
-<tr><td><code>method</code></td><td>string</td><td>yes
-</td><td>one of <code>bank</code>, <code>mobile_wallet</code>
+<tr><td><code>enabled</code></td><td>boolean</td><td>yes
+</td><td></td></tr>
+<tr><td><code>mode</code></td><td>string</td><td>yes
+</td><td>one of <code>sandbox</code>, <code>live</code>
 </td></tr>
-<tr><td><code>account_name</code></td><td>string</td><td>yes
-</td><td>at most 120 characters
-</td></tr>
-<tr><td><code>bank_name</code></td><td>string</td><td>no
-</td><td>at most 120 characters
-</td></tr>
-<tr><td><code>account_number</code></td><td>string</td><td>no
-</td><td>at most 34 characters
-</td></tr>
-<tr><td><code>branch</code></td><td>string</td><td>no
-</td><td>at most 120 characters
-</td></tr>
-<tr><td><code>routing_number</code></td><td>string</td><td>no
-</td><td>at most 34 characters
-</td></tr>
-<tr><td><code>provider</code></td><td>string</td><td>no
-</td><td>at most 40 characters
-</td></tr>
-<tr><td><code>wallet_number</code></td><td>string</td><td>no
-</td><td>at most 20 characters
-</td></tr>
+<tr><td><code>credentials</code></td><td>array</td><td>no
+</td><td></td></tr>
 </tbody></table></div>
 </div>
 </details>
-<h4 id="api-payouts">Payouts</h4>
-<details class="endpoint" id="api-vendor-payouts-index">
-<summary><span class="method method-get">GET</span> <code>vendor/payouts</code> <span class="endpoint-title">List payouts</span></summary>
+<details class="endpoint" id="api-vendor-payment-gateways-test">
+<summary><span class="method method-post">POST</span> <code>vendor/payment-gateways/{gateway}/test</code> <span class="endpoint-title">Test payment gateway</span></summary>
 <div class="endpoint-body">
-<p><strong>Access:</strong> token, approved Vendor
-, permission <code>vendor.finance.view</code>
+<p>Checks the saved keys: every field set and the platform currency supported.
 </p>
-<div class="table"><table>
-<thead><tr><th>Query parameter</th><th>Type</th><th>Required</th><th>Rules</th></tr></thead>
-<tbody>
-<tr><td><code>page</code></td><td>integer</td><td>no
-</td><td>at least 1
-</td></tr>
-</tbody></table></div>
-</div>
-</details>
-<details class="endpoint" id="api-vendor-payouts-store">
-<summary><span class="method method-post">POST</span> <code>vendor/payouts</code> <span class="endpoint-title">Request a payout</span></summary>
-<div class="endpoint-body">
 <p><strong>Access:</strong> token, approved Vendor
-, permission <code>vendor.payouts.request</code>
-</p>
-<div class="table"><table>
-<thead><tr><th>Field</th><th>Type</th><th>Required</th><th>Rules</th></tr></thead>
-<tbody>
-<tr><td><code>amount</code></td><td>integer</td><td>yes
-</td><td>at least 1
-</td></tr>
-</tbody></table></div>
-</div>
-</details>
-<details class="endpoint" id="api-vendor-payouts-cancel">
-<summary><span class="method method-post">POST</span> <code>vendor/payouts/{payout}/cancel</code> <span class="endpoint-title">Cancel payout</span></summary>
-<div class="endpoint-body">
-<p><strong>Access:</strong> token, approved Vendor
-, permission <code>vendor.payouts.request</code>
+, permission <code>vendor.settings.manage</code>
 </p>
 </div>
 </details>
@@ -8466,12 +8585,19 @@ Authorization: Bearer 1|your-token</code></pre>
             &quot;close_reason&quot;: null,
             &quot;created_at&quot;: &quot;2026-01-15T19:00:00+00:00&quot;,
             &quot;items_count&quot;: 1,
+            &quot;payment&quot;: {
+                &quot;method&quot;: &quot;cash&quot;,
+                &quot;name&quot;: &quot;Cash&quot;,
+                &quot;online&quot;: false,
+                &quot;status&quot;: &quot;pending&quot;,
+                &quot;pay_by&quot;: null,
+                &quot;payable&quot;: false,
+                &quot;refunded_amount&quot;: 0
+            },
             &quot;rider_task&quot;: null,
             &quot;order&quot;: {
                 &quot;id&quot;: 81,
                 &quot;number&quot;: &quot;VD00000081&quot;,
-                &quot;payment_method&quot;: &quot;cash&quot;,
-                &quot;payment_status&quot;: &quot;pending&quot;,
                 &quot;customer&quot;: {
                     &quot;name&quot;: &quot;Emma Clark&quot;,
                     &quot;phone&quot;: null
@@ -8560,6 +8686,15 @@ Authorization: Bearer 1|your-token</code></pre>
                 &quot;line_total&quot;: 1794
             }
         ],
+        &quot;payment&quot;: {
+            &quot;method&quot;: &quot;cash&quot;,
+            &quot;name&quot;: &quot;Cash&quot;,
+            &quot;online&quot;: false,
+            &quot;status&quot;: &quot;pending&quot;,
+            &quot;pay_by&quot;: null,
+            &quot;payable&quot;: false,
+            &quot;refunded_amount&quot;: 0
+        },
         &quot;rider_task&quot;: {
             &quot;status&quot;: &quot;at_pickup&quot;,
             &quot;rider_name&quot;: &quot;Maya Patel&quot;,
@@ -8577,8 +8712,6 @@ Authorization: Bearer 1|your-token</code></pre>
         &quot;order&quot;: {
             &quot;id&quot;: 81,
             &quot;number&quot;: &quot;VD00000081&quot;,
-            &quot;payment_method&quot;: &quot;cash&quot;,
-            &quot;payment_status&quot;: &quot;pending&quot;,
             &quot;customer&quot;: {
                 &quot;name&quot;: &quot;Emma Clark&quot;,
                 &quot;phone&quot;: null
@@ -8663,6 +8796,15 @@ Authorization: Bearer 1|your-token</code></pre>
                 &quot;line_total&quot;: 1794
             }
         ],
+        &quot;payment&quot;: {
+            &quot;method&quot;: &quot;cash&quot;,
+            &quot;name&quot;: &quot;Cash&quot;,
+            &quot;online&quot;: false,
+            &quot;status&quot;: &quot;pending&quot;,
+            &quot;pay_by&quot;: null,
+            &quot;payable&quot;: false,
+            &quot;refunded_amount&quot;: 0
+        },
         &quot;rider_task&quot;: {
             &quot;status&quot;: &quot;unassigned&quot;,
             &quot;rider_name&quot;: null,
@@ -8680,8 +8822,6 @@ Authorization: Bearer 1|your-token</code></pre>
         &quot;order&quot;: {
             &quot;id&quot;: 81,
             &quot;number&quot;: &quot;VD00000081&quot;,
-            &quot;payment_method&quot;: &quot;cash&quot;,
-            &quot;payment_status&quot;: &quot;pending&quot;,
             &quot;customer&quot;: {
                 &quot;name&quot;: &quot;Emma Clark&quot;,
                 &quot;phone&quot;: null
@@ -8795,6 +8935,15 @@ Authorization: Bearer 1|your-token</code></pre>
                 &quot;line_total&quot;: 1794
             }
         ],
+        &quot;payment&quot;: {
+            &quot;method&quot;: &quot;cash&quot;,
+            &quot;name&quot;: &quot;Cash&quot;,
+            &quot;online&quot;: false,
+            &quot;status&quot;: &quot;pending&quot;,
+            &quot;pay_by&quot;: null,
+            &quot;payable&quot;: false,
+            &quot;refunded_amount&quot;: 0
+        },
         &quot;rider_task&quot;: {
             &quot;status&quot;: &quot;unassigned&quot;,
             &quot;rider_name&quot;: null,
@@ -8812,8 +8961,6 @@ Authorization: Bearer 1|your-token</code></pre>
         &quot;order&quot;: {
             &quot;id&quot;: 81,
             &quot;number&quot;: &quot;VD00000081&quot;,
-            &quot;payment_method&quot;: &quot;cash&quot;,
-            &quot;payment_status&quot;: &quot;pending&quot;,
             &quot;customer&quot;: {
                 &quot;name&quot;: &quot;Emma Clark&quot;,
                 &quot;phone&quot;: null
@@ -8901,6 +9048,7 @@ Authorization: Bearer 1|your-token</code></pre>
         &quot;refund_amount&quot;: null,
         &quot;currency&quot;: &quot;USD&quot;,
         &quot;refund_method&quot;: &quot;cash&quot;,
+        &quot;refund_status&quot;: null,
         &quot;refund_reference&quot;: null,
         &quot;points_returned&quot;: 0,
         &quot;points_reversed&quot;: 0,
@@ -9285,7 +9433,7 @@ Authorization: Bearer 1|your-token</code></pre>
             &quot;quantity&quot;: 2
         }
     ],
-    &quot;idempotency_key&quot;: &quot;00000362-0000-4000-8000-000000000000&quot;,
+    &quot;idempotency_key&quot;: &quot;0000036a-0000-4000-8000-000000000000&quot;,
     &quot;payment&quot;: {
         &quot;method&quot;: &quot;cash&quot;,
         &quot;tendered&quot;: 598
@@ -9476,7 +9624,7 @@ Authorization: Bearer 1|your-token</code></pre>
 <thead><tr><th>Field</th><th>Type</th><th>Required</th><th>Rules</th></tr></thead>
 <tbody>
 <tr><td><code>category</code></td><td>string</td><td>yes
-</td><td>one of <code>order</code>, <code>payment</code>, <code>delivery</code>, <code>returns</code>, <code>account</code>, <code>product</code>, <code>payout</code>, <code>technical</code>, <code>other</code>
+</td><td>one of <code>order</code>, <code>payment</code>, <code>delivery</code>, <code>returns</code>, <code>account</code>, <code>product</code>, <code>dues</code>, <code>technical</code>, <code>other</code>
 </td></tr>
 <tr><td><code>subject</code></td><td>string</td><td>yes
 </td><td>at most 191 characters
@@ -10247,13 +10395,13 @@ Authorization: Bearer 1|your-token</code></pre>
 <div class="endpoint-body">
 <p><strong>Access:</strong> token, approved Vendor
 , permission <code>vendor.settings.manage|vendor.finance.view</code>
-, permission <code>vendor.settings.manage|vendor.payouts.request</code>
+, permission <code>vendor.dues.pay</code>
 </p>
 <div class="table"><table>
 <thead><tr><th>Field</th><th>Type</th><th>Required</th><th>Rules</th></tr></thead>
 <tbody>
 <tr><td><code>method</code></td><td>string</td><td>yes
-</td><td>one of <code>balance</code>, or a gateway that is switched on: <code>stripe</code>, <code>paypal</code>, <code>razorpay</code>, <code>flutterwave</code>, <code>sslcommerz</code>, <code>bkash</code>
+</td><td>a gateway that is switched on: <code>stripe</code>, <code>paypal</code>, <code>razorpay</code>, <code>flutterwave</code>, <code>sslcommerz</code>, <code>bkash</code>
 </td></tr>
 <tr><td><code>client</code></td><td>string</td><td>no
 </td><td>one of <code>vendor_app</code>, <code>vendor_web</code>
@@ -11041,15 +11189,6 @@ Authorization: Bearer 1|your-token</code></pre>
         ],
         &quot;missing_documents&quot;: [],
         &quot;suspended_reason&quot;: null,
-        &quot;payout_method&quot;: &quot;bank&quot;,
-        &quot;payout_account_set&quot;: true,
-        &quot;payout_details&quot;: {
-            &quot;account_name&quot;: &quot;Maya Patel&quot;,
-            &quot;account_number&quot;: &quot;000123450103&quot;,
-            &quot;bank_name&quot;: &quot;Bayline Credit Union&quot;,
-            &quot;branch&quot;: &quot;San Francisco&quot;,
-            &quot;routing_number&quot;: &quot;000000207&quot;
-        },
         &quot;rules&quot;: {
             &quot;location_seconds&quot;: 15,
             &quot;offer_seconds&quot;: 45,
@@ -11126,7 +11265,11 @@ Authorization: Bearer 1|your-token</code></pre>
                 },
                 &quot;distance_km&quot;: 0.16,
                 &quot;earning&quot;: 540,
-                &quot;cash_to_collect&quot;: 2214,
+                &quot;pay_store&quot;: 1615,
+                &quot;collect_from_customer&quot;: 2214,
+                &quot;store_pays_rider&quot;: 0,
+                &quot;delivery_fee&quot;: 599,
+                &quot;commission&quot;: 59,
                 &quot;payment_method&quot;: &quot;cash&quot;,
                 &quot;items_count&quot;: 1,
                 &quot;rider&quot;: null,
@@ -11184,7 +11327,11 @@ Authorization: Bearer 1|your-token</code></pre>
         },
         &quot;distance_km&quot;: 0.16,
         &quot;earning&quot;: 540,
-        &quot;cash_to_collect&quot;: 2214,
+        &quot;pay_store&quot;: 1615,
+        &quot;collect_from_customer&quot;: 2214,
+        &quot;store_pays_rider&quot;: 0,
+        &quot;delivery_fee&quot;: 599,
+        &quot;commission&quot;: 59,
         &quot;payment_method&quot;: &quot;cash&quot;,
         &quot;items_count&quot;: 1,
         &quot;rider&quot;: {
@@ -11275,7 +11422,11 @@ Authorization: Bearer 1|your-token</code></pre>
             },
             &quot;distance_km&quot;: 0.16,
             &quot;earning&quot;: 540,
-            &quot;cash_to_collect&quot;: 2214,
+            &quot;pay_store&quot;: 1615,
+            &quot;collect_from_customer&quot;: 2214,
+            &quot;store_pays_rider&quot;: 0,
+            &quot;delivery_fee&quot;: 599,
+            &quot;commission&quot;: 59,
             &quot;payment_method&quot;: &quot;cash&quot;,
             &quot;items_count&quot;: 1,
             &quot;rider&quot;: {
@@ -11381,7 +11532,11 @@ Authorization: Bearer 1|your-token</code></pre>
         },
         &quot;distance_km&quot;: 0.16,
         &quot;earning&quot;: 540,
-        &quot;cash_to_collect&quot;: 2214,
+        &quot;pay_store&quot;: 1615,
+        &quot;collect_from_customer&quot;: 2214,
+        &quot;store_pays_rider&quot;: 0,
+        &quot;delivery_fee&quot;: 599,
+        &quot;commission&quot;: 59,
         &quot;payment_method&quot;: &quot;cash&quot;,
         &quot;items_count&quot;: 1,
         &quot;rider&quot;: {
@@ -11461,7 +11616,11 @@ Authorization: Bearer 1|your-token</code></pre>
         },
         &quot;distance_km&quot;: 0.16,
         &quot;earning&quot;: 540,
-        &quot;cash_to_collect&quot;: 2214,
+        &quot;pay_store&quot;: 1615,
+        &quot;collect_from_customer&quot;: 2214,
+        &quot;store_pays_rider&quot;: 0,
+        &quot;delivery_fee&quot;: 599,
+        &quot;commission&quot;: 59,
         &quot;payment_method&quot;: &quot;cash&quot;,
         &quot;items_count&quot;: 1,
         &quot;rider&quot;: {
@@ -11542,7 +11701,11 @@ Authorization: Bearer 1|your-token</code></pre>
         },
         &quot;distance_km&quot;: 0.16,
         &quot;earning&quot;: 540,
-        &quot;cash_to_collect&quot;: 2214,
+        &quot;pay_store&quot;: 1615,
+        &quot;collect_from_customer&quot;: 2214,
+        &quot;store_pays_rider&quot;: 0,
+        &quot;delivery_fee&quot;: 599,
+        &quot;commission&quot;: 59,
         &quot;payment_method&quot;: &quot;cash&quot;,
         &quot;items_count&quot;: 1,
         &quot;rider&quot;: {
@@ -11623,15 +11786,6 @@ Authorization: Bearer 1|your-token</code></pre>
         ],
         &quot;missing_documents&quot;: [],
         &quot;suspended_reason&quot;: null,
-        &quot;payout_method&quot;: &quot;bank&quot;,
-        &quot;payout_account_set&quot;: true,
-        &quot;payout_details&quot;: {
-            &quot;account_name&quot;: &quot;Maya Patel&quot;,
-            &quot;account_number&quot;: &quot;000123450103&quot;,
-            &quot;bank_name&quot;: &quot;Bayline Credit Union&quot;,
-            &quot;branch&quot;: &quot;San Francisco&quot;,
-            &quot;routing_number&quot;: &quot;000000207&quot;
-        },
         &quot;rules&quot;: {
             &quot;location_seconds&quot;: 15,
             &quot;offer_seconds&quot;: 45,
@@ -11679,44 +11833,6 @@ Authorization: Bearer 1|your-token</code></pre>
 </tbody></table></div>
 </div>
 </details>
-<h4 id="api-payout-account-1">Payout account</h4>
-<details class="endpoint" id="api-rider-payout-account-update">
-<summary><span class="method method-put">PUT</span> <code>rider/payout-account</code> <span class="endpoint-title">Update payout account</span></summary>
-<div class="endpoint-body">
-<p><strong>Access:</strong> token, delivery person
-</p>
-<div class="table"><table>
-<thead><tr><th>Field</th><th>Type</th><th>Required</th><th>Rules</th></tr></thead>
-<tbody>
-<tr><td><code>method</code></td><td>string</td><td>yes
-</td><td>one of <code>bank</code>, <code>mobile_wallet</code>
-</td></tr>
-<tr><td><code>details</code></td><td>array</td><td>yes
-</td><td></td></tr>
-<tr><td><code>details.account_name</code></td><td>string</td><td>yes
-</td><td>at most 120 characters
-</td></tr>
-<tr><td><code>details.bank_name</code></td><td>string</td><td>no
-</td><td>at most 120 characters
-</td></tr>
-<tr><td><code>details.account_number</code></td><td>string</td><td>no
-</td><td>at most 34 characters
-</td></tr>
-<tr><td><code>details.branch</code></td><td>string</td><td>no
-</td><td>at most 120 characters
-</td></tr>
-<tr><td><code>details.routing_number</code></td><td>string</td><td>no
-</td><td>at most 34 characters
-</td></tr>
-<tr><td><code>details.provider</code></td><td>string</td><td>no
-</td><td>at most 40 characters
-</td></tr>
-<tr><td><code>details.wallet_number</code></td><td>string</td><td>no
-</td><td>at most 20 characters
-</td></tr>
-</tbody></table></div>
-</div>
-</details>
 <h4 id="api-earnings">Earnings</h4>
 <details class="endpoint" id="api-rider-earnings">
 <summary><span class="method method-get">GET</span> <code>rider/earnings</code> <span class="endpoint-title">Get the earnings summary</span></summary>
@@ -11738,37 +11854,77 @@ Authorization: Bearer 1|your-token</code></pre>
             &quot;amount&quot;: 7830,
             &quot;deliveries&quot;: 10
         },
+        &quot;total&quot;: {
+            &quot;amount&quot;: 12690,
+            &quot;deliveries&quot;: 16
+        },
         &quot;pending&quot;: {
             &quot;amount&quot;: 0,
             &quot;deliveries&quot;: 0
-        },
-        &quot;balance&quot;: -144,
-        &quot;cash_held&quot;: 2214
+        }
     }
 }</code></pre>
 </div>
 </details>
-<h4 id="api-ledger">Ledger</h4>
-<details class="endpoint" id="api-rider-ledger">
-<summary><span class="method method-get">GET</span> <code>rider/ledger</code> <span class="endpoint-title">Get ledger</span></summary>
+<h4 id="api-dues-1">Dues</h4>
+<details class="endpoint" id="api-rider-dues-summary">
+<summary><span class="method method-get">GET</span> <code>rider/dues</code> <span class="endpoint-title">List dues</span></summary>
+<div class="endpoint-body">
+<p><strong>Access:</strong> token, delivery person
+</p>
+</div>
+</details>
+<details class="endpoint" id="api-rider-dues-entries">
+<summary><span class="method method-get">GET</span> <code>rider/dues/entries</code> <span class="endpoint-title">List entries</span></summary>
 <div class="endpoint-body">
 <p><strong>Access:</strong> token, delivery person
 </p>
 <div class="table"><table>
 <thead><tr><th>Query parameter</th><th>Type</th><th>Required</th><th>Rules</th></tr></thead>
 <tbody>
-<tr><td><code>type</code></td><td>string</td><td>no
-</td><td>one of <code>earning</code>, <code>cash_collected</code>, <code>cash_deposit</code>, <code>payout</code>, <code>adjustment</code>
-</td></tr>
-<tr><td><code>from</code></td><td>date</td><td>no
-</td><td></td></tr>
-<tr><td><code>to</code></td><td>date</td><td>no
-</td><td>after or equal <code>from</code>
+<tr><td><code>filter</code></td><td>string</td><td>no
+</td><td>one of <code>all</code>, <code>commission</code>, <code>credits</code>, <code>payments</code>, <code>adjustments</code>
 </td></tr>
 <tr><td><code>page</code></td><td>integer</td><td>no
 </td><td>at least 1
 </td></tr>
 </tbody></table></div>
+</div>
+</details>
+<details class="endpoint" id="api-rider-dues-payment-methods">
+<summary><span class="method method-get">GET</span> <code>rider/dues/payment-methods</code> <span class="endpoint-title">List payment methods</span></summary>
+<div class="endpoint-body">
+<p><strong>Access:</strong> token, delivery person
+</p>
+</div>
+</details>
+<details class="endpoint" id="api-rider-dues-pay">
+<summary><span class="method method-post">POST</span> <code>rider/dues/pay</code> <span class="endpoint-title">Pay due</span></summary>
+<div class="endpoint-body">
+<p><strong>Access:</strong> token, delivery person
+</p>
+<div class="table"><table>
+<thead><tr><th>Field</th><th>Type</th><th>Required</th><th>Rules</th></tr></thead>
+<tbody>
+<tr><td><code>amount</code></td><td>integer</td><td>no
+</td><td>at least 1
+</td></tr>
+<tr><td><code>gateway</code></td><td>string</td><td>yes
+</td><td>a gateway that is switched on: <code>stripe</code>, <code>paypal</code>, <code>razorpay</code>, <code>flutterwave</code>, <code>sslcommerz</code>, <code>bkash</code>
+</td></tr>
+<tr><td><code>client</code></td><td>string</td><td>no
+</td><td>one of <code>app</code>, <code>web</code>
+</td></tr>
+</tbody></table></div>
+</div>
+</details>
+<details class="endpoint" id="api-rider-dues-payments-show">
+<summary><span class="method method-get">GET</span> <code>rider/dues/payments/{reference}</code> <span class="endpoint-title">Get payment</span></summary>
+<div class="endpoint-body">
+<p>How the checkout stands, after asking the gateway.
+</p>
+<p><strong>Access:</strong> token, delivery person
+</p>
 </div>
 </details>
 <h4 id="api-support-3">Support</h4>
@@ -11798,7 +11954,7 @@ Authorization: Bearer 1|your-token</code></pre>
 <thead><tr><th>Field</th><th>Type</th><th>Required</th><th>Rules</th></tr></thead>
 <tbody>
 <tr><td><code>category</code></td><td>string</td><td>yes
-</td><td>one of <code>order</code>, <code>payment</code>, <code>delivery</code>, <code>returns</code>, <code>account</code>, <code>product</code>, <code>payout</code>, <code>technical</code>, <code>other</code>
+</td><td>one of <code>order</code>, <code>payment</code>, <code>delivery</code>, <code>returns</code>, <code>account</code>, <code>product</code>, <code>dues</code>, <code>technical</code>, <code>other</code>
 </td></tr>
 <tr><td><code>subject</code></td><td>string</td><td>yes
 </td><td>at most 191 characters
@@ -12565,11 +12721,18 @@ Authorization: Bearer 1|your-token</code></pre>
             &quot;close_reason&quot;: null,
             &quot;created_at&quot;: &quot;2026-01-15T19:00:00+00:00&quot;,
             &quot;items_count&quot;: 1,
+            &quot;payment&quot;: {
+                &quot;method&quot;: &quot;cash&quot;,
+                &quot;name&quot;: &quot;Cash&quot;,
+                &quot;online&quot;: false,
+                &quot;status&quot;: &quot;paid&quot;,
+                &quot;pay_by&quot;: null,
+                &quot;payable&quot;: false,
+                &quot;refunded_amount&quot;: 0
+            },
             &quot;order&quot;: {
                 &quot;id&quot;: 81,
                 &quot;number&quot;: &quot;VD00000081&quot;,
-                &quot;payment_method&quot;: &quot;cash&quot;,
-                &quot;payment_status&quot;: &quot;paid&quot;,
                 &quot;customer&quot;: {
                     &quot;name&quot;: &quot;Emma Clark&quot;,
                     &quot;phone&quot;: null
@@ -12920,7 +13083,7 @@ Authorization: Bearer 1|your-token</code></pre>
 </tbody></table></div>
 </div>
 </details>
-<h4 id="api-finance-1">Finance</h4>
+<h4 id="api-finance">Finance</h4>
 <details class="endpoint" id="api-admin-finance-commission-show">
 <summary><span class="method method-get">GET</span> <code>admin/finance/commission</code> <span class="endpoint-title">Get commission</span></summary>
 <div class="endpoint-body">
@@ -12928,30 +13091,41 @@ Authorization: Bearer 1|your-token</code></pre>
 </p>
 </div>
 </details>
-<details class="endpoint" id="api-admin-finance-balances-index">
-<summary><span class="method method-get">GET</span> <code>admin/finance/balances</code> <span class="endpoint-title">List balances</span></summary>
+<details class="endpoint" id="api-admin-finance-dues-index">
+<summary><span class="method method-get">GET</span> <code>admin/finance/dues</code> <span class="endpoint-title">List Vendor and rider dues</span></summary>
 <div class="endpoint-body">
 <p><strong>Access:</strong> token, permission <code>finance.view</code>
 </p>
 <div class="table"><table>
 <thead><tr><th>Query parameter</th><th>Type</th><th>Required</th><th>Rules</th></tr></thead>
 <tbody>
-<tr><td><code>search</code></td><td>string</td><td>no
+<tr><td><code>owner</code></td><td>string</td><td>no
+</td><td>one of <code>vendor</code>, <code>rider</code>
+</td></tr>
+<tr><td><code>paused</code></td><td>boolean</td><td>no
 </td><td></td></tr>
+<tr><td><code>search</code></td><td>string</td><td>no
+</td><td>at most 100 characters
+</td></tr>
 <tr><td><code>page</code></td><td>integer</td><td>no
 </td><td>at least 1
 </td></tr>
 </tbody></table></div>
+<p class="label">Example request</p>
+<pre><code>GET /api/v1/admin/finance/dues?owner=vendor</code></pre>
 <p class="label">Example response (200)</p>
 <pre><code>{
     &quot;data&quot;: [
         {
-            &quot;id&quot;: 1,
-            &quot;name&quot;: &quot;Brooks Fresh Market&quot;,
-            &quot;pending&quot;: 22324,
-            &quot;available&quot;: 7451,
-            &quot;cash&quot;: 27218,
-            &quot;held&quot;: 2972
+            &quot;owner&quot;: {
+                &quot;type&quot;: &quot;vendor&quot;,
+                &quot;id&quot;: 1,
+                &quot;name&quot;: &quot;Brooks Fresh Market&quot;
+            },
+            &quot;balance&quot;: -7556,
+            &quot;owed&quot;: 7556,
+            &quot;credit&quot;: 0,
+            &quot;paused&quot;: false
         }
     ],
     &quot;meta&quot;: {
@@ -12963,8 +13137,32 @@ Authorization: Bearer 1|your-token</code></pre>
 }</code></pre>
 </div>
 </details>
-<details class="endpoint" id="api-admin-finance-ledger">
-<summary><span class="method method-get">GET</span> <code>admin/finance/vendors/{vendor}/ledger</code> <span class="endpoint-title">Get ledger of Vendor</span></summary>
+<details class="endpoint" id="api-admin-finance-dues-show">
+<summary><span class="method method-get">GET</span> <code>admin/finance/dues/{type}/{id}</code> <span class="endpoint-title">Get due</span></summary>
+<div class="endpoint-body">
+<p><strong>Access:</strong> token, permission <code>finance.view</code>
+</p>
+</div>
+</details>
+<details class="endpoint" id="api-admin-finance-dues-entries">
+<summary><span class="method method-get">GET</span> <code>admin/finance/dues/{type}/{id}/entries</code> <span class="endpoint-title">List entries of due</span></summary>
+<div class="endpoint-body">
+<p><strong>Access:</strong> token, permission <code>finance.view</code>
+</p>
+<div class="table"><table>
+<thead><tr><th>Query parameter</th><th>Type</th><th>Required</th><th>Rules</th></tr></thead>
+<tbody>
+<tr><td><code>filter</code></td><td>string</td><td>no
+</td><td>one of <code>all</code>, <code>commission</code>, <code>credits</code>, <code>payments</code>, <code>adjustments</code>
+</td></tr>
+<tr><td><code>page</code></td><td>integer</td><td>no
+</td><td>at least 1
+</td></tr>
+</tbody></table></div>
+</div>
+</details>
+<details class="endpoint" id="api-admin-finance-dues-payments-index">
+<summary><span class="method method-get">GET</span> <code>admin/finance/dues-payments</code> <span class="endpoint-title">List dues payments</span></summary>
 <div class="endpoint-body">
 <p><strong>Access:</strong> token, permission <code>finance.view</code>
 </p>
@@ -12977,64 +13175,21 @@ Authorization: Bearer 1|your-token</code></pre>
 </tbody></table></div>
 </div>
 </details>
-<details class="endpoint" id="api-admin-finance-payouts-index">
-<summary><span class="method method-get">GET</span> <code>admin/finance/payouts</code> <span class="endpoint-title">List payouts</span></summary>
+<details class="endpoint" id="api-admin-finance-dues-adjust">
+<summary><span class="method method-post">POST</span> <code>admin/finance/dues/{type}/{id}/adjust</code> <span class="endpoint-title">Add a credit or debit to dues</span></summary>
 <div class="endpoint-body">
-<p><strong>Access:</strong> token, permission <code>finance.view</code>
+<p>A manual correction: positive credits the owner, negative adds to what it owes.
 </p>
-<div class="table"><table>
-<thead><tr><th>Query parameter</th><th>Type</th><th>Required</th><th>Rules</th></tr></thead>
-<tbody>
-<tr><td><code>status</code></td><td>string</td><td>no
-</td><td>one of <code>requested</code>, <code>approved</code>, <code>paid</code>, <code>rejected</code>, <code>cancelled</code>
-</td></tr>
-<tr><td><code>search</code></td><td>string</td><td>no
-</td><td>at most 120 characters
-</td></tr>
-<tr><td><code>page</code></td><td>integer</td><td>no
-</td><td>at least 1
-</td></tr>
-</tbody></table></div>
-</div>
-</details>
-<details class="endpoint" id="api-admin-finance-payouts-show">
-<summary><span class="method method-get">GET</span> <code>admin/finance/payouts/{payout}</code> <span class="endpoint-title">Get payout</span></summary>
-<div class="endpoint-body">
-<p><strong>Access:</strong> token, permission <code>finance.view</code>
-</p>
-</div>
-</details>
-<details class="endpoint" id="api-admin-finance-payouts-approve">
-<summary><span class="method method-post">POST</span> <code>admin/finance/payouts/{payout}/approve</code> <span class="endpoint-title">Approve payout</span></summary>
-<div class="endpoint-body">
-<p><strong>Access:</strong> token, permission <code>payouts.manage</code>
-</p>
-</div>
-</details>
-<details class="endpoint" id="api-admin-finance-payouts-reject">
-<summary><span class="method method-post">POST</span> <code>admin/finance/payouts/{payout}/reject</code> <span class="endpoint-title">Reject payout</span></summary>
-<div class="endpoint-body">
-<p><strong>Access:</strong> token, permission <code>payouts.manage</code>
+<p><strong>Access:</strong> token, permission <code>dues.manage</code>
 </p>
 <div class="table"><table>
 <thead><tr><th>Field</th><th>Type</th><th>Required</th><th>Rules</th></tr></thead>
 <tbody>
-<tr><td><code>reason</code></td><td>string</td><td>yes
+<tr><td><code>amount</code></td><td>integer</td><td>yes
+</td><td>not <code>0</code>; at least -100000000; at most 100000000
+</td></tr>
+<tr><td><code>note</code></td><td>string</td><td>yes
 </td><td>at most 255 characters
-</td></tr>
-</tbody></table></div>
-</div>
-</details>
-<details class="endpoint" id="api-admin-finance-payouts-paid">
-<summary><span class="method method-post">POST</span> <code>admin/finance/payouts/{payout}/paid</code> <span class="endpoint-title">Mark a payout as paid</span></summary>
-<div class="endpoint-body">
-<p><strong>Access:</strong> token, permission <code>payouts.manage</code>
-</p>
-<div class="table"><table>
-<thead><tr><th>Field</th><th>Type</th><th>Required</th><th>Rules</th></tr></thead>
-<tbody>
-<tr><td><code>reference</code></td><td>string</td><td>yes
-</td><td>at most 100 characters
 </td></tr>
 </tbody></table></div>
 </div>
@@ -13074,10 +13229,10 @@ Authorization: Bearer 1|your-token</code></pre>
 <tr><td><code>default_rate</code></td><td>number</td><td>yes
 </td><td>up to 2 decimals; at least 0; at most 100
 </td></tr>
-<tr><td><code>hold_days</code></td><td>integer</td><td>yes
-</td><td>at least 0; at most 90
+<tr><td><code>vendor_dues_limit</code></td><td>integer</td><td>yes
+</td><td>at least 0; at most 100000000
 </td></tr>
-<tr><td><code>min_payout</code></td><td>integer</td><td>no
+<tr><td><code>rider_dues_limit</code></td><td>integer</td><td>yes
 </td><td>at least 0; at most 100000000
 </td></tr>
 </tbody></table></div>
@@ -13109,23 +13264,6 @@ Authorization: Bearer 1|your-token</code></pre>
 <tbody>
 <tr><td><code>rate</code></td><td>number</td><td>no
 </td><td>up to 2 decimals; at least 0; at most 100
-</td></tr>
-</tbody></table></div>
-</div>
-</details>
-<details class="endpoint" id="api-admin-finance-adjustments-store">
-<summary><span class="method method-post">POST</span> <code>admin/finance/vendors/{vendor}/adjustments</code> <span class="endpoint-title">Add an adjustment to a Vendor&#039;s balance</span></summary>
-<div class="endpoint-body">
-<p><strong>Access:</strong> token, permission <code>finance.manage</code>
-</p>
-<div class="table"><table>
-<thead><tr><th>Field</th><th>Type</th><th>Required</th><th>Rules</th></tr></thead>
-<tbody>
-<tr><td><code>amount</code></td><td>integer</td><td>yes
-</td><td>not <code>0</code>; at least -100000000; at most 100000000
-</td></tr>
-<tr><td><code>note</code></td><td>string</td><td>yes
-</td><td>at most 255 characters
 </td></tr>
 </tbody></table></div>
 </div>
@@ -13626,8 +13764,13 @@ Authorization: Bearer 1|your-token</code></pre>
 <tr><td><code>payment_minutes</code></td><td>integer</td><td>yes
 </td><td>at least 5; at most 1440
 </td></tr>
-<tr><td><code>methods.cash.enabled</code></td><td>boolean</td><td>yes
+<tr><td><code>cash_enabled</code></td><td>boolean</td><td>yes
 </td><td></td></tr>
+<tr><td><code>vendor_gateways</code></td><td>array</td><td>yes
+</td><td></td></tr>
+<tr><td><code>vendor_gateways.*</code></td><td>string</td><td>no
+</td><td>one of <code>stripe</code>, <code>paypal</code>, <code>razorpay</code>, <code>flutterwave</code>, <code>sslcommerz</code>, <code>bkash</code>
+</td></tr>
 <tr><td><code>methods.stripe.enabled</code></td><td>boolean</td><td>yes
 </td><td></td></tr>
 <tr><td><code>methods.stripe.mode</code></td><td>string</td><td>yes
@@ -13917,8 +14060,6 @@ Authorization: Bearer 1|your-token</code></pre>
 <tr><td><code>window_days</code></td><td>integer</td><td>yes
 </td><td>at least 1; at most 365
 </td></tr>
-<tr><td><code>hold_earnings</code></td><td>boolean</td><td>yes
-</td><td></td></tr>
 </tbody></table></div>
 </div>
 </details>
@@ -14353,85 +14494,6 @@ Authorization: Bearer 1|your-token</code></pre>
 <thead><tr><th>Field</th><th>Type</th><th>Required</th><th>Rules</th></tr></thead>
 <tbody>
 <tr><td><code>reason</code></td><td>string</td><td>yes
-</td><td>at most 255 characters
-</td></tr>
-</tbody></table></div>
-</div>
-</details>
-<details class="endpoint" id="api-admin-riders-ledger">
-<summary><span class="method method-get">GET</span> <code>admin/riders/{rider}/ledger</code> <span class="endpoint-title">Get ledger of rider</span></summary>
-<div class="endpoint-body">
-<p><strong>Access:</strong> token, permission <code>finance.view</code>
-</p>
-<div class="table"><table>
-<thead><tr><th>Query parameter</th><th>Type</th><th>Required</th><th>Rules</th></tr></thead>
-<tbody>
-<tr><td><code>type</code></td><td>string</td><td>no
-</td><td>one of <code>earning</code>, <code>cash_collected</code>, <code>cash_deposit</code>, <code>payout</code>, <code>adjustment</code>
-</td></tr>
-<tr><td><code>from</code></td><td>date</td><td>no
-</td><td></td></tr>
-<tr><td><code>to</code></td><td>date</td><td>no
-</td><td>after or equal <code>from</code>
-</td></tr>
-<tr><td><code>page</code></td><td>integer</td><td>no
-</td><td>at least 1
-</td></tr>
-</tbody></table></div>
-</div>
-</details>
-<details class="endpoint" id="api-admin-riders-cash-deposits-store">
-<summary><span class="method method-post">POST</span> <code>admin/riders/{rider}/cash-deposits</code> <span class="endpoint-title">Record cash handed in by a rider</span></summary>
-<div class="endpoint-body">
-<p><strong>Access:</strong> token, permission <code>payouts.manage</code>
-</p>
-<div class="table"><table>
-<thead><tr><th>Field</th><th>Type</th><th>Required</th><th>Rules</th></tr></thead>
-<tbody>
-<tr><td><code>amount</code></td><td>integer</td><td>yes
-</td><td>at least 1; at most 100000000
-</td></tr>
-<tr><td><code>reference</code></td><td>string</td><td>no
-</td><td>at most 100 characters
-</td></tr>
-<tr><td><code>note</code></td><td>string</td><td>no
-</td><td>at most 255 characters
-</td></tr>
-</tbody></table></div>
-</div>
-</details>
-<details class="endpoint" id="api-admin-riders-payouts-store">
-<summary><span class="method method-post">POST</span> <code>admin/riders/{rider}/payouts</code> <span class="endpoint-title">Record a payout to a rider</span></summary>
-<div class="endpoint-body">
-<p><strong>Access:</strong> token, permission <code>payouts.manage</code>
-</p>
-<div class="table"><table>
-<thead><tr><th>Field</th><th>Type</th><th>Required</th><th>Rules</th></tr></thead>
-<tbody>
-<tr><td><code>amount</code></td><td>integer</td><td>yes
-</td><td>at least 1; at most 100000000
-</td></tr>
-<tr><td><code>reference</code></td><td>string</td><td>yes
-</td><td>at most 100 characters
-</td></tr>
-<tr><td><code>note</code></td><td>string</td><td>no
-</td><td>at most 255 characters
-</td></tr>
-</tbody></table></div>
-</div>
-</details>
-<details class="endpoint" id="api-admin-riders-adjustments-store">
-<summary><span class="method method-post">POST</span> <code>admin/riders/{rider}/adjustments</code> <span class="endpoint-title">Add an adjustment to a rider&#039;s balance</span></summary>
-<div class="endpoint-body">
-<p><strong>Access:</strong> token, permission <code>payouts.manage</code>
-</p>
-<div class="table"><table>
-<thead><tr><th>Field</th><th>Type</th><th>Required</th><th>Rules</th></tr></thead>
-<tbody>
-<tr><td><code>amount</code></td><td>integer</td><td>yes
-</td><td>not <code>0</code>; at least -100000000; at most 100000000
-</td></tr>
-<tr><td><code>note</code></td><td>string</td><td>yes
 </td><td>at most 255 characters
 </td></tr>
 </tbody></table></div>
@@ -15022,7 +15084,7 @@ Authorization: Bearer 1|your-token</code></pre>
 </td><td>one of <code>low</code>, <code>normal</code>, <code>high</code>, <code>urgent</code>
 </td></tr>
 <tr><td><code>category</code></td><td>string</td><td>no
-</td><td>one of <code>order</code>, <code>payment</code>, <code>delivery</code>, <code>returns</code>, <code>account</code>, <code>product</code>, <code>payout</code>, <code>technical</code>, <code>other</code>
+</td><td>one of <code>order</code>, <code>payment</code>, <code>delivery</code>, <code>returns</code>, <code>account</code>, <code>product</code>, <code>dues</code>, <code>technical</code>, <code>other</code>
 </td></tr>
 <tr><td><code>requester_type</code></td><td>string</td><td>no
 </td><td>one of <code>customer</code>, <code>vendor</code>, <code>rider</code>
@@ -15083,7 +15145,7 @@ Authorization: Bearer 1|your-token</code></pre>
 </td><td>one of <code>low</code>, <code>normal</code>, <code>high</code>, <code>urgent</code>
 </td></tr>
 <tr><td><code>category</code></td><td>string</td><td>no
-</td><td>one of <code>order</code>, <code>payment</code>, <code>delivery</code>, <code>returns</code>, <code>account</code>, <code>product</code>, <code>payout</code>, <code>technical</code>, <code>other</code>
+</td><td>one of <code>order</code>, <code>payment</code>, <code>delivery</code>, <code>returns</code>, <code>account</code>, <code>product</code>, <code>dues</code>, <code>technical</code>, <code>other</code>
 </td></tr>
 <tr><td><code>assigned_to</code></td><td>integer</td><td>no
 </td><td></td></tr>
@@ -15201,6 +15263,9 @@ Authorization: Bearer 1|your-token</code></pre>
 <tr><td><code>reference</code></td><td>string</td><td>no
 </td><td>at most 100 characters
 </td></tr>
+<tr><td><code>penalty</code></td><td>integer</td><td>no
+</td><td>at least 0; at most 100000000
+</td></tr>
 </tbody></table></div>
 </div>
 </details>
@@ -15255,9 +15320,9 @@ Authorization: Bearer 1|your-token</code></pre>
             &quot;taxes&quot;: 0,
             &quot;delivery_fees&quot;: 17967,
             &quot;net_sales&quot;: 121741,
-            &quot;commission&quot;: 10608,
+            &quot;commission&quot;: 9367,
             &quot;refunds&quot;: 2999,
-            &quot;vendor_payable&quot;: 104810,
+            &quot;vendor_payable&quot;: 130341,
             &quot;active_vendors&quot;: 5,
             &quot;new_customers&quot;: 2
         },
@@ -16528,7 +16593,15 @@ flutter pub get
 </thead>
 <tbody>
 <tr>
-<td>A payment method is missing at checkout</td>
+<td>Only cash shows for a store at checkout</td>
+<td>The Vendor hasn't connected a gateway, or it is off, misses a key, doesn't accept your currency, or isn't in <strong>Gateways Vendors may connect</strong></td>
+</tr>
+<tr>
+<td>A store can't be ordered from, or is missing</td>
+<td>The Vendor owes more than the <a href="#admin-guide-commission">Vendor dues limit</a> and is paused. It is back as soon as the dues are paid</td>
+</tr>
+<tr>
+<td>A payment method is missing under <strong>Pay dues</strong></td>
 <td>The gateway must be on, have all its keys, and accept your currency</td>
 </tr>
 <tr>
@@ -16537,10 +16610,18 @@ flutter pub get
 </tr>
 <tr>
 <td><code>The payment service could not be reached. Please try again.</code></td>
-<td>Check the keys and the mode (<strong>Sandbox</strong> or <strong>Live</strong>). The reason is in <code>laravel.log</code></td>
+<td>Check the keys and the mode (<strong>Sandbox</strong> or <strong>Live</strong>): yours for dues and plans, the Vendor's for an order. The reason is in <code>laravel.log</code></td>
 </tr>
 <tr>
-<td>The customer paid, but the order isn't marked as paid</td>
+<td>A Vendor's online checkout fails</td>
+<td>The Vendor checks its keys with <strong>Test connection</strong> in <strong>Finance →</strong> <a href="#vendor-guide-online-payments">Online payments</a>. Sandbox keys only take test cards</td>
+</tr>
+<tr>
+<td>The customer paid a store, but its order isn't marked as paid</td>
+<td>The Vendor's <a href="#configuration-webhooks-and-return-addresses">webhook address</a>, with <code>/vendors/</code> and its number, and its secret must be set at the Vendor's gateway</td>
+</tr>
+<tr>
+<td>A dues payment stays pending, or the dues didn't go down</td>
 <td>Check the <a href="#configuration-webhooks-and-return-addresses">webhook address</a> and its secret. Webhooks need a public <code>https://</code> address</td>
 </tr>
 <tr>
@@ -16569,7 +16650,7 @@ flutter pub get
 </tr>
 <tr>
 <td>A refund doesn't arrive</td>
-<td>Check the queue worker and <code>php artisan queue:failed</code>. Vendora tries failed refunds again</td>
+<td>Check the queue worker and <strong>Finance → Refunds</strong>. A refund of an online payment goes through the Vendor's gateway account</td>
 </tr>
 </tbody>
 </table>
@@ -16583,7 +16664,7 @@ flutter pub get
 </thead>
 <tbody>
 <tr>
-<td>Unpaid orders stay open</td>
+<td>Orders waiting for online payment stay open</td>
 <td>The <a href="#deployment-cron-job">cron job</a> isn't running</td>
 </tr>
 <tr>
@@ -16616,8 +16697,8 @@ flutter pub get
 <p>You can change the setting, but prices and orders that are already saved are not converted. Choose the currency before the first order.</p>
 <h4 id="troubleshooting-can-i-use-more-than-one-currency">Can I use more than one currency?</h4>
 <p>No. One marketplace uses one currency.</p>
-<h4 id="troubleshooting-does-vendora-pay-vendors-by-itself">Does Vendora pay Vendors by itself?</h4>
-<p>No. Vendora calculates what each Vendor earned. You send the money yourself and record it under <a href="#admin-guide-payouts">Payouts</a>.</p>
+<h4 id="troubleshooting-does-vendora-pay-vendors">Does Vendora pay Vendors?</h4>
+<p>No, and it doesn't need to. Customers pay each Vendor directly, online into its own gateway account or in cash, so the money is already with them. Vendors and riders pay your commission online as <a href="#admin-guide-dues">dues</a>. Vendora never holds or transfers customer, Vendor or rider money.</p>
 <h4 id="troubleshooting-how-do-i-remove-the-sample-data">How do I remove the sample data?</h4>
 <p>Install again with an empty database and leave <strong>Add sample data</strong> off.</p>
 
@@ -17165,6 +17246,11 @@ flutter pub get
 <td>MIT</td>
 </tr>
 <tr>
+<td>@oxc-project/types</td>
+<td>0.160.0</td>
+<td>MIT</td>
+</tr>
+<tr>
 <td>@rolldown/binding-*</td>
 <td>1.3.4</td>
 <td>MIT</td>
@@ -17177,6 +17263,11 @@ flutter pub get
 <tr>
 <td>@types/estree</td>
 <td>1.0.11</td>
+<td>MIT</td>
+</tr>
+<tr>
+<td>@types/node</td>
+<td>26.6.11</td>
 <td>MIT</td>
 </tr>
 <tr>
@@ -17255,6 +17346,11 @@ flutter pub get
 <td>MIT</td>
 </tr>
 <tr>
+<td>ansi-regex</td>
+<td>6.6.0</td>
+<td>MIT</td>
+</tr>
+<tr>
 <td>ansi-styles</td>
 <td>6.2.3, 7.0.0</td>
 <td>MIT</td>
@@ -17310,6 +17406,11 @@ flutter pub get
 <td>MIT</td>
 </tr>
 <tr>
+<td>commander</td>
+<td>15.1.0</td>
+<td>MIT</td>
+</tr>
+<tr>
 <td>confbox</td>
 <td>0.3.2, 0.1.8</td>
 <td>MIT</td>
@@ -17323,6 +17424,11 @@ flutter pub get
 <td>csstype</td>
 <td>3.2.4</td>
 <td>MIT</td>
+</tr>
+<tr>
+<td>detect-libc</td>
+<td>2.1.2</td>
+<td>Apache-2.0</td>
 </tr>
 <tr>
 <td>entities</td>
@@ -17365,6 +17471,11 @@ flutter pub get
 <td>MIT</td>
 </tr>
 <tr>
+<td>get-east-asian-width</td>
+<td>1.7.0</td>
+<td>MIT</td>
+</tr>
+<tr>
 <td>hookable</td>
 <td>5.5.3</td>
 <td>MIT</td>
@@ -17390,9 +17501,19 @@ flutter pub get
 <td>MIT</td>
 </tr>
 <tr>
+<td>jiti</td>
+<td>2.7.0</td>
+<td>MIT</td>
+</tr>
+<tr>
 <td>leaflet</td>
 <td>1.9.4</td>
 <td>BSD-2-Clause</td>
+</tr>
+<tr>
+<td>lightningcss</td>
+<td>1.33.0</td>
+<td>MPL-2.0</td>
 </tr>
 <tr>
 <td>lightningcss-*</td>
@@ -17520,6 +17641,11 @@ flutter pub get
 <td>MIT</td>
 </tr>
 <tr>
+<td>rolldown</td>
+<td>1.3.4</td>
+<td>MIT</td>
+</tr>
+<tr>
 <td>scheduler</td>
 <td>0.27.0</td>
 <td>MIT</td>
@@ -17550,6 +17676,16 @@ flutter pub get
 <td>MIT</td>
 </tr>
 <tr>
+<td>string-width</td>
+<td>8.3.0</td>
+<td>MIT</td>
+</tr>
+<tr>
+<td>strip-ansi</td>
+<td>7.2.0</td>
+<td>MIT</td>
+</tr>
+<tr>
 <td>tagged-tag</td>
 <td>1.0.0</td>
 <td>MIT</td>
@@ -17570,8 +17706,18 @@ flutter pub get
 <td>(MIT OR CC0-1.0)</td>
 </tr>
 <tr>
+<td>typescript</td>
+<td>6.0.3</td>
+<td>Apache-2.0</td>
+</tr>
+<tr>
 <td>ufo</td>
 <td>1.6.4</td>
+<td>MIT</td>
+</tr>
+<tr>
+<td>undici-types</td>
+<td>8.9.0</td>
 <td>MIT</td>
 </tr>
 <tr>
@@ -17582,6 +17728,11 @@ flutter pub get
 <tr>
 <td>unplugin-utils</td>
 <td>0.3.2</td>
+<td>MIT</td>
+</tr>
+<tr>
+<td>vite</td>
+<td>8.4.1</td>
 <td>MIT</td>
 </tr>
 <tr>
@@ -17782,6 +17933,11 @@ flutter pub get
 <td>client-only</td>
 <td>0.0.1</td>
 <td>MIT</td>
+</tr>
+<tr>
+<td>detect-libc</td>
+<td>2.1.2</td>
+<td>Apache-2.0</td>
 </tr>
 <tr>
 <td>lottie-web</td>
@@ -18669,12 +18825,12 @@ flutter pub get
 <ul>
 <li><strong>Backend:</strong> REST API, browser installer, and settings for payments, tax, orders, delivery and Vendors.</li>
 <li><strong>Admin panel:</strong> Vendors, catalog, content, orders, dispatch, finance, support, marketing and reports.</li>
-<li><strong>Vendor panel:</strong> orders, products, stock, purchasing, staff, payouts, marketing and a point of sale.</li>
+<li><strong>Vendor panel:</strong> orders, products, stock, purchasing, staff, own payment gateways, dues, marketing and a point of sale.</li>
 <li><strong>Website:</strong> shopping, checkout, orders, returns, reviews, support and business accounts.</li>
 <li><strong>Customer app:</strong> shopping, checkout, live order tracking, returns and reviews.</li>
 <li><strong>Vendor app:</strong> orders, products, stock, stores and staff.</li>
-<li><strong>Delivery app:</strong> task offers, live location, proof of delivery and earnings.</li>
-<li><strong>Payments:</strong> cash, Stripe, PayPal, Razorpay, Flutterwave, SSLCommerz and bKash.</li>
+<li><strong>Delivery app:</strong> task offers, live location, proof of delivery, cash to pay the store and collect, earnings and dues.</li>
+<li><strong>Payments:</strong> customers pay each store online into the Vendor's own Stripe, PayPal, Razorpay, Flutterwave, SSLCommerz or bKash account, or in cash on delivery or at pickup; commission on Vendor and rider dues statements, paid online to the platform.</li>
 <li><strong>Languages:</strong> English, Arabic (right to left), Spanish, French and Bangla.</li>
 </ul>
 <p>To install a later version, follow <a href="#updating">Updating</a>.</p>
