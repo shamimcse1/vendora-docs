@@ -96,6 +96,8 @@ main img { max-width: 100%; height: auto; }
 figure { margin: 24px 0; }
 figure img { display: block; width: auto; max-height: 640px; border: 1px solid var(--border); border-radius: 14px; box-shadow: var(--shadow); }
 figure img[src*="/apps/"] { border: 0; border-radius: 0; box-shadow: none; }
+.phone-gallery { display: grid; grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); gap: 0 20px; }
+.phone-gallery figure img { width: 100%; max-height: none; }
 figcaption { margin-top: 8px; color: var(--muted); font-size: 14px; }
 blockquote { margin: 20px 0; padding: 12px 20px; border-left: 4px solid var(--brand); border-radius: 0 14px 14px 0; background: var(--brand-soft); }
 blockquote p { margin: 4px 0; }
@@ -306,6 +308,7 @@ footer { max-width: 1040px; padding: 24px 56px; border-top: 1px solid var(--bord
 <button type="button" class="nav-expand" aria-expanded="true" aria-controls="nav-mobile-setup" aria-label="Mobile App Setup topics"><svg class="line" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></button>
 </div>
 <ul id="nav-mobile-setup">
+<li><a href="#mobile-setup-what-the-apps-do">What the apps do</a></li>
 <li><a href="#mobile-setup-what-you-need">What you need</a></li>
 <li><a href="#mobile-setup-install-flutter">Install Flutter</a></li>
 <li><a href="#mobile-setup-open-and-run-an-app">Open and run an app</a></li>
@@ -2822,16 +2825,51 @@ MAIL_FROM_NAME=&quot;${APP_NAME}&quot;
 <p>Only when the marketplace uses plans. See your plan and what you have used of it. Use <strong>Upgrade</strong> to change, <strong>Pay invoice</strong> to pay online, and <strong>Cancel plan</strong> to stop at the end of the period.</p>
 <h3 id="vendor-guide-the-vendor-app">The Vendor app</h3>
 <p>The app has most of what the panel has: orders, returns, products, stock, stores, staff, dues, marketing and reports. Use the Vendor panel for the register, new purchase orders, suppliers, price lists and customer groups.</p>
-<figure><a href="assets/screenshots/apps/04-vendor-workspace.png"><img src="assets/screenshots/apps/04-vendor-workspace.png" alt="The Vendor app's workspace" width="601" height="1240" loading="lazy"></a><figcaption>Figure 22: The Vendor app's workspace</figcaption></figure>
-<figure><a href="assets/screenshots/apps/05-vendor-orders.png"><img src="assets/screenshots/apps/05-vendor-orders.png" alt="Orders in the Vendor app" width="601" height="1240" loading="lazy"></a><figcaption>Figure 23: Orders in the Vendor app</figcaption></figure>
-<figure><a href="assets/screenshots/apps/06-vendor-products.png"><img src="assets/screenshots/apps/06-vendor-products.png" alt="Products in the Vendor app" width="601" height="1240" loading="lazy"></a><figcaption>Figure 24: Products in the Vendor app</figcaption></figure>
-<p>New orders arrive by email. The Vendor app also shows a push message for each new order, if the marketplace has push messages switched on and you allow notifications on your phone.</p>
+<p><strong>Stores and dashboard.</strong> Choose a store, then see today's sales, orders waiting for an answer, low stock and dues.</p>
+<div class="phone-gallery"><figure><a href="assets/screenshots/apps/ios-vendor-store-picker.png"><img src="assets/screenshots/apps/ios-vendor-store-picker.png" alt="Vendor app: choose a store" width="414" height="900" loading="lazy"></a><figcaption>Figure 22: Vendor app: choose a store</figcaption></figure>
+<figure><a href="assets/screenshots/apps/ios-vendor-dashboard.png"><img src="assets/screenshots/apps/ios-vendor-dashboard.png" alt="Vendor app: dashboard" width="414" height="900" loading="lazy"></a><figcaption>Figure 23: Vendor app: dashboard</figcaption></figure>
+<figure><a href="assets/screenshots/apps/ios-vendor-quick-actions.png"><img src="assets/screenshots/apps/ios-vendor-quick-actions.png" alt="Vendor app: quick actions" width="414" height="900" loading="lazy"></a><figcaption>Figure 24: Vendor app: quick actions</figcaption></figure>
+</div><p><strong>Orders.</strong> Accept or reject before the deadline, then follow the preparation steps.</p>
+<div class="phone-gallery"><figure><a href="assets/screenshots/apps/ios-vendor-orders.png"><img src="assets/screenshots/apps/ios-vendor-orders.png" alt="Vendor app: orders" width="414" height="900" loading="lazy"></a><figcaption>Figure 25: Vendor app: orders</figcaption></figure>
+<figure><a href="assets/screenshots/apps/ios-vendor-order-accept.png"><img src="assets/screenshots/apps/ios-vendor-order-accept.png" alt="Vendor app: accept an order" width="414" height="900" loading="lazy"></a><figcaption>Figure 26: Vendor app: accept an order</figcaption></figure>
+<figure><a href="assets/screenshots/apps/ios-vendor-order-preparing.png"><img src="assets/screenshots/apps/ios-vendor-order-preparing.png" alt="Vendor app: order timeline" width="414" height="900" loading="lazy"></a><figcaption>Figure 27: Vendor app: order timeline</figcaption></figure>
+</div><p><strong>Products and stock.</strong></p>
+<div class="phone-gallery"><figure><a href="assets/screenshots/apps/ios-vendor-products.png"><img src="assets/screenshots/apps/ios-vendor-products.png" alt="Vendor app: products" width="414" height="900" loading="lazy"></a><figcaption>Figure 28: Vendor app: products</figcaption></figure>
+<figure><a href="assets/screenshots/apps/ios-vendor-product-edit.png"><img src="assets/screenshots/apps/ios-vendor-product-edit.png" alt="Vendor app: edit a product" width="414" height="900" loading="lazy"></a><figcaption>Figure 29: Vendor app: edit a product</figcaption></figure>
+<figure><a href="assets/screenshots/apps/ios-vendor-stock.png"><img src="assets/screenshots/apps/ios-vendor-stock.png" alt="Vendor app: stock" width="414" height="900" loading="lazy"></a><figcaption>Figure 30: Vendor app: stock</figcaption></figure>
+</div><p><strong>Returns, reviews and quotations.</strong></p>
+<div class="phone-gallery"><figure><a href="assets/screenshots/apps/ios-vendor-returns.png"><img src="assets/screenshots/apps/ios-vendor-returns.png" alt="Vendor app: a return" width="414" height="900" loading="lazy"></a><figcaption>Figure 31: Vendor app: a return</figcaption></figure>
+<figure><a href="assets/screenshots/apps/ios-vendor-reviews.png"><img src="assets/screenshots/apps/ios-vendor-reviews.png" alt="Vendor app: reviews and replies" width="414" height="900" loading="lazy"></a><figcaption>Figure 32: Vendor app: reviews and replies</figcaption></figure>
+<figure><a href="assets/screenshots/apps/ios-vendor-quotation.png"><img src="assets/screenshots/apps/ios-vendor-quotation.png" alt="Vendor app: quotation" width="414" height="900" loading="lazy"></a><figcaption>Figure 33: Vendor app: quotation</figcaption></figure>
+</div><p><strong>Team and roles.</strong> Invite staff and give each one a role.</p>
+<div class="phone-gallery"><figure><a href="assets/screenshots/apps/ios-vendor-team.png"><img src="assets/screenshots/apps/ios-vendor-team.png" alt="Vendor app: team" width="414" height="900" loading="lazy"></a><figcaption>Figure 34: Vendor app: team</figcaption></figure>
+<figure><a href="assets/screenshots/apps/ios-vendor-staff-detail.png"><img src="assets/screenshots/apps/ios-vendor-staff-detail.png" alt="Vendor app: staff details" width="414" height="900" loading="lazy"></a><figcaption>Figure 35: Vendor app: staff details</figcaption></figure>
+<figure><a href="assets/screenshots/apps/ios-vendor-roles.png"><img src="assets/screenshots/apps/ios-vendor-roles.png" alt="Vendor app: roles" width="414" height="900" loading="lazy"></a><figcaption>Figure 36: Vendor app: roles</figcaption></figure>
+</div><p><strong>Dues and plan.</strong></p>
+<div class="phone-gallery"><figure><a href="assets/screenshots/apps/ios-vendor-dues.png"><img src="assets/screenshots/apps/ios-vendor-dues.png" alt="Vendor app: dues" width="414" height="900" loading="lazy"></a><figcaption>Figure 37: Vendor app: dues</figcaption></figure>
+<figure><a href="assets/screenshots/apps/ios-vendor-dues-statement.png"><img src="assets/screenshots/apps/ios-vendor-dues-statement.png" alt="Vendor app: dues statement" width="414" height="900" loading="lazy"></a><figcaption>Figure 38: Vendor app: dues statement</figcaption></figure>
+<figure><a href="assets/screenshots/apps/ios-vendor-plan.png"><img src="assets/screenshots/apps/ios-vendor-plan.png" alt="Vendor app: plan" width="414" height="900" loading="lazy"></a><figcaption>Figure 39: Vendor app: plan</figcaption></figure>
+</div><p><strong>Marketing and reports.</strong></p>
+<div class="phone-gallery"><figure><a href="assets/screenshots/apps/ios-vendor-coupons.png"><img src="assets/screenshots/apps/ios-vendor-coupons.png" alt="Vendor app: coupons" width="414" height="900" loading="lazy"></a><figcaption>Figure 40: Vendor app: coupons</figcaption></figure>
+<figure><a href="assets/screenshots/apps/ios-vendor-campaign.png"><img src="assets/screenshots/apps/ios-vendor-campaign.png" alt="Vendor app: a campaign" width="414" height="900" loading="lazy"></a><figcaption>Figure 41: Vendor app: a campaign</figcaption></figure>
+<figure><a href="assets/screenshots/apps/ios-vendor-reports.png"><img src="assets/screenshots/apps/ios-vendor-reports.png" alt="Vendor app: reports" width="414" height="900" loading="lazy"></a><figcaption>Figure 42: Vendor app: reports</figcaption></figure>
+</div><p><strong>Store settings and support.</strong></p>
+<div class="phone-gallery"><figure><a href="assets/screenshots/apps/ios-vendor-store.png"><img src="assets/screenshots/apps/ios-vendor-store.png" alt="Vendor app: store" width="414" height="900" loading="lazy"></a><figcaption>Figure 43: Vendor app: store</figcaption></figure>
+<figure><a href="assets/screenshots/apps/ios-vendor-store-hours.png"><img src="assets/screenshots/apps/ios-vendor-store-hours.png" alt="Vendor app: opening hours" width="414" height="900" loading="lazy"></a><figcaption>Figure 44: Vendor app: opening hours</figcaption></figure>
+<figure><a href="assets/screenshots/apps/ios-vendor-delivery-settings.png"><img src="assets/screenshots/apps/ios-vendor-delivery-settings.png" alt="Vendor app: delivery settings" width="414" height="900" loading="lazy"></a><figcaption>Figure 45: Vendor app: delivery settings</figcaption></figure>
+<figure><a href="assets/screenshots/apps/ios-vendor-support.png"><img src="assets/screenshots/apps/ios-vendor-support.png" alt="Vendor app: support ticket" width="414" height="900" loading="lazy"></a><figcaption>Figure 46: Vendor app: support ticket</figcaption></figure>
+</div><p><strong>On Android.</strong></p>
+<div class="phone-gallery"><figure><a href="assets/screenshots/apps/android-vendor-welcome.png"><img src="assets/screenshots/apps/android-vendor-welcome.png" alt="Vendor app on Android: welcome and Vendor application" width="403" height="900" loading="lazy"></a><figcaption>Figure 47: Vendor app on Android: welcome and Vendor application</figcaption></figure>
+<figure><a href="assets/screenshots/apps/android-vendor-store-picker.png"><img src="assets/screenshots/apps/android-vendor-store-picker.png" alt="Vendor app on Android: choose a store" width="403" height="900" loading="lazy"></a><figcaption>Figure 48: Vendor app on Android: choose a store</figcaption></figure>
+<figure><a href="assets/screenshots/apps/android-vendor-dashboard.png"><img src="assets/screenshots/apps/android-vendor-dashboard.png" alt="Vendor app on Android: dashboard" width="403" height="900" loading="lazy"></a><figcaption>Figure 49: Vendor app on Android: dashboard</figcaption></figure>
+<figure><a href="assets/screenshots/apps/android-vendor-orders.png"><img src="assets/screenshots/apps/android-vendor-orders.png" alt="Vendor app on Android: orders" width="403" height="900" loading="lazy"></a><figcaption>Figure 50: Vendor app on Android: orders</figcaption></figure>
+</div><p>New orders arrive by email. The Vendor app also shows a push message for each new order, if the marketplace has push messages switched on and you allow notifications on your phone.</p>
 
 </section>
 <section id="website">
 <h2>Website</h2>
 <p>The website is where customers shop in a browser. It is a Next.js application in the <code>vendora_storefront</code> folder. It gets all its data from the backend and has no database of its own.</p>
-<figure><a href="assets/screenshots/website/01-home.png"><img src="assets/screenshots/website/01-home.png" alt="The website's home page" width="1600" height="1000" loading="lazy"></a><figcaption>Figure 25: The website's home page</figcaption></figure>
+<figure><a href="assets/screenshots/website/01-home.png"><img src="assets/screenshots/website/01-home.png" alt="The website's home page" width="1600" height="1000" loading="lazy"></a><figcaption>Figure 51: The website's home page</figcaption></figure>
 <h3 id="website-what-customers-can-do">What customers can do</h3>
 <table>
 <thead>
@@ -2879,9 +2917,9 @@ MAIL_FROM_NAME=&quot;${APP_NAME}&quot;
 </tr>
 </tbody>
 </table>
-<figure><a href="assets/screenshots/website/02-product.png"><img src="assets/screenshots/website/02-product.png" alt="A product page" width="1600" height="1000" loading="lazy"></a><figcaption>Figure 26: A product page</figcaption></figure>
-<figure><a href="assets/screenshots/website/03-checkout.png"><img src="assets/screenshots/website/03-checkout.png" alt="Checkout" width="1600" height="1000" loading="lazy"></a><figcaption>Figure 27: Checkout</figcaption></figure>
-<figure><a href="assets/screenshots/website/04-account.png"><img src="assets/screenshots/website/04-account.png" alt="The customer's account" width="1600" height="1000" loading="lazy"></a><figcaption>Figure 28: The customer's account</figcaption></figure>
+<figure><a href="assets/screenshots/website/02-product.png"><img src="assets/screenshots/website/02-product.png" alt="A product page" width="1600" height="1000" loading="lazy"></a><figcaption>Figure 52: A product page</figcaption></figure>
+<figure><a href="assets/screenshots/website/03-checkout.png"><img src="assets/screenshots/website/03-checkout.png" alt="Checkout" width="1600" height="1000" loading="lazy"></a><figcaption>Figure 53: Checkout</figcaption></figure>
+<figure><a href="assets/screenshots/website/04-account.png"><img src="assets/screenshots/website/04-account.png" alt="The customer's account" width="1600" height="1000" loading="lazy"></a><figcaption>Figure 54: The customer's account</figcaption></figure>
 <p>Customers use the same account on the website and in the Customer app. They sign in with an email address or phone number and a password. Google and Apple sign-in are only in the Customer app. Vendors and riders don't use the website.</p>
 <h3 id="website-build-and-run">Build and run</h3>
 <p>You need Node.js 20.19+ or 22.12+, a running backend and the <code>.env</code> file from <a href="#installation-set-up-the-website">Set up the website</a>.</p>
@@ -3053,12 +3091,6 @@ pm2 restart vendora-website
 </tr>
 </tbody>
 </table>
-<figure><a href="assets/screenshots/apps/01-customer-home.png"><img src="assets/screenshots/apps/01-customer-home.png" alt="Customer app, home" width="601" height="1240" loading="lazy"></a><figcaption>Figure 29: Customer app, home</figcaption></figure>
-<figure><a href="assets/screenshots/apps/02-customer-product.png"><img src="assets/screenshots/apps/02-customer-product.png" alt="Customer app, product" width="601" height="1240" loading="lazy"></a><figcaption>Figure 30: Customer app, product</figcaption></figure>
-<figure><a href="assets/screenshots/apps/03-customer-tracking.png"><img src="assets/screenshots/apps/03-customer-tracking.png" alt="Customer app, order tracking" width="601" height="1240" loading="lazy"></a><figcaption>Figure 31: Customer app, order tracking</figcaption></figure>
-<figure><a href="assets/screenshots/apps/07-delivery-home.png"><img src="assets/screenshots/apps/07-delivery-home.png" alt="Delivery app, home" width="601" height="1240" loading="lazy"></a><figcaption>Figure 32: Delivery app, home</figcaption></figure>
-<figure><a href="assets/screenshots/apps/08-delivery-task.png"><img src="assets/screenshots/apps/08-delivery-task.png" alt="Delivery app, a task" width="601" height="1240" loading="lazy"></a><figcaption>Figure 33: Delivery app, a task</figcaption></figure>
-<figure><a href="assets/screenshots/apps/09-delivery-earnings.png"><img src="assets/screenshots/apps/09-delivery-earnings.png" alt="Delivery app, earnings" width="601" height="1240" loading="lazy"></a><figcaption>Figure 34: Delivery app, earnings</figcaption></figure>
 <p>Money in the apps:</p>
 <ul>
 <li><strong>Customer app:</strong> at checkout the customer picks cash or online for each store. Each store paid online opens its own payment page, straight into that Vendor's gateway account.</li>
@@ -3066,7 +3098,68 @@ pm2 restart vendora-website
 <li><strong>Delivery app:</strong> for a cash order, the task shows the cash to pay the store at pickup and the cash to collect from the customer; the rider keeps the delivery fee and owes the marketplace a delivery commission, shown as dues and paid online in the app. An order paid online shows <strong>Already paid online</strong>: the rider collects nothing, and the store pays the rider the delivery fee at pickup. A rider over the dues limit gets no new offers.</li>
 </ul>
 <p>Install the backend first. The apps show nothing useful without it.</p>
-<h3 id="mobile-setup-what-you-need">What you need</h3>
+<h3 id="mobile-setup-what-the-apps-do">What the apps do</h3>
+<p>The screenshots show the apps on iPhone, and a few on Android. The Vendor app is shown in the <a href="#vendor-guide-the-vendor-app">Vendor Guide</a>.</p>
+<h4 id="mobile-setup-customer-app">Customer app</h4>
+<p><strong>Browse and shop.</strong> The home page, stores nearby, product options, and a delivery address set on the map.</p>
+<div class="phone-gallery"><figure><a href="assets/screenshots/apps/ios-customer-sign-in.png"><img src="assets/screenshots/apps/ios-customer-sign-in.png" alt="Customer app: sign in" width="414" height="900" loading="lazy"></a><figcaption>Figure 55: Customer app: sign in</figcaption></figure>
+<figure><a href="assets/screenshots/apps/ios-customer-home.png"><img src="assets/screenshots/apps/ios-customer-home.png" alt="Customer app: home" width="414" height="900" loading="lazy"></a><figcaption>Figure 56: Customer app: home</figcaption></figure>
+<figure><a href="assets/screenshots/apps/ios-customer-address-map.png"><img src="assets/screenshots/apps/ios-customer-address-map.png" alt="Customer app: delivery address on the map" width="414" height="900" loading="lazy"></a><figcaption>Figure 57: Customer app: delivery address on the map</figcaption></figure>
+<figure><a href="assets/screenshots/apps/ios-customer-store.png"><img src="assets/screenshots/apps/ios-customer-store.png" alt="Customer app: a store" width="414" height="900" loading="lazy"></a><figcaption>Figure 58: Customer app: a store</figcaption></figure>
+<figure><a href="assets/screenshots/apps/ios-customer-product.png"><img src="assets/screenshots/apps/ios-customer-product.png" alt="Customer app: product options" width="414" height="900" loading="lazy"></a><figcaption>Figure 59: Customer app: product options</figcaption></figure>
+</div><p><strong>Cart, checkout and tracking.</strong> One cart for several stores, a delivery time for each store, and live tracking with a delivery code.</p>
+<div class="phone-gallery"><figure><a href="assets/screenshots/apps/ios-customer-cart.png"><img src="assets/screenshots/apps/ios-customer-cart.png" alt="Customer app: cart with two stores" width="414" height="900" loading="lazy"></a><figcaption>Figure 60: Customer app: cart with two stores</figcaption></figure>
+<figure><a href="assets/screenshots/apps/ios-customer-cart-summary.png"><img src="assets/screenshots/apps/ios-customer-cart-summary.png" alt="Customer app: cart total and points" width="414" height="900" loading="lazy"></a><figcaption>Figure 61: Customer app: cart total and points</figcaption></figure>
+<figure><a href="assets/screenshots/apps/ios-customer-checkout.png"><img src="assets/screenshots/apps/ios-customer-checkout.png" alt="Customer app: checkout" width="414" height="900" loading="lazy"></a><figcaption>Figure 62: Customer app: checkout</figcaption></figure>
+<figure><a href="assets/screenshots/apps/ios-customer-delivery-time.png"><img src="assets/screenshots/apps/ios-customer-delivery-time.png" alt="Customer app: delivery time for each store" width="414" height="900" loading="lazy"></a><figcaption>Figure 63: Customer app: delivery time for each store</figcaption></figure>
+<figure><a href="assets/screenshots/apps/ios-customer-delivery-slots.png"><img src="assets/screenshots/apps/ios-customer-delivery-slots.png" alt="Customer app: time slots" width="414" height="900" loading="lazy"></a><figcaption>Figure 64: Customer app: time slots</figcaption></figure>
+<figure><a href="assets/screenshots/apps/ios-customer-tracking.png"><img src="assets/screenshots/apps/ios-customer-tracking.png" alt="Customer app: live tracking" width="414" height="900" loading="lazy"></a><figcaption>Figure 65: Customer app: live tracking</figcaption></figure>
+</div><p><strong>Orders, returns and support.</strong> Order details, a return with its refund, a dispute and a support ticket.</p>
+<div class="phone-gallery"><figure><a href="assets/screenshots/apps/ios-customer-orders.png"><img src="assets/screenshots/apps/ios-customer-orders.png" alt="Customer app: my orders" width="414" height="900" loading="lazy"></a><figcaption>Figure 66: Customer app: my orders</figcaption></figure>
+<figure><a href="assets/screenshots/apps/ios-customer-order-detail.png"><img src="assets/screenshots/apps/ios-customer-order-detail.png" alt="Customer app: order details" width="414" height="900" loading="lazy"></a><figcaption>Figure 67: Customer app: order details</figcaption></figure>
+<figure><a href="assets/screenshots/apps/ios-customer-return.png"><img src="assets/screenshots/apps/ios-customer-return.png" alt="Customer app: return and refund" width="414" height="900" loading="lazy"></a><figcaption>Figure 68: Customer app: return and refund</figcaption></figure>
+<figure><a href="assets/screenshots/apps/ios-customer-dispute.png"><img src="assets/screenshots/apps/ios-customer-dispute.png" alt="Customer app: dispute" width="414" height="900" loading="lazy"></a><figcaption>Figure 69: Customer app: dispute</figcaption></figure>
+<figure><a href="assets/screenshots/apps/ios-customer-support-ticket.png"><img src="assets/screenshots/apps/ios-customer-support-ticket.png" alt="Customer app: support ticket" width="414" height="900" loading="lazy"></a><figcaption>Figure 70: Customer app: support ticket</figcaption></figure>
+</div><p><strong>Business account and quotations.</strong> Only when Wholesale is on.</p>
+<div class="phone-gallery"><figure><a href="assets/screenshots/apps/ios-customer-business-account.png"><img src="assets/screenshots/apps/ios-customer-business-account.png" alt="Customer app: business account" width="414" height="900" loading="lazy"></a><figcaption>Figure 71: Customer app: business account</figcaption></figure>
+<figure><a href="assets/screenshots/apps/ios-customer-quotation.png"><img src="assets/screenshots/apps/ios-customer-quotation.png" alt="Customer app: quotation from a Vendor" width="414" height="900" loading="lazy"></a><figcaption>Figure 72: Customer app: quotation from a Vendor</figcaption></figure>
+</div><p><strong>Account, points and reviews.</strong></p>
+<div class="phone-gallery"><figure><a href="assets/screenshots/apps/ios-customer-account.png"><img src="assets/screenshots/apps/ios-customer-account.png" alt="Customer app: account with points" width="414" height="900" loading="lazy"></a><figcaption>Figure 73: Customer app: account with points</figcaption></figure>
+<figure><a href="assets/screenshots/apps/ios-customer-to-review.png"><img src="assets/screenshots/apps/ios-customer-to-review.png" alt="Customer app: products to review" width="414" height="900" loading="lazy"></a><figcaption>Figure 74: Customer app: products to review</figcaption></figure>
+<figure><a href="assets/screenshots/apps/ios-customer-review.png"><img src="assets/screenshots/apps/ios-customer-review.png" alt="Customer app: write a review" width="414" height="900" loading="lazy"></a><figcaption>Figure 75: Customer app: write a review</figcaption></figure>
+</div><p><strong>On Android.</strong></p>
+<div class="phone-gallery"><figure><a href="assets/screenshots/apps/android-customer-onboarding.png"><img src="assets/screenshots/apps/android-customer-onboarding.png" alt="Customer app on Android: onboarding" width="403" height="900" loading="lazy"></a><figcaption>Figure 76: Customer app on Android: onboarding</figcaption></figure>
+<figure><a href="assets/screenshots/apps/android-customer-location.png"><img src="assets/screenshots/apps/android-customer-location.png" alt="Customer app on Android: location" width="403" height="900" loading="lazy"></a><figcaption>Figure 77: Customer app on Android: location</figcaption></figure>
+<figure><a href="assets/screenshots/apps/android-customer-home.png"><img src="assets/screenshots/apps/android-customer-home.png" alt="Customer app on Android: home" width="403" height="900" loading="lazy"></a><figcaption>Figure 78: Customer app on Android: home</figcaption></figure>
+<figure><a href="assets/screenshots/apps/android-customer-product.png"><img src="assets/screenshots/apps/android-customer-product.png" alt="Customer app on Android: product" width="403" height="900" loading="lazy"></a><figcaption>Figure 79: Customer app on Android: product</figcaption></figure>
+<figure><a href="assets/screenshots/apps/android-customer-cart.png"><img src="assets/screenshots/apps/android-customer-cart.png" alt="Customer app on Android: cart" width="403" height="900" loading="lazy"></a><figcaption>Figure 80: Customer app on Android: cart</figcaption></figure>
+<figure><a href="assets/screenshots/apps/android-customer-account.png"><img src="assets/screenshots/apps/android-customer-account.png" alt="Customer app on Android: account" width="403" height="900" loading="lazy"></a><figcaption>Figure 81: Customer app on Android: account</figcaption></figure>
+</div><h4 id="mobile-setup-delivery-app">Delivery app</h4>
+<p><strong>Sign in and go online.</strong> After the marketplace approves the rider, the app asks for location and notifications. Riders go online to receive offers.</p>
+<div class="phone-gallery"><figure><a href="assets/screenshots/apps/ios-delivery-welcome.png"><img src="assets/screenshots/apps/ios-delivery-welcome.png" alt="Delivery app: welcome" width="414" height="900" loading="lazy"></a><figcaption>Figure 82: Delivery app: welcome</figcaption></figure>
+<figure><a href="assets/screenshots/apps/ios-delivery-approved.png"><img src="assets/screenshots/apps/ios-delivery-approved.png" alt="Delivery app: account approved" width="414" height="900" loading="lazy"></a><figcaption>Figure 83: Delivery app: account approved</figcaption></figure>
+<figure><a href="assets/screenshots/apps/ios-delivery-permissions.png"><img src="assets/screenshots/apps/ios-delivery-permissions.png" alt="Delivery app: permissions" width="414" height="900" loading="lazy"></a><figcaption>Figure 84: Delivery app: permissions</figcaption></figure>
+<figure><a href="assets/screenshots/apps/ios-delivery-home-online.png"><img src="assets/screenshots/apps/ios-delivery-home-online.png" alt="Delivery app: online" width="414" height="900" loading="lazy"></a><figcaption>Figure 85: Delivery app: online</figcaption></figure>
+<figure><a href="assets/screenshots/apps/ios-delivery-offline.png"><img src="assets/screenshots/apps/ios-delivery-offline.png" alt="Delivery app: offline" width="414" height="900" loading="lazy"></a><figcaption>Figure 86: Delivery app: offline</figcaption></figure>
+</div><p><strong>Tasks and proof of delivery.</strong> Offers with a timer, pickup and drop-off, the route on the map, the customer's code or a photo as proof, and returning a package that could not be delivered.</p>
+<div class="phone-gallery"><figure><a href="assets/screenshots/apps/ios-delivery-offer.png"><img src="assets/screenshots/apps/ios-delivery-offer.png" alt="Delivery app: new offer" width="414" height="900" loading="lazy"></a><figcaption>Figure 87: Delivery app: new offer</figcaption></figure>
+<figure><a href="assets/screenshots/apps/ios-delivery-tasks.png"><img src="assets/screenshots/apps/ios-delivery-tasks.png" alt="Delivery app: my tasks" width="414" height="900" loading="lazy"></a><figcaption>Figure 88: Delivery app: my tasks</figcaption></figure>
+<figure><a href="assets/screenshots/apps/ios-delivery-task-pickup.png"><img src="assets/screenshots/apps/ios-delivery-task-pickup.png" alt="Delivery app: task details" width="414" height="900" loading="lazy"></a><figcaption>Figure 89: Delivery app: task details</figcaption></figure>
+<figure><a href="assets/screenshots/apps/ios-delivery-task-deliver.png"><img src="assets/screenshots/apps/ios-delivery-task-deliver.png" alt="Delivery app: route to the customer" width="414" height="900" loading="lazy"></a><figcaption>Figure 90: Delivery app: route to the customer</figcaption></figure>
+<figure><a href="assets/screenshots/apps/ios-delivery-arrive.png"><img src="assets/screenshots/apps/ios-delivery-arrive.png" alt="Delivery app: at the door" width="414" height="900" loading="lazy"></a><figcaption>Figure 91: Delivery app: at the door</figcaption></figure>
+<figure><a href="assets/screenshots/apps/ios-delivery-proof-code.png"><img src="assets/screenshots/apps/ios-delivery-proof-code.png" alt="Delivery app: delivery code as proof" width="414" height="900" loading="lazy"></a><figcaption>Figure 92: Delivery app: delivery code as proof</figcaption></figure>
+<figure><a href="assets/screenshots/apps/ios-delivery-return.png"><img src="assets/screenshots/apps/ios-delivery-return.png" alt="Delivery app: failed delivery, back to the store" width="414" height="900" loading="lazy"></a><figcaption>Figure 93: Delivery app: failed delivery, back to the store</figcaption></figure>
+</div><p><strong>Earnings and dues.</strong></p>
+<div class="phone-gallery"><figure><a href="assets/screenshots/apps/ios-delivery-earnings.png"><img src="assets/screenshots/apps/ios-delivery-earnings.png" alt="Delivery app: earnings" width="414" height="900" loading="lazy"></a><figcaption>Figure 94: Delivery app: earnings</figcaption></figure>
+<figure><a href="assets/screenshots/apps/ios-delivery-history.png"><img src="assets/screenshots/apps/ios-delivery-history.png" alt="Delivery app: completed deliveries" width="414" height="900" loading="lazy"></a><figcaption>Figure 95: Delivery app: completed deliveries</figcaption></figure>
+<figure><a href="assets/screenshots/apps/ios-delivery-dues.png"><img src="assets/screenshots/apps/ios-delivery-dues.png" alt="Delivery app: dues" width="414" height="900" loading="lazy"></a><figcaption>Figure 96: Delivery app: dues</figcaption></figure>
+<figure><a href="assets/screenshots/apps/ios-delivery-dues-statement.png"><img src="assets/screenshots/apps/ios-delivery-dues-statement.png" alt="Delivery app: dues statement" width="414" height="900" loading="lazy"></a><figcaption>Figure 97: Delivery app: dues statement</figcaption></figure>
+<figure><a href="assets/screenshots/apps/ios-delivery-profile.png"><img src="assets/screenshots/apps/ios-delivery-profile.png" alt="Delivery app: profile" width="414" height="900" loading="lazy"></a><figcaption>Figure 98: Delivery app: profile</figcaption></figure>
+</div><p><strong>On Android.</strong></p>
+<div class="phone-gallery"><figure><a href="assets/screenshots/apps/android-delivery-home.png"><img src="assets/screenshots/apps/android-delivery-home.png" alt="Delivery app on Android: home" width="403" height="900" loading="lazy"></a><figcaption>Figure 99: Delivery app on Android: home</figcaption></figure>
+<figure><a href="assets/screenshots/apps/android-delivery-task.png"><img src="assets/screenshots/apps/android-delivery-task.png" alt="Delivery app on Android: active delivery" width="403" height="900" loading="lazy"></a><figcaption>Figure 100: Delivery app on Android: active delivery</figcaption></figure>
+<figure><a href="assets/screenshots/apps/android-delivery-earnings.png"><img src="assets/screenshots/apps/android-delivery-earnings.png" alt="Delivery app on Android: earnings" width="403" height="900" loading="lazy"></a><figcaption>Figure 101: Delivery app on Android: earnings</figcaption></figure>
+</div><h3 id="mobile-setup-what-you-need">What you need</h3>
 <table>
 <thead>
 <tr>
@@ -4744,7 +4837,7 @@ Authorization: Bearer 1|your-token</code></pre>
     &quot;data&quot;: {
         &quot;token&quot;: &quot;1|your-token&quot;,
         &quot;user&quot;: {
-            &quot;id&quot;: 30,
+            &quot;id&quot;: 31,
             &quot;name&quot;: &quot;Emma Clark&quot;,
             &quot;email&quot;: &quot;emma@example.com&quot;,
             &quot;phone&quot;: null,
@@ -4796,7 +4889,7 @@ Authorization: Bearer 1|your-token</code></pre>
     &quot;data&quot;: {
         &quot;token&quot;: &quot;1|your-token&quot;,
         &quot;user&quot;: {
-            &quot;id&quot;: 30,
+            &quot;id&quot;: 31,
             &quot;name&quot;: &quot;Emma Clark&quot;,
             &quot;email&quot;: &quot;emma@example.com&quot;,
             &quot;phone&quot;: null,
@@ -4944,7 +5037,7 @@ Authorization: Bearer 1|your-token</code></pre>
 <p class="label">Example response (200)</p>
 <pre><code>{
     &quot;data&quot;: {
-        &quot;id&quot;: 30,
+        &quot;id&quot;: 31,
         &quot;name&quot;: &quot;Emma Clark&quot;,
         &quot;email&quot;: &quot;emma@example.com&quot;,
         &quot;phone&quot;: null,
@@ -6476,7 +6569,7 @@ Authorization: Bearer 1|your-token</code></pre>
                 &quot;status&quot;: &quot;requested&quot;,
                 &quot;actor&quot;: &quot;customer&quot;,
                 &quot;by&quot;: {
-                    &quot;id&quot;: 30,
+                    &quot;id&quot;: 31,
                     &quot;name&quot;: &quot;Emma Clark&quot;
                 },
                 &quot;note&quot;: null,
@@ -9071,7 +9164,7 @@ Authorization: Bearer 1|your-token</code></pre>
             &quot;name&quot;: &quot;Brooks Fresh Market&quot;
         },
         &quot;customer&quot;: {
-            &quot;id&quot;: 30,
+            &quot;id&quot;: 31,
             &quot;name&quot;: &quot;Emma Clark&quot;
         },
         &quot;items&quot;: [
@@ -9092,7 +9185,7 @@ Authorization: Bearer 1|your-token</code></pre>
                 &quot;status&quot;: &quot;requested&quot;,
                 &quot;actor&quot;: &quot;customer&quot;,
                 &quot;by&quot;: {
-                    &quot;id&quot;: 30,
+                    &quot;id&quot;: 31,
                     &quot;name&quot;: &quot;Emma Clark&quot;
                 },
                 &quot;note&quot;: null,
@@ -10139,7 +10232,7 @@ Authorization: Bearer 1|your-token</code></pre>
 <details class="endpoint" id="api-vendor-campaigns-index">
 <summary><span class="method method-get">GET</span> <code>vendor/campaigns</code> <span class="endpoint-title">List campaigns</span></summary>
 <div class="endpoint-body">
-<p><code>scope=open</code> keeps those still taking entries, <code>scope=joined</code> those with an entry; the entry counts are the Vendor's.
+<p><code>scope=open</code> keeps those still taking entries where the Vendor has no pending or approved entry, <code>scope=joined</code> those with an entry; the entry counts are the Vendor's.
 </p>
 <p><strong>Access:</strong> token, approved Vendor
 , permission <code>vendor.promotions.manage</code>
@@ -15322,7 +15415,7 @@ Authorization: Bearer 1|your-token</code></pre>
             &quot;net_sales&quot;: 121741,
             &quot;commission&quot;: 9367,
             &quot;refunds&quot;: 2999,
-            &quot;vendor_payable&quot;: 130341,
+            &quot;vendor_payable&quot;: 113571,
             &quot;active_vendors&quot;: 5,
             &quot;new_customers&quot;: 2
         },
