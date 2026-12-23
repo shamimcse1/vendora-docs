@@ -2220,7 +2220,7 @@ MAIL_FROM_NAME=&quot;${APP_NAME}&quot;
 <p><code>VENDORA_APPLE_LOGIN</code> and <code>VENDORA_APPLE_BUNDLE_ID</code> in <code>.env</code> are only start values.</p>
 <h3 id="configuration-maps">Maps</h3>
 <p>The maps use OpenStreetMap's public tiles and need no key. Those tiles are for light use and tests. For a live marketplace, choose a tile provider such as MapTiler, Mapbox or Thunderforest, and create a key there.</p>
-<p>The apps take it when you build them, see <a href="#mobile-setup-map-settings">Map settings</a>. For the panels, change the tile address in these files, then build again:</p>
+<p>The apps take it when you build them, see <a href="#mobile-setup-map-settings">Map settings</a>. The apps can also show Google's maps: create a key in Google Cloud, turn on the Map Tiles API and pass the key as <code>MAP_GOOGLE_KEY</code>. Google bills its use under its Maps Platform pricing. For the panels, change the tile address in these files, then build again:</p>
 <table>
 <thead>
 <tr>
@@ -3275,7 +3275,7 @@ flutter pub get
 </blockquote>
 <p><strong>Android Studio:</strong> open <strong>Run → Edit Configurations</strong> and enter <code>--dart-define=API_BASE_URL=https://api.example.com</code> under <strong>Additional run args</strong>.</p>
 <h3 id="mobile-setup-map-settings">Map settings</h3>
-<p>The Customer and Delivery apps show maps. The Vendor app has none. Three optional values set the map when you run or build:</p>
+<p>The Customer and Delivery apps show maps. The Vendor app has none. These optional values set the map when you run or build:</p>
 <table>
 <thead>
 <tr>
@@ -3300,11 +3300,21 @@ flutter pub get
 <td>The whole world</td>
 <td><code>latitude,longitude</code> of your city. The map starts there until the app knows the customer's location</td>
 </tr>
+<tr>
+<td><code>MAP_GOOGLE_KEY</code></td>
+<td>Not used</td>
+<td>A Google Maps Platform key with the Map Tiles API turned on. The apps then show Google's maps with the Google logo and credit in place of <code>MAP_TILE_URL</code></td>
+</tr>
+<tr>
+<td><code>MAP_GOOGLE_REGION</code></td>
+<td><code>US</code></td>
+<td>The two-letter region code for Google's maps, such as <code>GB</code></td>
+</tr>
 </tbody>
 </table>
 <pre><code class="language-bash">flutter run --dart-define=API_BASE_URL=https://api.example.com &quot;--dart-define=MAP_TILE_URL=https://tiles.example.com/{z}/{x}/{y}.png?key=YOUR_KEY&quot; &quot;--dart-define=MAP_CENTER=40.7128,-74.0060&quot;
 </code></pre>
-<p>Pass the same values to <code>flutter build</code>. Everyone can read a key inside an app, so limit it in your provider's dashboard.</p>
+<p>Pass the same values to <code>flutter build</code>. If Google refuses the key, the apps use <code>MAP_TILE_URL</code> instead. Everyone can read a key inside an app, so limit it in your provider's dashboard: for Google, allow only the Map Tiles API and set a daily quota.</p>
 <h3 id="mobile-setup-change-the-package-name-and-bundle-id">Change the package name and bundle ID</h3>
 <p>Every app in the stores needs its own ID. Choose one before the first upload, because you can't change it later. Use your own domain in reverse, for example <code>com.mymarket.customer</code>.</p>
 <table>
@@ -16853,6 +16863,7 @@ flutter pub get
 <p>AI tools (Claude by Anthropic) were used to help create this item's code, documentation and graphics, including the preview images. The photos on the splash, onboarding and sign-in screens were made with AI image tools. The author reviewed, edited and tested all of it; the screenshots show the real, working product.</p>
 <h3 id="credits-map-data">Map data</h3>
 <p>Map data © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors, available under the Open Database License (ODbL). The maps load their pictures from <code>tile.openstreetmap.org</code>, which has its own <a href="https://operations.osmfoundation.org/policies/tiles/">usage policy</a>. Keep the credit on the map. See <a href="#configuration-maps">Maps</a> for using another provider.</p>
+<p>When the apps are built with <code>MAP_GOOGLE_KEY</code>, they show map data © Google and the Google Maps logo from Google's attribution assets, as Google Maps Platform requires. Google Maps is a trademark of Google LLC.</p>
 <h3 id="credits-backend-packages">Backend packages</h3>
 <p>Installed by Composer.</p>
 <table>
